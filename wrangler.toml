@@ -1,4 +1,4 @@
-name = "imperiosos-em-guerra"
+name = "imperios-em-guerra"
 main = "servidor/worker.js"
 compatibility_date = "2026-12-18"
 
