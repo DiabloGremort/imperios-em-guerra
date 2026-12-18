@@ -1,7 +1,15 @@
 {
   "projeto": "Imperiosos em Guerra",
-  "arquivo": "mundo.json",
-  "versao": "1.0",
+  "arquivo": "Mundo.json",
+  "versao": "1.1",
+  "status": "canonico",
+  "principios": {
+    "autoridade": "O códice original da campanha é a autoridade canônica principal.",
+    "preservacao": "Informações estabelecidas durante a campanha não podem ser apagadas ou contraditas sem justificativa canônica.",
+    "incerteza": "Informações desconhecidas devem permanecer desconhecidas até serem estabelecidas.",
+    "criacao": "Novos detalhes podem ser criados pelo Mestre quando necessário, mas devem ser registrados como novos fatos do mundo.",
+    "separacao": "Hipóteses, rumores, informações conhecidas pelos personagens e fatos verdadeiros do mundo devem ser tratados separadamente."
+  },
   "planeta": {
     "nome": null,
     "continentes": 9,
@@ -17,17 +25,34 @@
   "continentes": [
     {
       "nome": "Eldoria",
-      "paises_conhecidos": ["Roma", "França", "Dinamarca", "Itália"],
-      "caracteristicas": ["Quatro potências rivais", "Diplomacia competitiva"]
+      "paises_conhecidos": [
+        "Roma",
+        "França",
+        "Dinamarca",
+        "Itália"
+      ],
+      "caracteristicas": [
+        "Quatro potências rivais",
+        "Diplomacia competitiva"
+      ]
     },
     {
       "nome": "Magical",
-      "paises_conhecidos": ["Garina", "Magica", "Camarão"],
-      "caracteristicas": ["Abundância de cristais de mana", "Disputas por recursos mágicos"]
+      "paises_conhecidos": [
+        "Garina",
+        "Magica",
+        "Camarão"
+      ],
+      "caracteristicas": [
+        "Abundância de cristais de mana",
+        "Disputas por recursos mágicos"
+      ]
     },
     {
       "nome": "Gremoria",
-      "paises_conhecidos": ["Império Gremort"],
+      "paises_conhecidos": [
+        "Império Gremort"
+      ],
       "caracteristicas": [
         "Continente conquistado pelo Império Gremort",
         "Estrutura feudal e industrial",
@@ -37,43 +62,82 @@
     },
     {
       "nome": "Dinarque",
-      "paises_conhecidos": ["Ostra", "Áustria"],
-      "caracteristicas": ["Terras frias", "Fiordes", "Importância marítima"]
+      "paises_conhecidos": [
+        "Ostra",
+        "Áustria"
+      ],
+      "caracteristicas": [
+        "Terras frias",
+        "Fiordes",
+        "Importância marítima"
+      ]
     },
     {
       "nome": "Valdemar",
-      "paises_conhecidos": ["Brasil", "Cily"],
-      "caracteristicas": ["Centro industrial", "Ferrovias"]
+      "paises_conhecidos": [
+        "Brasil",
+        "Cily"
+      ],
+      "caracteristicas": [
+        "Centro industrial",
+        "Ferrovias"
+      ]
     },
     {
       "nome": "Amazonia",
-      "paises_conhecidos": ["Al Teria"],
-      "caracteristicas": ["Florestas antigas", "Alta nobreza élfica"]
+      "paises_conhecidos": [
+        "Al Teria"
+      ],
+      "caracteristicas": [
+        "Florestas antigas",
+        "Alta nobreza élfica"
+      ]
     },
     {
       "nome": "Selva",
-      "paises_conhecidos": ["Margão"],
-      "caracteristicas": ["Montanhas", "Vulcões", "Presença de meio-bestas"]
+      "paises_conhecidos": [
+        "Margão"
+      ],
+      "caracteristicas": [
+        "Montanhas",
+        "Vulcões",
+        "Presença de meio-bestas"
+      ]
     },
     {
       "nome": "Islandia",
-      "paises_conhecidos": ["Japão", "Sakura"],
-      "caracteristicas": ["Culturas insulares", "Tradição marítima"]
+      "paises_conhecidos": [
+        "Japão",
+        "Sakura"
+      ],
+      "caracteristicas": [
+        "Culturas insulares",
+        "Tradição marítima"
+      ]
     },
     {
       "nome": "Narnia",
-      "paises_conhecidos": ["Valia", "Carpa"],
-      "caracteristicas": ["Tundra", "Militarização", "Proximidade marítima de Gremoria"]
+      "paises_conhecidos": [
+        "Valia",
+        "Carpa"
+      ],
+      "caracteristicas": [
+        "Tundra",
+        "Militarização",
+        "Proximidade marítima de Gremoria"
+      ]
     }
   ],
   "arquipelagos": {
     "maritimos": {
       "quantidade": 15,
-      "nomes": []
+      "nomes": [],
+      "localizacoes": []
     },
     "flutuantes": {
       "quantidade": 7,
       "nomes": [],
+      "localizacoes": [],
       "sustentacao": "Cristais de mana"
     }
   },
@@ -83,7 +147,14 @@
     "Não inventar capitais ou cidades como informações canônicas.",
     "Cada continente deve possuir diversidade cultural, econômica e geográfica.",
     "Informações desconhecidas devem permanecer identificadas como desconhecidas.",
-    "O Mestre pode criar novos detalhes durante a campanha, mas deve registrá-los como novas informações estabelecidas em jogo."
+    "O Mestre pode criar novos detalhes durante a campanha, mas deve registrá-los como novas informações estabelecidas em jogo.",
+    "Não confundir nomes de países conhecidos com uma lista completa dos países existentes.",
+    "Não presumir que todos os territórios possuem o mesmo nível tecnológico, econômico ou mágico.",
+    "Não presumir que a população, a economia ou a distribuição de recursos sejam uniformes entre os continentes.",
+    "Não modificar os números globais sem uma justificativa e um registro da alteração.",
+    "Não transformar rumores ou informações desconhecidas em fatos confirmados.",
+    "Não criar conexões geográficas, rotas ou distâncias como fatos sem estabelecer sua localização.",
+    "O conhecimento de um personagem sobre o mundo não representa necessariamente a verdade completa."
   ],
   "pendencias": [
     "Nome oficial do planeta",
