@@ -1,6 +1,6 @@
 {
   "arquivo": "imperios.json",
-  "versao": "1.0",
+  "versao": "1.1",
   "descricao": "Registro político, econômico e administrativo dos impérios.",
 
   "regras_gerais": [
@@ -16,6 +16,7 @@
       "nome": "Império Gremort",
       "continente": "Gremoria",
       "situacao": "Continente conquistado e governado pelo império.",
+
       "governo": {
         "tipo": "Monarquia imperial com estrutura feudal",
         "autoridade_maxima": "Imperador",
@@ -31,8 +32,7 @@
       "familia_imperial": {
         "total_filhos_do_imperador": 17,
         "total_irmaos_de_diablo": 16,
-        "protagonista": "Diablo Gremort",
-        "observacao": "A posição e os interesses dos demais filhos devem ser desenvolvidos conforme as informações estabelecidas na campanha."
+        "protagonista": "Diablo Gremort"
       },
 
       "sucessao": {
@@ -40,13 +40,13 @@
         "votos_necessarios": 8,
         "votos_comprometidos": 5,
         "votos_favoraveis_ao_primogenito": 2,
-        "votos_indefinidos": 5,
-        "observacao": "Não presumir que os votos indefinidos pertençam a qualquer candidato."
+        "votos_indefinidos": 7,
+        "observacao": "Os dois votos favoráveis ao primogênito fazem parte dos cinco votos já comprometidos. Os outros sete ainda não possuem compromisso definido."
       },
 
       "economia": {
         "moeda": "Ouro Continental",
-        "referencia_poder_aquisitivo": "Aproximadamente equivalente ao poder de compra de um dólar no modelo fictício do universo.",
+        "referencia_poder_aquisitivo": "Aproximadamente equivalente ao poder de compra de um dólar no modelo fictício.",
         "setores": [
           "Indústria",
           "Ferrovias",
@@ -65,8 +65,7 @@
       "populacao": {
         "proporcao_militar_percentual": 30,
         "proporcao_civil_percentual": 69,
-        "alta_sociedade_percentual": 1,
-        "observacao": "Essas proporções são referências gerais do Codex e não devem ser aplicadas automaticamente a cada cidade ou região."
+        "alta_sociedade_percentual": 1
       },
 
       "composicao_racial": {
@@ -98,7 +97,7 @@
           "Interesses divergentes entre arquiduques",
           "Relações de poder entre nobreza e família imperial"
         ],
-        "observacao": "As alianças e rivalidades individuais devem ser registradas quando forem estabelecidas."
+        "observacao": "Alianças e rivalidades individuais devem ser registradas quando estabelecidas."
       },
 
       "militar": {
@@ -133,11 +132,11 @@
   ],
 
   "instrucoes_ao_mestre": [
-    "A política deve ser tratada como um sistema de interesses, não como uma sequência de acontecimentos aleatórios.",
+    "A política deve ser tratada como um sistema de interesses.",
     "Nobres e governantes possuem objetivos próprios.",
-    "Decisões do protagonista podem alterar alianças, reputações e disputas.",
+    "Decisões do protagonista podem alterar alianças e reputações.",
     "O mundo continua funcionando mesmo quando Diablo não está presente.",
-    "Não conceder automaticamente títulos, dinheiro, autoridade ou reconhecimento ao protagonista.",
+    "Não conceder automaticamente títulos, dinheiro ou autoridade ao protagonista.",
     "Toda mudança política importante deve ser registrada na memória da campanha."
   ]
 }
