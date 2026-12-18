@@ -1,0 +1,97 @@
+{
+  "projeto": "Imperiosos em Guerra",
+  "arquivo": "mundo.json",
+  "versao": "1.0",
+  "planeta": {
+    "nome": null,
+    "continentes": 9,
+    "arquipelagos_maritimos": 15,
+    "arquipelagos_flutuantes": 7,
+    "imperios": 18,
+    "paises": 274,
+    "ducados_cidades_e_pequenos_estados": 329,
+    "superficie_terrestre_km2": 24143500000,
+    "proporcao_oceanos_para_terra": 2,
+    "populacao_aproximada": 17865961806
+  },
+  "continentes": [
+    {
+      "nome": "Eldoria",
+      "paises_conhecidos": ["Roma", "França", "Dinamarca", "Itália"],
+      "caracteristicas": ["Quatro potências rivais", "Diplomacia competitiva"]
+    },
+    {
+      "nome": "Magical",
+      "paises_conhecidos": ["Garina", "Magica", "Camarão"],
+      "caracteristicas": ["Abundância de cristais de mana", "Disputas por recursos mágicos"]
+    },
+    {
+      "nome": "Gremoria",
+      "paises_conhecidos": ["Império Gremort"],
+      "caracteristicas": [
+        "Continente conquistado pelo Império Gremort",
+        "Estrutura feudal e industrial",
+        "Ferrovias e minas de mana",
+        "Centro principal da campanha"
+      ]
+    },
+    {
+      "nome": "Dinarque",
+      "paises_conhecidos": ["Ostra", "Áustria"],
+      "caracteristicas": ["Terras frias", "Fiordes", "Importância marítima"]
+    },
+    {
+      "nome": "Valdemar",
+      "paises_conhecidos": ["Brasil", "Cily"],
+      "caracteristicas": ["Centro industrial", "Ferrovias"]
+    },
+    {
+      "nome": "Amazonia",
+      "paises_conhecidos": ["Al Teria"],
+      "caracteristicas": ["Florestas antigas", "Alta nobreza élfica"]
+    },
+    {
+      "nome": "Selva",
+      "paises_conhecidos": ["Margão"],
+      "caracteristicas": ["Montanhas", "Vulcões", "Presença de meio-bestas"]
+    },
+    {
+      "nome": "Islandia",
+      "paises_conhecidos": ["Japão", "Sakura"],
+      "caracteristicas": ["Culturas insulares", "Tradição marítima"]
+    },
+    {
+      "nome": "Narnia",
+      "paises_conhecidos": ["Valia", "Carpa"],
+      "caracteristicas": ["Tundra", "Militarização", "Proximidade marítima de Gremoria"]
+    }
+  ],
+  "arquipelagos": {
+    "maritimos": {
+      "quantidade": 15,
+      "nomes": []
+    },
+    "flutuantes": {
+      "quantidade": 7,
+      "nomes": [],
+      "sustentacao": "Cristais de mana"
+    }
+  },
+  "regras": [
+    "Não inventar países como fatos oficiais.",
+    "Não alterar fronteiras sem justificativa.",
+    "Não inventar capitais ou cidades como informações canônicas.",
+    "Cada continente deve possuir diversidade cultural, econômica e geográfica.",
+    "Informações desconhecidas devem permanecer identificadas como desconhecidas.",
+    "O Mestre pode criar novos detalhes durante a campanha, mas deve registrá-los como novas informações estabelecidas em jogo."
+  ],
+  "pendencias": [
+    "Nome oficial do planeta",
+    "Mapa mundial",
+    "Fronteiras dos países",
+    "Capitais",
+    "Localização dos arquipélagos",
+    "Climas e biomas detalhados",
+    "Rotas comerciais"
+  ]
+}
