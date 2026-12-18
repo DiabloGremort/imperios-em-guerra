@@ -1,44 +1,171 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impérios em Guerra</title>
+
+    <title>Imperiosos em Guerra</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <header>
-        <h1>IMPÉRIOS EM GUERRA</h1>
-        <p>O destino dos impérios está em suas mãos.</p>
+    <header class="cabecalho">
+        <div class="titulo">
+            <h1>IMPERIOSOS EM GUERRA</h1>
+            <p>O destino dos impérios está em suas mãos.</p>
+        </div>
+
+        <div class="informacoes">
+            <span>IMPÉRIO GREMORT</span>
+            <span>ANO: 1200</span>
+        </div>
     </header>
 
-    <main>
-        <section class="boas-vindas">
-            <h2>Um mundo aguarda por você.</h2>
-            <p>
-                Construa seu legado, governe seus territórios,
-                forme alianças e escreva sua própria história.
-            </p>
+    <main class="interface">
+
+        <!-- PAINEL DO PERSONAGEM -->
+
+        <aside class="painel personagem">
+
+            <h2>PERSONAGEM</h2>
+
+            <div class="retrato">
+                <div class="silhueta">D</div>
+                <h3>Diablo Gremort</h3>
+                <p>Príncipe Imperial</p>
+            </div>
+
+            <div class="atributos">
+                <p><strong>Idade:</strong> 16 anos</p>
+                <p><strong>Raça:</strong> Elfo</p>
+                <p><strong>Império:</strong> Gremort</p>
+                <p><strong>Posição:</strong> 12º na sucessão (a reivindicar)</p>
+                <p><strong>Poder secreto:</strong> Nível 4</p>
+                <p><strong>Disfarce:</strong> Ativo</p>
+            </div>
+
+            <div class="acoes-personagem">
+                <button id="btn-personagem">Ficha completa</button>
+                <button id="btn-cronicas">Crônicas</button>
+            </div>
+
+        </aside>
+
+
+        <!-- ÁREA PRINCIPAL DA NARRATIVA -->
+
+        <section class="painel narrativa">
+
+            <div class="titulo-narrativa">
+                <h2>A HISTÓRIA</h2>
+                <span>PRÓLOGO</span>
+            </div>
+
+            <div id="conteudo-narrativa">
+
+                <h3>A Sala do Trono de Obsidiana</h3>
+
+                <p>
+                    O chão de obsidiana polida reflete as luzes pálidas
+                    das lâmpadas a vapor que percorrem as paredes da
+                    Castelania Capital de Gremort.
+                </p>
+
+                <p>
+                    O ar é pesado, com cheiro de graxa de máquina,
+                    incenso e a névoa fria da noite que se aproxima.
+                </p>
+
+                <p>
+                    Diante de você, elevado em uma plataforma de sete
+                    degraus de aço, senta-se o Imperador.
+                </p>
+
+                <p>
+                    Com 2.345 anos de idade, seus olhos azuis cortantes
+                    observam cada microexpressão da sua face.
+                </p>
+
+                <p>
+                    Você tem 16 anos e veste seu uniforme militar
+                    manchado pela fuligem dos campos de batalha,
+                    onde cumpriu seus quatro anos obrigatórios
+                    de serviço.
+                </p>
+
+                <p>
+                    Você retornou da linha de frente contra a
+                    Aliança Dinamarquesa. Agora está diante do
+                    homem mais poderoso do mundo: seu pai.
+                </p>
+
+                <div class="destaque">
+                    O Imperador aguarda sua postura.
+                    O que você fará?
+                </div>
+
+            </div>
+
+            <div class="entrada-jogador">
+
+                <label for="acao-jogador">SUAS AÇÕES</label>
+
+                <textarea
+                    id="acao-jogador"
+                    placeholder="Descreva o que Diablo faz, diz ou pensa..."
+                ></textarea>
+
+                <button id="btn-enviar">
+                    ENVIAR AÇÃO
+                </button>
+
+            </div>
+
         </section>
 
-        <section class="menu">
-            <button onclick="novoJogo()">NOVO JOGO</button>
-            <button onclick="continuarJogo()">CONTINUAR CAMPANHA</button>
-            <button onclick="mostrarPersonagem()">PERSONAGEM</button>
-            <button onclick="mostrarMundo()">MUNDO</button>
-        </section>
 
-        <section id="conteudo">
-            <h2>O início de uma nova era</h2>
-            <p>Escolha uma opção para começar sua jornada.</p>
-        </section>
+        <!-- PAINEL DO MUNDO -->
+
+        <aside class="painel mundo">
+
+            <h2>O MUNDO</h2>
+
+            <div class="informacao-mundo">
+                <h3>Império Gremort</h3>
+                <p>Continente: Gremoria</p>
+                <p>Capital: Castelania</p>
+                <p>Governo: Monarquia Imperial</p>
+            </div>
+
+            <div class="informacao-mundo">
+                <h3>Situação política</h3>
+                <p>Disputa sucessória imperial</p>
+                <p>Conflito com a Aliança Dinamarquesa</p>
+            </div>
+
+            <div class="informacao-mundo">
+                <h3>Indicadores</h3>
+                <p>Campanha: Em preparação</p>
+                <p>Turno: Prólogo</p>
+            </div>
+
+            <button id="btn-mundo">
+                CONSULTAR MUNDO
+            </button>
+
+        </aside>
+
     </main>
 
     <footer>
-        <p>Impérios em Guerra — Um mundo, infinitas possibilidades.</p>
+        <p>IMPERIOSOS EM GUERRA</p>
+        <p>Um mundo vivo. Decisões permanentes. Consequências reais.</p>
     </footer>
 
     <script src="script.js"></script>
+
 </body>
 </html>
