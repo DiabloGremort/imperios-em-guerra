@@ -1,67 +1,155 @@
+
 {
-  "arquivo": "continentes.json",
-  "versao": "1.0",
+  "arquivo": "Continentes.json",
+  "versao": "1.1",
+  "status": "canonico",
 
   "total_de_continentes": 9,
 
   "continentes": [
     {
       "nome": "Eldoria",
-      "regioes_conhecidas": ["Roma", "França", "Dinamarca", "Itália"],
-      "caracteristicas": "Quatro grandes potências rivais e intensa atividade diplomática."
+      "regioes_conhecidas": [
+        "Roma",
+        "França",
+        "Dinamarca",
+        "Itália"
+      ],
+      "caracteristicas": "Quatro grandes potências rivais e intensa atividade diplomática.",
+      "informacoes_pendentes": [
+        "Fronteiras internas",
+        "Capitais",
+        "Distribuição territorial das regiões",
+        "Relações diplomáticas detalhadas"
+      ]
     },
     {
       "nome": "Magical",
-      "regioes_conhecidas": ["Garina", "Magica", "Camarão"],
-      "caracteristicas": "Presença de cristais de mana e disputas por recursos."
+      "regioes_conhecidas": [
+        "Garina",
+        "Magica",
+        "Camarão"
+      ],
+      "caracteristicas": "Presença de cristais de mana e disputas por recursos.",
+      "informacoes_pendentes": [
+        "Localização das jazidas de mana",
+        "Fronteiras internas",
+        "Capitais",
+        "Organização política das regiões"
+      ]
     },
     {
       "nome": "Gremoria",
-      "regioes_conhecidas": ["Império Gremort"],
+      "regioes_conhecidas": [
+        "Império Gremort"
+      ],
       "caracteristicas": "Continente conquistado e governado pelo Império Gremort. Possui estrutura feudal e industrial, ferrovias e minas de mana.",
-      "importancia": "Principal região da campanha."
+      "importancia": "Principal região da campanha.",
+      "informacoes_pendentes": [
+        "Fronteiras administrativas",
+        "Capitais e cidades",
+        "Localização das minas de mana",
+        "Distribuição das ferrovias",
+        "Organização territorial detalhada"
+      ]
     },
     {
       "nome": "Dinarque",
-      "regioes_conhecidas": ["Ostra", "Áustria"],
-      "caracteristicas": "Regiões frias, fiordes e tradição marítima."
+      "regioes_conhecidas": [
+        "Ostra",
+        "Áustria"
+      ],
+      "caracteristicas": "Regiões frias, fiordes e tradição marítima.",
+      "informacoes_pendentes": [
+        "Fronteiras internas",
+        "Capitais",
+        "Rotas marítimas",
+        "Organização política"
+      ]
     },
     {
       "nome": "Valdemar",
-      "regioes_conhecidas": ["Brasil", "Cily"],
-      "caracteristicas": "Centro industrial, com ferrovias e atividade produtiva."
+      "regioes_conhecidas": [
+        "Brasil",
+        "Cily"
+      ],
+      "caracteristicas": "Centro industrial, com ferrovias e atividade produtiva.",
+      "informacoes_pendentes": [
+        "Fronteiras internas",
+        "Capitais",
+        "Centros industriais",
+        "Rotas comerciais"
+      ]
     },
     {
       "nome": "Amazonia",
-      "regioes_conhecidas": ["Al Teria"],
-      "caracteristicas": "Florestas antigas e presença de nobreza élfica."
+      "regioes_conhecidas": [
+        "Al Teria"
+      ],
+      "caracteristicas": "Florestas antigas e presença de nobreza élfica.",
+      "informacoes_pendentes": [
+        "Fronteiras internas",
+        "Capitais",
+        "Distribuição da nobreza élfica",
+        "Características ambientais detalhadas"
+      ]
     },
     {
       "nome": "Selva",
-      "regioes_conhecidas": ["Margão"],
-      "caracteristicas": "Montanhas, vulcões e presença de meio-bestas."
+      "regioes_conhecidas": [
+        "Margão"
+      ],
+      "caracteristicas": "Montanhas, vulcões e presença de meio-bestas.",
+      "informacoes_pendentes": [
+        "Fronteiras internas",
+        "Capitais",
+        "Distribuição dos grupos de meio-bestas",
+        "Atividade vulcânica detalhada"
+      ]
     },
     {
       "nome": "Islandia",
-      "regioes_conhecidas": ["Japão", "Sakura"],
-      "caracteristicas": "Culturas insulares e forte tradição marítima."
+      "regioes_conhecidas": [
+        "Japão",
+        "Sakura"
+      ],
+      "caracteristicas": "Culturas insulares e forte tradição marítima.",
+      "informacoes_pendentes": [
+        "Fronteiras internas",
+        "Capitais",
+        "Rotas marítimas",
+        "Organização política das ilhas"
+      ]
     },
     {
       "nome": "Narnia",
-      "regioes_conhecidas": ["Valia", "Carpa"],
-      "caracteristicas": "Tundras, militarização e proximidade de Gremoria."
+      "regioes_conhecidas": [
+        "Valia",
+        "Carpa"
+      ],
+      "caracteristicas": "Tundras, militarização e proximidade de Gremoria.",
+      "informacoes_pendentes": [
+        "Fronteiras internas",
+        "Capitais",
+        "Relações com Gremoria",
+        "Organização militar regional"
+      ]
     }
   ],
 
   "arquipelagos": {
     "maritimos": {
       "quantidade": 15,
-      "nomes": []
+      "nomes": [],
+      "localizacoes": [],
+      "observacao": "Existem quinze arquipélagos marítimos, mas seus nomes e suas localizações ainda não foram documentados."
     },
     "flutuantes": {
       "quantidade": 7,
       "nomes": [],
-      "sustentacao": "Cristais de mana"
+      "localizacoes": [],
+      "sustentacao": "Cristais de mana",
+      "observacao": "Existem sete arquipélagos flutuantes sustentados por cristais de mana. Não inventar mecanismos adicionais de sustentação."
     }
   },
 
@@ -71,7 +159,13 @@
     "Não inventar capitais como se fossem informações confirmadas.",
     "Cada continente possui diversidade interna.",
     "Regiões desconhecidas podem ser exploradas durante a campanha, mas devem ser registradas quando estabelecidas.",
-    "Viagens devem respeitar distâncias, transporte, clima e condições geográficas."
+    "Viagens devem respeitar distâncias, transporte, clima e condições geográficas.",
+    "Não presumir que regiões com nomes semelhantes a lugares do mundo real possuam necessariamente a mesma geografia ou história.",
+    "Não confundir continente, país, império, região, ducado ou cidade.",
+    "Não presumir que todas as regiões conhecidas sejam países independentes.",
+    "A proximidade geográfica não significa automaticamente aliança ou relação diplomática.",
+    "Descobertas geográficas devem ser registradas sem apagar informações anteriores.",
+    "Rotas e distâncias desconhecidas devem permanecer não documentadas até serem estabelecidas."
   ],
 
   "informacoes_pendentes": [
@@ -82,6 +176,11 @@
     "Localização dos arquipélagos",
     "Climas detalhados",
     "Rotas comerciais",
-    "Distâncias entre regiões"
+    "Distâncias entre regiões",
+    "Distribuição dos países e impérios",
+    "Geografia marítima",
+    "Geografia dos arquipélagos flutuantes",
+    "Principais rios, montanhas e cadeias vulcânicas",
+    "Rotas de transporte terrestre, marítimo e aéreo"
   ]
 }
