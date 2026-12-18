@@ -1,12 +1,20 @@
+
 {
-  "arquivo": "economia.json",
-  "versao": "1.0",
+  "projeto": "Imperiosos em Guerra",
+  "arquivo": "Economia.json",
+  "versao": "1.1",
+  "status": "canonico",
 
   "moeda": {
     "nome": "Ouro Continental",
     "sigla": "OC",
     "referencia_de_valor": "Poder de compra aproximadamente equivalente a um dólar americano no modelo fictício.",
-    "observacao": "Essa referência não representa uma conversão monetária real."
+    "observacao": "Essa referência não representa uma conversão monetária real.",
+    "regras": [
+      "Não tratar a referência como cotação monetária real.",
+      "Não presumir que o poder de compra seja idêntico em todas as regiões.",
+      "Diferenças regionais de preços devem ser estabelecidas durante a campanha."
+    ]
   },
 
   "distribuicao_de_riqueza": {
@@ -19,7 +27,8 @@
     "demais_nobres_e_mercadores": {
       "porcentagem": 45
     },
-    "observacao": "Distribuição apresentada pelo Codex. Não representa necessariamente a renda individual de cada habitante."
+    "observacao": "Distribuição apresentada pelo Codex. Não representa necessariamente a renda individual de cada habitante.",
+    "total_percentual": 100
   },
 
   "principais_setores": [
@@ -46,15 +55,25 @@
     "Impostos variam conforme a autoridade e a região.",
     "O comércio depende de transporte, segurança e infraestrutura.",
     "A riqueza não está distribuída igualmente.",
-    "A economia de cada região deve respeitar suas características."
+    "A economia de cada região deve respeitar suas características.",
+    "A produção depende de recursos, mão de obra, tecnologia e infraestrutura.",
+    "A disponibilidade de produtos pode variar conforme a região e a época.",
+    "Crises econômicas podem produzir consequências políticas e sociais.",
+    "Não presumir que todos os territórios utilizam os mesmos preços e condições comerciais."
   ],
 
   "personagem": {
     "nome": "Diablo Gremort",
     "estipendio_mensal_pretendido": 20000,
     "moeda": "Ouro Continental",
-    "situacao": "Ainda não confirmado pelo imperador",
-    "observacao": "O valor é uma reivindicação apresentada por Diablo, não uma renda já recebida."
+    "situacao": "Prometido pelo Imperador, mas ainda não confirmado como pagamento efetivo.",
+    "observacao": "O valor não deve ser tratado como renda recebida ou patrimônio disponível de Diablo.",
+    "controle_financeiro": {
+      "pagamentos_confirmados": [],
+      "dividas_confirmadas": [],
+      "propriedades_confirmadas": [],
+      "saldo_atual": "Não documentado neste arquivo"
+    }
   },
 
   "informacoes_pendentes": [
@@ -65,7 +84,11 @@
     "Preços de cristais de mana",
     "Comércio entre impérios",
     "Bancos e sistemas de crédito",
-    "Inflação e crises econômicas"
+    "Inflação e crises econômicas",
+    "Sistema de heranças",
+    "Propriedade de terras",
+    "Tributação da nobreza",
+    "Diferenças de poder de compra entre regiões"
   ],
 
   "regras_para_o_mestre": [
@@ -73,6 +96,11 @@
     "Manter coerência entre riqueza, posição social e poder econômico.",
     "Registrar pagamentos, dívidas e propriedades importantes.",
     "Não conceder dinheiro ao protagonista sem uma justificativa narrativa.",
-    "Considerar consequências econômicas de decisões políticas e militares."
+    "Considerar consequências econômicas de decisões políticas e militares.",
+    "Distinguir dinheiro prometido, solicitado, autorizado e efetivamente recebido.",
+    "Não alterar retroativamente saldos ou registros financeiros.",
+    "Registrar a origem e o destino de transações importantes.",
+    "Considerar o tempo necessário para pagamentos, transferências e negociações.",
+    "Não presumir que riqueza significa disponibilidade imediata de dinheiro."
   ]
 }
