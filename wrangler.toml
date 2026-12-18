@@ -5,5 +5,5 @@ compatibility_date = "2026-12-18"
 [[d1_databases]]
 binding = "DB"
 database_name = "imperiosos-memoria"
-database_id = "PREENCHER_DEPOIS"
+database_id = "db229831"
 migrations_dir = "banco"
