@@ -1,22 +1,44 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Imperiosos em Guerra</title>
+    <title>Impérios em Guerra</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+
     <header>
-        <h1>Imperiosos em Guerra</h1>
+        <h1>IMPÉRIOS EM GUERRA</h1>
         <p>O destino dos impérios está em suas mãos.</p>
     </header>
 
     <main>
-        <h2>Um mundo em constante transformação</h2>
-        <p>Suas decisões moldam reinos, alianças, guerras e o futuro da história.</p>
-     </main>
+        <section class="boas-vindas">
+            <h2>Um mundo aguarda por você.</h2>
+            <p>
+                Construa seu legado, governe seus territórios,
+                forme alianças e escreva sua própria história.
+            </p>
+        </section>
+
+        <section class="menu">
+            <button onclick="novoJogo()">NOVO JOGO</button>
+            <button onclick="continuarJogo()">CONTINUAR CAMPANHA</button>
+            <button onclick="mostrarPersonagem()">PERSONAGEM</button>
+            <button onclick="mostrarMundo()">MUNDO</button>
+        </section>
+
+        <section id="conteudo">
+            <h2>O início de uma nova era</h2>
+            <p>Escolha uma opção para começar sua jornada.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Impérios em Guerra — Um mundo, infinitas possibilidades.</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
