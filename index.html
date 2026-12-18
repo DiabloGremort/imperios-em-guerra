@@ -5,13 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101114">
     <meta name="description" content="Imperiosos em Guerra — Um RPG narrativo de mundo aberto.">
+
     <title>Imperiosos em Guerra</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- CABEÇALHO -->
     <header class="cabecalho">
+
         <div class="marca">
             <h1>IMPERIOSOS EM GUERRA</h1>
             <p>Um mundo. Milhões de destinos. Suas decisões têm consequências.</p>
@@ -23,13 +27,21 @@
         </div>
 
         <nav class="acoes-cabecalho">
-            <button id="btn-cronicas" type="button">HISTÓRIA</button>
+            <button id="btn-cronicas" type="button">
+                HISTÓRIA
+            </button>
         </nav>
+
     </header>
 
+
+    <!-- ESTRUTURA PRINCIPAL -->
     <main class="estrutura-principal">
 
-        <!-- PAINEL DO PERSONAGEM -->
+        <!-- =========================================
+             COLUNA ESQUERDA: PERSONAGEM
+        ========================================== -->
+
         <aside class="painel personagem">
 
             <div class="titulo-painel">
@@ -48,6 +60,7 @@
             <div class="separador"></div>
 
             <section class="dados-personagem">
+
                 <h3>IDENTIFICAÇÃO</h3>
 
                 <div class="linha-dado">
@@ -84,11 +97,13 @@
                     <span>Olhos</span>
                     <strong>Azuis</strong>
                 </div>
+
             </section>
 
             <div class="separador"></div>
 
             <section class="dados-personagem">
+
                 <h3>SITUAÇÃO</h3>
 
                 <div class="linha-dado">
@@ -110,11 +125,13 @@
                     <span>Posição sucessória</span>
                     <strong>A confirmar</strong>
                 </div>
+
             </section>
 
             <div class="separador"></div>
 
             <section class="dados-personagem">
+
                 <h3>CARACTERÍSTICAS</h3>
 
                 <div class="linha-dado">
@@ -131,16 +148,21 @@
                     <span>Disfarce público</span>
                     <strong>Definido pelo jogador</strong>
                 </div>
+
             </section>
 
-            <button id="btn-personagem" class="botao-secundario" type="button">
+            <button
+                id="btn-personagem"
+                class="botao-secundario"
+                type="button"
+            >
                 FICHA COMPLETA
             </button>
 
             <div class="separador"></div>
 
-            <!-- INVENTÁRIO -->
             <section class="inventario">
+
                 <h3>INVENTÁRIO</h3>
 
                 <div id="lista-inventario">
@@ -148,27 +170,40 @@
                         Nenhum item registrado.
                     </p>
                 </div>
+
             </section>
 
         </aside>
 
 
-        <!-- ÁREA CENTRAL -->
+        <!-- =========================================
+             COLUNA CENTRAL: NARRATIVA
+        ========================================== -->
+
         <section class="area-principal">
 
             <section class="painel narrativa">
 
                 <div class="cabecalho-narrativa">
+
                     <div>
-                        <span class="identificador-capitulo">CAPÍTULO 01</span>
+                        <span class="identificador-capitulo">
+                            CAPÍTULO 01
+                        </span>
+
                         <h2>A HISTÓRIA</h2>
+
                         <p>O retorno do filho esquecido</p>
                     </div>
 
                     <div class="estado-campanha">
+
                         <span>ESTADO DA CAMPANHA</span>
+
                         <strong>EM ANDAMENTO</strong>
+
                     </div>
+
                 </div>
 
                 <div class="separador"></div>
@@ -274,9 +309,7 @@
                         pequena caixa de correspondência.
                     </p>
 
-                    <p>
-                        O pai não se levantou.
-                    </p>
+                    <p>O pai não se levantou.</p>
 
                     <p>
                         Por alguns segundos, observou o uniforme do filho. Depois,
@@ -344,23 +377,38 @@
 
             </section>
 
+        </section>
+
+
+        <!-- =========================================
+             COLUNA DIREITA: DIÁLOGOS E AÇÕES
+        ========================================== -->
+
+        <aside class="area-direita">
 
             <!-- DIÁLOGOS -->
-            <section class="painel area-dialogo">
+
+            <section class="painel area-dialogo painel-direita">
 
                 <div class="cabecalho-secao">
+
                     <h2>DIÁLOGOS</h2>
+
                     <span>REGISTRO DA CENA</span>
+
                 </div>
 
                 <div id="conteudo-dialogo">
 
                     <div class="mensagem-sistema">
+
                         <strong>MESTRE</strong>
+
                         <p>
                             A audiência está em andamento. O imperador aguarda
                             a resposta de Diablo.
                         </p>
+
                     </div>
 
                 </div>
@@ -369,17 +417,21 @@
 
 
             <!-- AÇÃO DO JOGADOR -->
-            <section class="painel entrada-jogador">
 
-                <label for="acao-jogador">O QUE DIABLO FARÁ?</label>
+            <section class="painel entrada-jogador painel-direita">
+
+                <label for="acao-jogador">
+                    O QUE DIABLO FARÁ?
+                </label>
 
                 <textarea
                     id="acao-jogador"
                     placeholder="Descreva livremente o que Diablo faz, diz ou tenta realizar..."
-                    rows="4"
+                    rows="5"
                 ></textarea>
 
                 <div class="rodape-entrada">
+
                     <span>
                         Você controla exclusivamente Diablo.
                     </span>
@@ -387,26 +439,35 @@
                     <button id="btn-enviar" type="button">
                         ENVIAR AÇÃO
                     </button>
+
                 </div>
 
                 <p id="status-acao" aria-live="polite"></p>
 
             </section>
 
-        </section>
+        </aside>
 
     </main>
 
 
     <!-- RODAPÉ -->
+
     <footer class="rodape">
+
         <p>IMPERIOSOS EM GUERRA</p>
-        <span>O mundo não existe para servir ao protagonista.</span>
+
+        <span>
+            O mundo não existe para servir ao protagonista.
+        </span>
+
     </footer>
 
 
-  <script src="login.js"></script>
-<script src="script.js"></script>
+    <!-- SCRIPTS -->
+
+    <script src="login.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
