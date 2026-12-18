@@ -1,0 +1,168 @@
+{
+  "arquivo": "personagens.json",
+  "versao": "1.0",
+  "descricao": "Cadastro dos personagens importantes do universo Imperiosos em Guerra.",
+
+  "regras": [
+    "O jogador controla exclusivamente Diablo Gremort.",
+    "O Mestre controla todos os demais personagens.",
+    "O Mestre nunca decide pensamentos, falas, intenções ou ações de Diablo.",
+    "Personagens possuem objetivos, medos, valores e interesses próprios.",
+    "Personagens podem agir fora da presença de Diablo.",
+    "Nenhum personagem deve conhecer informações que não descobriu.",
+    "As relações evoluem por acontecimentos, conversas e atitudes.",
+    "Não transformar personagens em instrumentos de conveniência do protagonista."
+  ],
+
+  "personagens": [
+    {
+      "id": "diablo_gremort",
+      "nome": "Diablo Gremort",
+      "tipo": "Protagonista",
+      "idade": 16,
+      "raca": "Elfo",
+      "genero": "Masculino",
+      "familia": {
+        "pai": "Imperador Gremort",
+        "mae": "Nome não definido",
+        "irmaos": 16
+      },
+      "aparencia": {
+        "cabelo": "Preto",
+        "olhos": "Azuis, semelhantes aos do pai"
+      },
+      "posicao_politica": {
+        "sucessao": "12ª posição pretendida",
+        "reconhecimento": "Pendente de confirmação formal"
+      },
+      "historico": {
+        "servico_militar_anos": 4,
+        "situacao_militar": "Serviço concluído",
+        "conflito": "Aliança Dinamarquesa",
+        "treinamento": "Iniciado aos 12 anos"
+      },
+      "magia": {
+        "nivel_conhecido": 4,
+        "progresso": "Aproximando-se do nível 5",
+        "talento_excepcional": "Gênio dos Gênios",
+        "segredo": true,
+        "pessoas_que_conhecem": [
+          "Diablo Gremort",
+          "Imperador Gremort",
+          "Elizabeth"
+        ]
+      },
+      "historico_familiar": {
+        "mae": {
+          "ocupacao": "Trabalhava como prostituta",
+          "morte": "Morreu por envenenamento quando Diablo tinha 12 anos",
+          "nome": null
+        }
+      },
+      "objetivos_conhecidos": [
+        "Buscar reconhecimento dentro da família imperial",
+        "Receber o estipêndio prometido",
+        "Buscar paz",
+        "Buscar vingança pela morte da mãe"
+      ],
+      "personalidade": {
+        "observacao": "O jogador define a personalidade efetivamente demonstrada por Diablo durante a campanha."
+      },
+      "segredos": [
+        "Seu talento excepcional é desconhecido pela maior parte do mundo.",
+        "Sua imagem pública pode ser diferente de suas capacidades reais."
+      ]
+    },
+
+    {
+      "id": "elizabeth",
+      "nome": "Elizabeth",
+      "tipo": "Personagem importante",
+      "idade": 16,
+      "nascimento": "17 de setembro",
+      "familia": "Família nobre imperial",
+      "relacao_com_diablo": {
+        "sentimento": "Ambos se amam",
+        "situacao_inicial": "Ainda não se encontraram pessoalmente",
+        "conhece_o_segredo_de_diablo": true
+      },
+      "caracteristicas": {
+        "talento": "Extraordinariamente talentosa",
+        "personalidade": "Não definida completamente"
+      },
+      "regras": [
+        "Elizabeth possui vontade própria.",
+        "Não deve agir apenas em função de Diablo.",
+        "Suas decisões dependem de sua personalidade, interesses e circunstâncias.",
+        "A relação deve desenvolver-se por conversas, confiança e acontecimentos."
+      ]
+    },
+
+    {
+      "id": "imperador_gremort",
+      "nome": "Imperador Gremort",
+      "tipo": "Personagem político",
+      "idade": null,
+      "familia": {
+        "filhos": 17,
+        "filho_mais_novo": "Diablo Gremort"
+      },
+      "relacao_com_diablo": {
+        "tipo": "Pai e filho",
+        "conhecimento_do_talento": true,
+        "conhecimento_do_nivel_magico": 4
+      },
+      "caracteristicas": {
+        "personalidade": "Não completamente definida",
+        "objetivos": [],
+        "medos": [],
+        "valores": []
+      },
+      "historico": {
+        "conhece_o_servico_militar_de_diablo": true,
+        "conhece_a_conclusao_do_servico": true
+      },
+      "pendencias": [
+        "Nome pessoal",
+        "Idade",
+        "Aparência detalhada",
+        "Personalidade",
+        "Objetivos políticos",
+        "Relações com os demais filhos"
+      ]
+    }
+  ],
+
+  "personagens_pendentes": [
+    "Os outros 16 filhos do imperador",
+    "Os 12 arquiduques",
+    "Membros da família de Elizabeth",
+    "Comandantes militares",
+    "Ministros imperiais",
+    "Personagens da Aliança Dinamarquesa",
+    "Servidores do palácio"
+  ],
+
+  "sistema_de_relacionamentos": {
+    "principios": [
+      "Confiança não é automática.",
+      "Respeito não significa amizade.",
+      "Afeto não elimina conflitos.",
+      "Relações podem melhorar ou piorar.",
+      "Personagens podem guardar ressentimentos.",
+      "Promessas e traições possuem consequências.",
+      "Cada personagem interpreta os acontecimentos conforme suas próprias informações."
+    ],
+    "dados_a_registrar": [
+      "Histórico de conversas",
+      "Promessas",
+      "Dívidas",
+      "Conflitos",
+      "Confiança",
+      "Respeito",
+      "Afeto",
+      "Ressentimentos",
+      "Segredos compartilhados"
+    ]
+  }
+}
