@@ -1,123 +1,312 @@
+/* =====================================
+   IMPERIOSOS EM GUERRA
+   SISTEMA PRINCIPAL
+===================================== */
 
 const jogo = {
-    jogador: {
-        nome: "",
-        reino: "",
-        ano: 1200
+    protagonista: {
+        nome: "Diablo Gremort",
+        idade: 16,
+        raca: "Elfo",
+        imperio: "Gremort",
+        poderSecreto: 4,
+        proximoNivel: 5,
+        disfarce: "Ativo",
+        posicaoSucessoria: "A reivindicar o 12º lugar"
     },
 
-    iniciado: false
+    campanha: {
+        iniciada: true,
+        local: "Sala do Trono de Obsidiana",
+        fase: "Prólogo"
+    }
 };
 
-function novoJogo() {
-    const nome = prompt("Qual será o nome do seu personagem?");
+const CHAVE_MEMORIA = "imperiosos_em_guerra_acoes";
 
-    if (!nome || nome.trim() === "") {
-        alert("Você precisa informar um nome!");
-        return;
-    }
+const conteudoNarrativa = document.getElementById(
+    "conteudo-narrativa"
+);
 
-    const reino = prompt("Qual será o nome do seu reino?");
+const narrativaInicial = conteudoNarrativa.innerHTML;
 
-    if (!reino || reino.trim() === "") {
-        alert("Você precisa informar um reino!");
-        return;
-    }
+let acoes = [];
+let telaAtual = "narrativa";
 
-    jogo.jogador.nome = nome.trim();
-    jogo.jogador.reino = reino.trim();
-    jogo.jogador.ano = 1200;
-    jogo.iniciado = true;
 
-    salvarJogo();
+/* =====================================
+   MEMÓRIA LOCAL
+===================================== */
 
-    document.getElementById("conteudo").innerHTML = `
-        <h2>Uma nova era começou!</h2>
-        <p>Bem-vindo, ${escapar(nome)}.</p>
-        <p>Seu reino é ${escapar(reino)}.</p>
-        <p>Ano atual: ${jogo.jogador.ano}</p>
-    `;
-}
+function carregarMemoria() {
+    try {
+        const dados = localStorage.getItem(CHAVE_MEMORIA);
 
-function salvarJogo() {
-    localStorage.setItem("imperios_em_guerra", JSON.stringify(jogo));
-}
+        if (dados) {
+            const carregados = JSON.parse(dados);
 
-function carregarJogo() {
-    const dados = localStorage.getItem("imperios_em_guerra");
-
-    if (dados) {
-        try {
-            const salvo = JSON.parse(dados);
-
-            if (
-                salvo &&
-                salvo.jogador &&
-                typeof salvo.jogador.nome === "string" &&
-                typeof salvo.jogador.reino === "string" &&
-                Number.isFinite(salvo.jogador.ano) &&
-                typeof salvo.iniciado === "boolean"
-            ) {
-                jogo.jogador = salvo.jogador;
-                jogo.iniciado = salvo.iniciado;
+            if (Array.isArray(carregados)) {
+                acoes = carregados.filter(
+                    item =>
+                        item &&
+                        typeof item.texto === "string" &&
+                        typeof item.data === "string"
+                );
             }
-        } catch (erro) {
-            console.error("Não foi possível carregar a campanha.", erro);
         }
+    } catch (erro) {
+        console.error("Erro ao carregar memória:", erro);
+        acoes = [];
     }
 }
 
-function continuarJogo() {
-    carregarJogo();
+function salvarMemoria() {
+    try {
+        localStorage.setItem(
+            CHAVE_MEMORIA,
+            JSON.stringify(acoes)
+        );
+    } catch (erro) {
+        alert("Não foi possível salvar as ações neste navegador.");
+        console.error(erro);
+    }
+}
 
-    if (!jogo.iniciado) {
-        alert("Nenhuma campanha encontrada. Comece um novo jogo!");
+
+/* =====================================
+   REGISTRO DE AÇÕES
+===================================== */
+
+function criarRegistro(acao) {
+    const registro = document.createElement("div");
+
+    registro.className = "registro-acao";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = "Ação de Diablo";
+
+    const texto = document.createElement("p");
+    texto.textContent = acao.texto;
+
+    const aviso = document.createElement("small");
+    aviso.textContent =
+        "Registrada localmente. Aguardando integração com o Mestre.";
+
+    registro.appendChild(titulo);
+    registro.appendChild(texto);
+    registro.appendChild(aviso);
+
+    return registro;
+}
+
+function mostrarNarrativa() {
+    telaAtual = "narrativa";
+
+    conteudoNarrativa.innerHTML = narrativaInicial;
+
+    acoes.forEach(acao => {
+        conteudoNarrativa.appendChild(
+            criarRegistro(acao)
+        );
+    });
+}
+
+
+/* =====================================
+   ENVIAR AÇÃO DO JOGADOR
+===================================== */
+
+function enviarAcao() {
+    const campo = document.getElementById("acao-jogador");
+
+    const texto = campo.value.trim();
+
+    if (!texto) {
+        alert("Descreva uma ação antes de enviar.");
         return;
     }
 
-    mostrarPersonagem();
+    const novaAcao = {
+        texto: texto,
+        data: new Date().toISOString()
+    };
+
+    acoes.push(novaAcao);
+
+    salvarMemoria();
+
+    mostrarNarrativa();
+
+    campo.value = "";
+
+    alert(
+        "Sua ação foi registrada! A integração com o Mestre ainda será construída."
+    );
 }
+
+
+/* =====================================
+   FICHA DO PERSONAGEM
+===================================== */
 
 function mostrarPersonagem() {
-    carregarJogo();
+    telaAtual = "personagem";
 
-    if (!jogo.iniciado) {
-        alert("Você ainda não começou uma campanha!");
-        return;
-    }
+    conteudoNarrativa.innerHTML = `
+        <h3>Diablo Gremort</h3>
 
-    document.getElementById("conteudo").innerHTML = `
-        <h2>Ficha do personagem</h2>
-        <p>Nome: ${escapar(jogo.jogador.nome)}</p>
-        <p>Reino: ${escapar(jogo.jogador.reino)}</p>
-        <p>Ano: ${jogo.jogador.ano}</p>
+        <p><strong>Idade:</strong> 16 anos.</p>
+
+        <p><strong>Raça:</strong> Elfo.</p>
+
+        <p><strong>Origem:</strong> Família Imperial de Gremort.</p>
+
+        <p><strong>Posição sucessória:</strong>
+        Reivindicação do 12º lugar.</p>
+
+        <p><strong>Poder secreto:</strong> Nível 4,
+        próximo do nível 5.</p>
+
+        <p><strong>Disfarce:</strong> Ativo.
+        Diablo finge ser fraco, fútil e tolo diante da corte.</p>
+
+        <p><strong>Histórico:</strong>
+        Começou seu treinamento aos 12 anos e retornou
+        recentemente do serviço militar.</p>
+
+        <p><strong>Característica:</strong>
+        Extremamente desconfiado de comidas e bebidas
+        oferecidas por terceiros.</p>
+
+        <div class="destaque">
+            O verdadeiro potencial de Diablo permanece
+            escondido dos olhos da corte.
+        </div>
+
+        <button onclick="mostrarNarrativa()">
+            VOLTAR À NARRATIVA
+        </button>
     `;
 }
+
+
+/* =====================================
+   INFORMAÇÕES DO MUNDO
+===================================== */
 
 function mostrarMundo() {
-    carregarJogo();
+    telaAtual = "mundo";
 
-    if (!jogo.iniciado) {
-        alert("Comece uma campanha para conhecer o mundo!");
-        return;
-    }
+    conteudoNarrativa.innerHTML = `
+        <h3>O Mundo Conhecido</h3>
 
-    document.getElementById("conteudo").innerHTML = `
-        <h2>O mundo conhecido</h2>
-        <p>Seu reino: ${escapar(jogo.jogador.reino)}</p>
-        <p>Ano atual: ${jogo.jogador.ano}</p>
-        <p>A história ainda está sendo escrita...</p>
+        <p>Um mundo de dimensões colossais,
+        onde indústria, magia e política se misturam.</p>
+
+        <h3>Geopolítica</h3>
+
+        <p><strong>Continentes:</strong> 9.</p>
+
+        <p><strong>Impérios:</strong> 18.</p>
+
+        <p><strong>Países:</strong> 274.</p>
+
+        <p><strong>Ducados e cidades independentes:</strong> 329.</p>
+
+        <h3>Império Gremort</h3>
+
+        <p>É a maior potência militar do planeta
+        e o único império que conquistou sozinho
+        um continente inteiro: Gremoria.</p>
+
+        <h3>Aliança Dinamarquesa</h3>
+
+        <p>Formada pelos impérios Ostra e Áustria,
+        além de 47 países e 74 ducados.</p>
+
+        <div class="destaque">
+            O mundo não existe apenas para Diablo.
+            Outros governos, povos e interesses continuam
+            fazendo parte da história.
+        </div>
+
+        <button onclick="mostrarNarrativa()">
+            VOLTAR À NARRATIVA
+        </button>
     `;
 }
 
-function escapar(texto) {
-    return texto.replace(/[&<>"']/g, caractere => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[caractere]);
+
+/* =====================================
+   CRÔNICAS DA CAMPANHA
+===================================== */
+
+function mostrarCronicas() {
+    telaAtual = "cronicas";
+
+    conteudoNarrativa.innerHTML = `
+        <h3>Crônicas da Campanha</h3>
+
+        <p>Registro das decisões tomadas pelo jogador.</p>
+    `;
+
+    if (acoes.length === 0) {
+        const mensagem = document.createElement("p");
+
+        mensagem.textContent =
+            "Nenhuma ação foi registrada ainda.";
+
+        conteudoNarrativa.appendChild(mensagem);
+    }
+
+    acoes.forEach((acao, indice) => {
+        const registro = document.createElement("div");
+
+        registro.className = "registro-acao";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = "Ação " + (indice + 1);
+
+        const texto = document.createElement("p");
+        texto.textContent = acao.texto;
+
+        registro.appendChild(titulo);
+        registro.appendChild(texto);
+
+        conteudoNarrativa.appendChild(registro);
+    });
+
+    const botao = document.createElement("button");
+
+    botao.textContent = "VOLTAR À NARRATIVA";
+    botao.onclick = mostrarNarrativa;
+
+    conteudoNarrativa.appendChild(botao);
 }
 
-carregarJogo();
+
+/* =====================================
+   INICIALIZAÇÃO
+===================================== */
+
+document
+    .getElementById("btn-enviar")
+    .addEventListener("click", enviarAcao);
+
+document
+    .getElementById("btn-personagem")
+    .addEventListener("click", mostrarPersonagem);
+
+document
+    .getElementById("btn-cronicas")
+    .addEventListener("click", mostrarCronicas);
+
+document
+    .getElementById("btn-mundo")
+    .addEventListener("click", mostrarMundo);
+
+carregarMemoria();
+
+mostrarNarrativa();
+
+console.log("Imperiosos em Guerra iniciado.");
