@@ -1,11 +1,15 @@
+
 {
-  "arquivo": "tecnologia.json",
-  "versao": "1.0",
+  "projeto": "Imperiosos em Guerra",
+  "arquivo": "Tecnologia.json",
+  "versao": "1.1",
+  "status": "canonico",
 
   "periodo_tecnologico": {
     "inspiracao_geral": "Primeira Guerra Mundial",
     "medicina": "Inspirada aproximadamente na medicina da Segunda Guerra Mundial, mas ainda imperfeita.",
-    "observacao": "O mundo possui características próprias e não corresponde exatamente à história da Terra."
+    "observacao": "O mundo possui características próprias e não corresponde exatamente à história da Terra.",
+    "regra": "As referências históricas servem como parâmetros de comparação, não como reprodução exata da história terrestre."
   },
 
   "tecnologias_existentes": [
@@ -39,6 +43,24 @@
     }
   ],
 
+  "medicina": {
+    "referencia_historica": "Segunda Guerra Mundial",
+    "situacao": "Desenvolvimento médico imperfeito.",
+    "observacoes": [
+      "A referência histórica não significa que todos os tratamentos estejam disponíveis.",
+      "O acesso à medicina depende da região, da infraestrutura e dos recursos disponíveis.",
+      "A qualidade do atendimento pode variar entre classes sociais e territórios.",
+      "A magia de cura não deve substituir automaticamente a medicina convencional."
+    ],
+    "informacoes_pendentes": [
+      "Hospitais e instituições médicas",
+      "Medicamentos disponíveis",
+      "Tratamentos conhecidos",
+      "Formação dos profissionais",
+      "Diferenças regionais no atendimento"
+    ]
+  },
+
   "recursos_importantes": [
     "Carvão",
     "Metais",
@@ -53,7 +75,12 @@
     "Uma tecnologia não se torna comum apenas porque foi inventada.",
     "A produção depende de recursos, conhecimento, mão de obra e infraestrutura.",
     "A tecnologia pode variar entre regiões e impérios.",
-    "A magia pode influenciar a tecnologia, mas não elimina automaticamente suas limitações."
+    "A magia pode influenciar a tecnologia, mas não elimina automaticamente suas limitações.",
+    "A existência de uma tecnologia não significa que todos tenham acesso a ela.",
+    "A manutenção e a operação das máquinas dependem de profissionais capacitados.",
+    "A expansão tecnológica exige tempo, investimento e infraestrutura.",
+    "Não introduzir tecnologias modernas sem desenvolvimento coerente dentro do universo.",
+    "Não presumir que todos os impérios possuem o mesmo nível tecnológico."
   ],
 
   "impactos_no_mundo": [
@@ -71,6 +98,16 @@
     "Sistemas de comunicação específicos",
     "Capacidade industrial de cada império",
     "Infraestrutura de transporte",
-    "Tecnologias exclusivas de cada região"
+    "Tecnologias exclusivas de cada região",
+    "Distribuição regional de conhecimentos técnicos"
+  ],
+
+  "instrucoes_ao_mestre": [
+    "Considerar o nível tecnológico de cada região antes de introduzir uma invenção.",
+    "Não conceder automaticamente tecnologias avançadas aos personagens.",
+    "Considerar custos, disponibilidade, manutenção e infraestrutura.",
+    "Diferenciar protótipos, tecnologias experimentais e tecnologias amplamente utilizadas.",
+    "Registrar invenções importantes e suas consequências.",
+    "Não confundir inspiração histórica com reprodução exata da história terrestre."
   ]
 }
