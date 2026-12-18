@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101114">
     <meta name="description" content="Imperiosos em Guerra — Um RPG narrativo de mundo aberto.">
+    <meta name="author" content="Imperiosos em Guerra">
 
     <title>Imperiosos em Guerra</title>
 
@@ -21,12 +22,12 @@
             <p>Um mundo. Milhões de destinos. Suas decisões têm consequências.</p>
         </div>
 
-        <div class="informacoes-imperio">
+        <div class="informacoes-imperio" aria-label="Informações do império">
             <span>IMPÉRIO GREMORT</span>
             <span>ANO 1200</span>
         </div>
 
-        <nav class="acoes-cabecalho">
+        <nav class="acoes-cabecalho" aria-label="Ações principais">
             <button id="btn-cronicas" type="button">
                 HISTÓRIA
             </button>
@@ -38,18 +39,15 @@
     <!-- ESTRUTURA PRINCIPAL -->
     <main class="estrutura-principal">
 
-        <!-- =========================================
-             COLUNA ESQUERDA: PERSONAGEM
-        ========================================== -->
-
-        <aside class="painel personagem">
+        <!-- COLUNA ESQUERDA: PERSONAGEM -->
+        <aside class="painel personagem" aria-label="Informações do personagem">
 
             <div class="titulo-painel">
                 <h2>PERSONAGEM</h2>
             </div>
 
-            <div class="retrato-personagem">
-                <div class="letra-retrato">D</div>
+            <div class="retrato-personagem" aria-label="Retrato de Diablo Gremort">
+                <div class="letra-retrato" aria-hidden="true">D</div>
             </div>
 
             <div class="identidade-personagem">
@@ -165,7 +163,7 @@
 
                 <h3>INVENTÁRIO</h3>
 
-                <div id="lista-inventario">
+                <div id="lista-inventario" aria-live="polite">
                     <p class="texto-vazio">
                         Nenhum item registrado.
                     </p>
@@ -176,11 +174,8 @@
         </aside>
 
 
-        <!-- =========================================
-             COLUNA CENTRAL: NARRATIVA
-        ========================================== -->
-
-        <section class="area-principal">
+        <!-- COLUNA CENTRAL: NARRATIVA -->
+        <section class="area-principal" aria-label="Narrativa da campanha">
 
             <section class="painel narrativa">
 
@@ -188,7 +183,7 @@
 
                     <div>
                         <span class="identificador-capitulo">
-                            CAPÍTULO 01
+                            CAPÍTULO 29
                         </span>
 
                         <h2>A HISTÓRIA</h2>
@@ -208,7 +203,7 @@
 
                 <div class="separador"></div>
 
-                <article id="conteudo-narrativa">
+                <article id="conteudo-narrativa" aria-live="polite">
 
                     <h3>O RETORNO DO FILHO ESQUECIDO</h3>
 
@@ -380,14 +375,10 @@
         </section>
 
 
-        <!-- =========================================
-             COLUNA DIREITA: DIÁLOGOS E AÇÕES
-        ========================================== -->
-
-        <aside class="area-direita">
+        <!-- COLUNA DIREITA: DIÁLOGOS E AÇÕES -->
+        <aside class="area-direita" aria-label="Diálogos e ações do jogador">
 
             <!-- DIÁLOGOS -->
-
             <section class="painel area-dialogo painel-direita">
 
                 <div class="cabecalho-secao">
@@ -398,7 +389,7 @@
 
                 </div>
 
-                <div id="conteudo-dialogo">
+                <div id="conteudo-dialogo" aria-live="polite" aria-relevant="additions">
 
                     <div class="mensagem-sistema">
 
@@ -417,7 +408,6 @@
 
 
             <!-- AÇÃO DO JOGADOR -->
-
             <section class="painel entrada-jogador painel-direita">
 
                 <label for="acao-jogador">
@@ -426,13 +416,16 @@
 
                 <textarea
                     id="acao-jogador"
+                    name="acao-jogador"
                     placeholder="Descreva livremente o que Diablo faz, diz ou tenta realizar..."
                     rows="5"
+                    maxlength="10000"
+                    aria-describedby="orientacao-acao status-acao"
                 ></textarea>
 
                 <div class="rodape-entrada">
 
-                    <span>
+                    <span id="orientacao-acao">
                         Você controla exclusivamente Diablo.
                     </span>
 
@@ -442,7 +435,7 @@
 
                 </div>
 
-                <p id="status-acao" aria-live="polite"></p>
+                <p id="status-acao" role="status" aria-live="polite"></p>
 
             </section>
 
@@ -452,7 +445,6 @@
 
 
     <!-- RODAPÉ -->
-
     <footer class="rodape">
 
         <p>IMPERIOSOS EM GUERRA</p>
@@ -465,7 +457,6 @@
 
 
     <!-- SCRIPTS -->
-
     <script src="login.js"></script>
     <script src="script.js"></script>
 
