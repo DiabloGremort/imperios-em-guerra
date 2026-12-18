@@ -1,3 +1,4 @@
+
 /* =====================================================
    IMPERIOSOS EM GUERRA
    Interface, universo, histórico e Mestre com IA
@@ -569,6 +570,101 @@ async function enviarAcao() {
 }
 
 /* =====================================================
+   RECUPERAÇÃO DE UM INTERVALO DO HISTÓRICO
+   ===================================================== */
+
+/*
+ * O Worker limita cada consulta de mensagens a 5.000.
+ *
+ * Quando uma consulta retorna exatamente 5.000,
+ * não sabemos se esse é o total verdadeiro ou se
+ * existem mensagens adicionais que foram cortadas.
+ *
+ * Por segurança:
+ *
+ * 1. Dividimos o intervalo de turnos pela metade.
+ * 2. Consultamos cada metade separadamente.
+ * 3. Se restar apenas um turno, usamos /api/turn/{n}.
+ *
+ * A rota individual recupera todas as mensagens
+ * daquele turno sem o limite de 5.000.
+ *
+ * Assim, não dependemos de uma paginação que o Worker
+ * ainda não implementa.
+ */
+
+async function buscarMensagensIntervalo(inicio, fim) {
+    const dados = await requisicaoAPI(
+        "/api/messages?from=" +
+        inicio + "&to=" + fim
+    );
+
+    const lista = Array.isArray(dados.messages)
+        ? dados.messages
+        : [];
+
+    /*
+     * Menos de 5.000 significa que a consulta
+     * não atingiu o limite máximo do Worker.
+     */
+
+    if (lista.length < 5000) {
+        return lista;
+    }
+
+    /*
+     * Se houver mais de um turno no intervalo,
+     * dividimos a consulta em duas partes.
+     */
+
+    if (inicio < fim) {
+        const meio = Math.floor(
+            (inicio + fim) / 2
+        );
+
+        const primeiraParte =
+            await buscarMensagensIntervalo(
+                inicio,
+                meio
+            );
+
+        const segundaParte =
+            await buscarMensagensIntervalo(
+                meio + 1,
+                fim
+            );
+
+        return [
+            ...primeiraParte,
+            ...segundaParte
+        ];
+    }
+
+    /*
+     * Se apenas um turno atingir 5.000 mensagens,
+     * buscamos esse turno pela rota individual.
+     */
+
+    const turnoCompleto = await requisicaoAPI(
+        "/api/turn/" + inicio
+    );
+
+    if (!Array.isArray(turnoCompleto.messages)) {
+        throw new Error(
+            "O servidor não retornou as mensagens do turno " +
+            inicio + "."
+        );
+    }
+
+    return turnoCompleto.messages.map(item => ({
+        ...item,
+        turn_number: Number(
+            turnoCompleto.turn?.turn_number || inicio
+        )
+    }));
+}
+
+/* =====================================================
    RECUPERAÇÃO DO HISTÓRICO PERMANENTE
    ===================================================== */
 
@@ -593,7 +689,9 @@ async function carregarHistoricoServidor() {
                 ? Number(lista.turns[0].turn_number)
                 : 0;
 
-        if (!ultimoTurno) {
+        if (!Number.isSafeInteger(ultimoTurno) ||
+            ultimoTurno <= 0) {
+
             /*
              * Se o banco ainda estiver vazio,
              * preservamos os registros locais antigos.
@@ -608,10 +706,18 @@ async function carregarHistoricoServidor() {
             return;
         }
 
+        /*
+         * O histórico é montado temporariamente.
+         * Não alteramos as mensagens locais até
+         * todas as consultas terminarem com sucesso.
+         */
+
         const mensagensServidor = [];
 
         /*
-         * Recupera os turnos em blocos.
+         * O Worker aceita intervalos de até 1.000 turnos.
+         * A função buscarMensagensIntervalo divide
+         * automaticamente intervalos muito grandes.
          */
 
         for (
@@ -624,62 +730,67 @@ async function carregarHistoricoServidor() {
                 ultimoTurno
             );
 
-            const dados = await requisicaoAPI(
-                "/api/messages?from=" +
-                inicio + "&to=" + fim
+            const lote = await buscarMensagensIntervalo(
+                inicio,
+                fim
             );
 
-            (dados.messages || []).forEach(item => {
-                mensagensServidor.push({
-                    tipo: item.speaker === "player"
-                        ? "jogador"
-                        : "sistema",
-
-                    autor: item.speaker === "player"
-                        ? "Diablo Gremort"
-                        : "Mestre",
-
-                    texto: item.original_text,
-                    data: item.created_at,
-                    turno: Number(item.turn_number),
-                    sequencia: Number(item.sequence_number)
-                });
-            });
+            mensagensServidor.push(...lote);
         }
 
         /*
-         * A ordem principal é turno e sequência.
+         * Ordena por turno e sequência.
          * Isso preserva a ordem original das falas.
          */
 
         mensagensServidor.sort((a, b) => {
-            if (a.turno !== b.turno) {
-                return a.turno - b.turno;
+            const turnoA = Number(a.turn_number);
+            const turnoB = Number(b.turn_number);
+
+            if (turnoA !== turnoB) {
+                return turnoA - turnoB;
             }
 
-            return a.sequencia - b.sequencia;
+            return (
+                Number(a.sequence_number) -
+                Number(b.sequence_number)
+            );
         });
 
         /*
-         * O histórico do servidor substitui os registros
-         * locais quando já existem turnos no D1.
+         * Converte as mensagens recebidas
+         * para o formato utilizado pela interface.
          */
 
-        mensagens = mensagensServidor.map(item => ({
-            tipo: item.tipo,
-            autor: item.autor,
-            texto: item.texto,
-            data: item.data,
-            turno: item.turno
+        const novasMensagens = mensagensServidor.map(item => ({
+            tipo: item.speaker === "player"
+                ? "jogador"
+                : "sistema",
+
+            autor: item.speaker === "player"
+                ? "Diablo Gremort"
+                : "Mestre",
+
+            texto: item.original_text,
+            data: item.created_at,
+            turno: Number(item.turn_number)
         }));
 
-        acoes = mensagens
+        const novasAcoes = novasMensagens
             .filter(item => item.tipo === "jogador")
             .map(item => ({
                 texto: item.texto,
                 data: item.data,
                 turno: item.turno
             }));
+
+        /*
+         * Só substituímos os dados locais depois
+         * de recuperar todos os intervalos.
+         */
+
+        mensagens = novasMensagens;
+        acoes = novasAcoes;
 
         salvarDados(CHAVE_ACOES, acoes);
         salvarDados(CHAVE_DIALOGOS, mensagens);
@@ -700,8 +811,17 @@ async function carregarHistoricoServidor() {
             erro
         );
 
+        /*
+         * Como as mensagens locais só são substituídas
+         * após a recuperação completa, uma falha não
+         * apaga o histórico que já estava no navegador.
+         */
+
+        atualizarDialogos();
+
         mostrarStatus(
-            "Não foi possível recuperar o histórico: " +
+            "Não foi possível recuperar todo o histórico. " +
+            "Os registros locais foram preservados. " +
             erro.message
         );
 
