@@ -1,14 +1,25 @@
 {
-  "arquivo": "imperios.json",
-  "versao": "1.1",
-  "descricao": "Registro político, econômico e administrativo dos impérios.",
+  "projeto": "Imperiosos em Guerra",
+  "arquivo": "Impérios.json",
+  "versao": "1.2",
+  "status": "canonico",
+  "descricao": "Registro político, econômico e administrativo dos impérios do mundo.",
+
+  "controle_documentacao": {
+    "total_de_imperios_no_mundo": 18,
+    "imperios_documentados": 1,
+    "imperios_a_documentar": 17,
+    "observacao": "A ausência de documentação não significa que um império não exista. Seus nomes, características e informações permanecem desconhecidos até serem estabelecidos."
+  },
 
   "regras_gerais": [
     "Existem 18 impérios no mundo.",
     "Não inventar nomes ou características oficiais dos impérios ainda não documentados.",
     "Cada império possui interesses, conflitos, instituições e relações diplomáticas próprias.",
     "As decisões políticas devem produzir consequências coerentes.",
-    "Nenhum império deve agir como se conhecesse informações que não recebeu."
+    "Nenhum império deve agir como se conhecesse informações que não recebeu.",
+    "Informações desconhecidas não devem ser tratadas como fatos.",
+    "Novos dados políticos devem ser registrados quando forem estabelecidos durante a campanha."
   ],
 
   "imperios": [
@@ -111,25 +122,7 @@
     }
   ],
 
-  "imperios_a_documentar": [
-    "Império 2",
-    "Império 3",
-    "Império 4",
-    "Império 5",
-    "Império 6",
-    "Império 7",
-    "Império 8",
-    "Império 9",
-    "Império 10",
-    "Império 11",
-    "Império 12",
-    "Império 13",
-    "Império 14",
-    "Império 15",
-    "Império 16",
-    "Império 17",
-    "Império 18"
-  ],
+  "imperios_a_documentar": [],
 
   "instrucoes_ao_mestre": [
     "A política deve ser tratada como um sistema de interesses.",
@@ -137,6 +130,8 @@
     "Decisões do protagonista podem alterar alianças e reputações.",
     "O mundo continua funcionando mesmo quando Diablo não está presente.",
     "Não conceder automaticamente títulos, dinheiro ou autoridade ao protagonista.",
-    "Toda mudança política importante deve ser registrada na memória da campanha."
+    "Toda mudança política importante deve ser registrada na memória da campanha.",
+    "Não preencher os dados dos impérios desconhecidos por suposição.",
+    "Distinguir informações oficiais, rumores, hipóteses e informações conhecidas pelos personagens."
   ]
 }
