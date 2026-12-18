@@ -1,6 +1,8 @@
+
 {
-  "arquivo": "militar.json",
-  "versao": "1.0",
+  "arquivo": "Militar.json",
+  "versao": "1.1",
+  "status": "canonico",
 
   "estrutura_militar": {
     "organizacao": [
@@ -10,18 +12,30 @@
       "Tropas",
       "Apoio logístico"
     ],
-    "observacao": "A estrutura detalhada de cada império ainda precisa ser documentada."
+    "observacao": "A estrutura detalhada de cada império ainda precisa ser documentada. Esta organização representa uma estrutura geral de referência, não uma confirmação de que todos os impérios possuem exatamente a mesma organização."
   },
 
   "contexto_gremort": {
     "participacao_militar_da_populacao": "30%",
-    "observacao": "O Codex apresenta essa proporção para a população de Gremort. Não significa que todos estejam simultaneamente em combate."
+    "observacao": "O Codex apresenta essa proporção para a população de Gremort. Não significa que todos estejam simultaneamente em combate. A composição exata desse grupo ainda não está detalhada."
   },
 
   "conflito_conhecido": {
     "nome": "Conflito contra a Aliança Dinamarquesa",
     "situacao": "Conflito mencionado no histórico de Diablo",
-    "detalhes": "Não inventar causas, resultados ou tratados ainda não documentados."
+    "detalhes": "Não inventar causas, resultados, tratados, participantes específicos ou consequências ainda não documentadas.",
+    "informacoes_confirmadas": [
+      "Diablo participou do conflito durante quatro anos.",
+      "Seu serviço militar foi concluído."
+    ],
+    "informacoes_pendentes": [
+      "Causas do conflito",
+      "Data de início e término",
+      "Participantes",
+      "Resultado",
+      "Tratados",
+      "Consequências territoriais e políticas"
+    ]
   },
 
   "historico_diablo": {
@@ -30,7 +44,10 @@
     "situacao": "Serviço militar concluído",
     "inicio_do_treinamento": "Aos 12 anos",
     "nivel_atual": 4,
-    "observacao": "O jogador decide como Diablo utiliza sua experiência militar."
+    "experiencia_militar": "Possui quatro anos de experiência de serviço militar.",
+    "patente": "Não documentada",
+    "comando_de_tropas": "Não confirmado",
+    "observacao": "O nível 4 é um dado do histórico de Diablo e não deve ser interpretado automaticamente como patente militar. O jogador decide como Diablo utiliza sua experiência militar, respeitando as circunstâncias e capacidades estabelecidas na narrativa."
   },
 
   "fatores_militares": [
@@ -43,7 +60,11 @@
     "Comunicação",
     "Transporte",
     "Informações disponíveis",
-    "Interesses políticos"
+    "Interesses políticos",
+    "Estado dos equipamentos",
+    "Condições de saúde das tropas",
+    "Capacidade de reposição de recursos",
+    "Coordenação entre unidades"
   ],
 
   "logistica": {
@@ -56,7 +77,14 @@
       "Comunicações",
       "Recursos financeiros"
     ],
-    "regra": "Operações militares dependem de recursos e organização. A falta deles pode comprometer os objetivos."
+    "regra": "Operações militares dependem de recursos e organização. A falta deles pode comprometer objetivos, provocar atrasos e gerar consequências para soldados e civis.",
+    "principios": [
+      "Recursos não são ilimitados.",
+      "O transporte depende da infraestrutura disponível.",
+      "A manutenção exige materiais, profissionais e tempo.",
+      "Condições ambientais podem prejudicar o abastecimento.",
+      "Problemas logísticos devem produzir consequências coerentes."
+    ]
   },
 
   "principios": [
@@ -67,7 +95,11 @@
     "Soldados são personagens com vidas, interesses e sentimentos.",
     "Guerras afetam civis, economia e política.",
     "O resultado de um conflito não deve ser predeterminado.",
-    "O protagonista não controla automaticamente as forças militares de um império."
+    "O protagonista não controla automaticamente as forças militares de um império.",
+    "A quantidade de soldados não determina sozinha o resultado de um conflito.",
+    "A experiência individual não garante sucesso em todas as situações.",
+    "Ferimentos, cansaço, doenças e dificuldades de abastecimento podem afetar o desenvolvimento de campanhas.",
+    "Informações recebidas por personagens devem ser avaliadas conforme sua origem e confiabilidade."
   ],
 
   "regras_para_o_mestre": [
@@ -77,7 +109,13 @@
     "Considerar as consequências humanas dos conflitos.",
     "Permitir decisões independentes dos comandantes.",
     "Registrar mudanças importantes no cenário militar.",
-    "Não transformar combates em descrições técnicas de execução de violência."
+    "Não transformar combates em descrições técnicas de execução de violência.",
+    "Não conceder patentes, autoridade ou comando a Diablo sem acontecimentos que justifiquem isso.",
+    "Não inventar resultados históricos para conflitos já mencionados.",
+    "Distinguir informações confirmadas, relatórios, rumores e informações falsas.",
+    "Não fazer todos os soldados obedecerem automaticamente ao protagonista.",
+    "Considerar que decisões militares podem produzir consequências políticas e econômicas.",
+    "Preservar os acontecimentos militares já registrados na memória da campanha."
   ],
 
   "informacoes_pendentes": [
@@ -88,6 +126,12 @@
     "Equipamentos existentes",
     "Histórico completo dos conflitos",
     "Tratados militares",
-    "Alianças e rivalidades"
+    "Alianças e rivalidades",
+    "Patentes e hierarquia militar",
+    "Sistema de recrutamento",
+    "Treinamento e formação de soldados",
+    "Remuneração e benefícios militares",
+    "Estrutura de inteligência e comunicação",
+    "Hospitais e serviços médicos militares"
   ]
 }
