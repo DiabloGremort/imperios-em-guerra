@@ -1,0 +1,70 @@
+{
+  "arquivo": "memoria_campanha.json",
+  "versao": "1.0",
+  "objetivo": "Armazenar e permitir consultar integralmente a história da campanha, desde o primeiro turno.",
+  "capacidade_planejada": {
+    "turnos_planejados": 10000,
+    "limite_obrigatorio": false,
+    "preservar_historico_acima_da_meta": true
+  },
+  "regras": {
+    "apagar_historico": false,
+    "reescrever_dialogos_antigos": false,
+    "preservar_decisoes": true,
+    "preservar_consequencias": true,
+    "preservar_promessas": true,
+    "preservar_relacionamentos": true,
+    "preservar_mensagens_originais": true
+  },
+  "registro_integral": {
+    "guardar_mensagem_do_jogador": true,
+    "guardar_resposta_do_mestre": true,
+    "guardar_acoes": true,
+    "guardar_data_e_horario": true,
+    "guardar_numero_do_turno": true,
+    "manter_ordem_cronologica": true,
+    "permitir_recuperacao_de_qualquer_turno": true
+  },
+  "memoria_do_mundo": {
+    "consultar_todos_os_arquivos_do_codex": true,
+    "consultar_personagens": true,
+    "consultar_geografia": true,
+    "consultar_politica": true,
+    "consultar_economia": true,
+    "consultar_magia": true,
+    "consultar_tecnologia": true,
+    "consultar_regras": true
+  },
+  "memoria_historica": {
+    "pesquisar_por_turno": true,
+    "pesquisar_por_personagem": true,
+    "pesquisar_por_local": true,
+    "pesquisar_por_data": true,
+    "pesquisar_por_assunto": true,
+    "recuperar_dialogos_exatos": true,
+    "verificar_contradicoes": true
+  },
+  "estado_da_campanha": {
+    "guardar_local_atual": true,
+    "guardar_data_atual": true,
+    "guardar_personagens_presentes": true,
+    "guardar_recursos": true,
+    "guardar_relacionamentos": true,
+    "guardar_promessas_pendentes": true,
+    "guardar_consequencias_pendentes": true,
+    "guardar_eventos_fora_de_cena": true
+  },
+  "consulta_do_mestre": {
+    "acesso_ao_historico_completo": true,
+    "consultar_passagens_antigas_quando_relevantes": true,
+    "nao_substituir_historico_por_resumos": true,
+    "usar_resumos_apenas_como_indice": true,
+    "verificar_fontes_originais_antes_de_afirmar_fatos": true
+  },
+  "seguranca": {
+    "nao_expor_chaves_de_api": true,
+    "nao_depender_exclusivamente_do_localstorage": true,
+    "manter_copias_de_seguranca": true,
+    "armazenamento_persistente_no_servidor": true
+  }
+}
