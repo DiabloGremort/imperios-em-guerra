@@ -1,6 +1,8 @@
+
 {
-  "arquivo": "politica.json",
-  "versao": "1.0",
+  "arquivo": "Política.json",
+  "versao": "1.1",
+  "status": "canonico",
 
   "estrutura_gremort": {
     "forma_de_governo": "Monarquia imperial feudal",
@@ -20,7 +22,12 @@
     "votos_comprometidos": 5,
     "votos_favoraveis_ao_primogenito": 2,
     "votos_ainda_nao_definidos": 7,
-    "observacao": "Não inventar os posicionamentos dos arquiduques cujos votos ainda não foram definidos."
+    "observacao": "Os dois votos favoráveis ao primogênito fazem parte dos cinco votos comprometidos. Portanto, não devem ser somados novamente. Os sete votos restantes ainda não possuem posicionamento definido.",
+    "posicao_de_diablo": {
+      "reconhecimento_oficial": "Pendente",
+      "objetivo": "Ser reconhecido oficialmente na posição de número 12 da sucessão imperial.",
+      "situacao": "Não confirmado oficialmente"
+    }
   },
 
   "familia_imperial": {
@@ -28,7 +35,9 @@
     "irmaos_de_diablo": 16,
     "protagonista": "Diablo Gremort",
     "posicao_de_diablo": "Filho mais novo",
-    "reconhecimento_oficial": "Pendente"
+    "reconhecimento_oficial": "Pendente",
+    "nomes_dos_irmaos": [],
+    "observacao": "A existência dos dezessete filhos é canônica. Os nomes e as posições individuais dos irmãos ainda precisam ser documentados."
   },
 
   "poderes_politicos": [
@@ -55,16 +64,19 @@
     "Alianças podem mudar conforme acontecimentos e interesses.",
     "Nenhum nobre deve agir apenas para favorecer Diablo.",
     "Decisões políticas possuem consequências.",
-    "Informações políticas podem ser incompletas ou falsas.",
+    "Informações políticas podem ser incompletas, distorcidas ou falsas.",
     "O poder não depende exclusivamente de títulos.",
-    "A sucessão não deve ser resolvida sem acontecimentos e justificativas."
+    "A sucessão não deve ser resolvida sem acontecimentos e justificativas.",
+    "Promessas políticas não equivalem a direitos oficialmente concedidos.",
+    "A influência de um personagem não deve ser confundida com autoridade legal.",
+    "Acordos e compromissos devem ser registrados para preservar a continuidade."
   ],
 
   "conflitos_conhecidos": [
     {
       "nome": "Disputa pela sucessão imperial",
       "situacao": "Em andamento",
-      "detalhes": "Os arquiduques possuem votos na escolha do sucessor."
+      "detalhes": "Os doze arquiduques possuem votos na escolha do sucessor imperial."
     },
     {
       "nome": "Interesses da nobreza",
@@ -73,6 +85,14 @@
     }
   ],
 
+  "registro_de_aliancas": {
+    "aliancas_confirmadas": [],
+    "acordos_confirmados": [],
+    "compromissos_pendentes": [],
+    "rupturas_confirmadas": [],
+    "observacao": "Não existem registros detalhados suficientes para preencher essas categorias. Novos registros devem surgir de acontecimentos narrados ou informações canônicas."
+  },
+
   "regras_para_o_mestre": [
     "Não decidir automaticamente quem apoiará Diablo.",
     "Não inventar votos já comprometidos.",
@@ -80,7 +100,14 @@
     "Criar consequências políticas coerentes.",
     "Permitir que personagens ajam fora da presença do protagonista.",
     "Registrar mudanças de alianças e compromissos.",
-    "Não garantir que uma decisão política tenha sucesso."
+    "Não garantir que uma decisão política tenha sucesso.",
+    "Não revelar informações políticas secretas sem justificativa narrativa.",
+    "Diferenciar fatos confirmados, rumores, suspeitas e informações falsas.",
+    "Não alterar retroativamente votos, acordos ou acontecimentos já registrados.",
+    "Não decidir ações, falas ou pensamentos de Diablo.",
+    "Personagens políticos devem possuir objetivos próprios, mesmo quando suas ações não envolvem Diablo.",
+    "Mudanças de posicionamento precisam ter uma causa ou justificativa dentro do mundo.",
+    "Não conceder reconhecimento sucessório a Diablo sem um acontecimento que o justifique."
   ],
 
   "informacoes_pendentes": [
@@ -91,6 +118,10 @@
     "Estrutura administrativa dos territórios",
     "Partidos e facções políticas",
     "Tratados e acordos entre impérios",
-    "Relações diplomáticas detalhadas"
+    "Relações diplomáticas detalhadas",
+    "Leis de sucessão imperial",
+    "Poderes legais e limitações do Imperador",
+    "Poderes administrativos dos arquiduques",
+    "Procedimentos oficiais para reconhecimento de herdeiros"
   ]
 }
