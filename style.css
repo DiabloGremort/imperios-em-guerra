@@ -1,4 +1,3 @@
-
 /* =====================================================
    IMPERIOSOS EM GUERRA
    Layout principal — Medieval / Steampunk
@@ -15,6 +14,7 @@
     --borda: #494039;
     --verde: #8fae82;
     --azul: #7188a5;
+    --sombra: rgba(0, 0, 0, .35);
 }
 
 * {
@@ -39,6 +39,22 @@ body {
 }
 
 /* =====================================================
+   ACESSIBILIDADE
+   ===================================================== */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--dourado-claro);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--dourado);
+    color: #171512;
+}
+
+/* =====================================================
    CABEÇALHO
    ===================================================== */
 
@@ -49,9 +65,9 @@ body {
     align-items: center;
     gap: 20px;
     padding: 24px 35px;
-    background: rgba(20, 20, 23, 0.98);
+    background: rgba(20, 20, 23, .98);
     border-bottom: 2px solid var(--dourado);
-    box-shadow: 0 5px 20px rgba(0,0,0,.35);
+    box-shadow: 0 5px 20px var(--sombra);
 }
 
 .marca h1 {
@@ -89,7 +105,7 @@ body {
     display: grid;
     grid-template-columns:
         minmax(240px, 270px)
-        minmax(400px, 1fr)
+        minmax(0, 1fr)
         minmax(260px, 320px);
     align-items: start;
     gap: 20px;
@@ -109,7 +125,7 @@ body {
     border: 1px solid var(--borda);
     border-radius: 5px;
     padding: 22px;
-    box-shadow: 0 5px 18px rgba(0,0,0,.25);
+    box-shadow: 0 5px 18px var(--sombra);
 }
 
 .titulo-painel,
@@ -154,6 +170,8 @@ body {
     top: 20px;
     max-height: calc(100vh - 40px);
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #62533b #141519;
 }
 
 .retrato-personagem {
@@ -165,7 +183,7 @@ body {
     align-items: center;
     background: linear-gradient(145deg, #393027, #151519);
     border: 2px solid var(--dourado);
-    box-shadow: inset 0 0 20px rgba(0,0,0,.6);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, .6);
 }
 
 .letra-retrato {
@@ -203,7 +221,7 @@ body {
     align-items: flex-start;
     gap: 10px;
     padding: 8px 0;
-    border-bottom: 1px solid rgba(255,255,255,.06);
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
     font-size: 12px;
 }
 
@@ -344,7 +362,10 @@ body {
     gap: 12px;
     max-height: 400px;
     overflow-y: auto;
+    overflow-x: hidden;
     padding-right: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: #62533b #141519;
 }
 
 .mensagem-sistema,
@@ -356,12 +377,12 @@ body {
 }
 
 .mensagem-sistema {
-    background: rgba(196,154,69,.08);
+    background: rgba(196, 154, 69, .08);
     border-left: 3px solid var(--dourado);
 }
 
 .mensagem-jogador {
-    background: rgba(100,120,150,.12);
+    background: rgba(100, 120, 150, .12);
     border-left: 3px solid var(--azul);
 }
 
@@ -375,6 +396,7 @@ body {
 .mensagem-sistema p,
 .mensagem-jogador p {
     line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 .mensagem-sistema small,
@@ -410,6 +432,7 @@ body {
     border: 1px solid var(--borda);
     border-radius: 4px;
     outline: none;
+    font-family: inherit;
     font-size: 15px;
     line-height: 1.6;
 }
@@ -433,6 +456,13 @@ body {
 .rodape-entrada span {
     color: var(--texto-fraco);
     font-size: 12px;
+}
+
+#status-acao {
+    min-height: 22px;
+    color: var(--verde);
+    font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
 /* =====================================================
@@ -462,17 +492,15 @@ button:disabled {
     cursor: not-allowed;
 }
 
+button:disabled:hover {
+    background: #30291f;
+    color: var(--dourado-claro);
+}
+
 #btn-enviar {
     min-width: 150px;
     font-weight: bold;
     letter-spacing: 1px;
-}
-
-#status-acao {
-    min-height: 22px;
-    color: var(--verde);
-    font-size: 13px;
-    overflow-wrap: anywhere;
 }
 
 /* =====================================================
@@ -499,6 +527,7 @@ button:disabled {
 
 .linha-ficha span {
     text-align: right;
+    overflow-wrap: anywhere;
 }
 
 .registro-historico {
@@ -506,6 +535,7 @@ button:disabled {
     margin-bottom: 12px;
     background: #25262b;
     border-left: 3px solid var(--dourado);
+    overflow-wrap: anywhere;
 }
 
 .registro-historico strong {
@@ -536,6 +566,12 @@ button:disabled {
     font-size: 12px;
 }
 
+.rodape p {
+    color: var(--dourado-claro);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}
+
 /* =====================================================
    BARRA DE ROLAGEM
    ===================================================== */
@@ -553,8 +589,12 @@ button:disabled {
     border-radius: 5px;
 }
 
+::-webkit-scrollbar-thumb:hover {
+    background: var(--dourado);
+}
+
 /* =====================================================
-   RESPONSIVIDADE
+   RESPONSIVIDADE — TABLETS
    ===================================================== */
 
 @media (max-width: 1150px) {
@@ -571,9 +611,13 @@ button:disabled {
     }
 }
 
+/* =====================================================
+   RESPONSIVIDADE — CELULARES E TELAS MENORES
+   ===================================================== */
+
 @media (max-width: 850px) {
     .estrutura-principal {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         padding: 15px;
     }
 
@@ -581,6 +625,7 @@ button:disabled {
         position: static;
         grid-row: auto;
         max-height: none;
+        overflow: visible;
     }
 
     .area-direita {
@@ -600,14 +645,30 @@ button:disabled {
 @media (max-width: 480px) {
     .cabecalho {
         grid-template-columns: 1fr;
+        gap: 12px;
     }
 
     .cabecalho h1 {
         font-size: 21px;
+        letter-spacing: 2px;
+    }
+
+    .marca p {
+        font-size: 12px;
     }
 
     .acoes-cabecalho {
         justify-content: flex-start;
+    }
+
+    .informacoes-imperio {
+        gap: 12px;
+        font-size: 11px;
+    }
+
+    .estrutura-principal {
+        padding: 10px;
+        gap: 14px;
     }
 
     .painel {
@@ -620,6 +681,7 @@ button:disabled {
 
     #conteudo-narrativa {
         font-size: 15px;
+        line-height: 1.8;
     }
 
     .cabecalho-narrativa {
@@ -638,5 +700,33 @@ button:disabled {
 
     .linha-ficha span {
         text-align: left;
+    }
+
+    .rodape-entrada {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #btn-enviar {
+        width: 100%;
+    }
+
+    #acao-jogador {
+        font-size: 16px;
+    }
+}
+
+/* =====================================================
+   REDUÇÃO DE MOVIMENTO
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
     }
 }
