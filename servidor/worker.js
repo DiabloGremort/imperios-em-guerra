@@ -1,4 +1,3 @@
-
 const ORIGIN = "https://diablogremort.github.io";
 const SITE_BASE = "https://diablogremort.github.io/imperios-em-guerra";
 const CAMPAIGN = "Imperiosos em Guerra";
