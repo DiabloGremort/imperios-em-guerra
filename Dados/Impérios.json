@@ -1,0 +1,143 @@
+{
+  "arquivo": "imperios.json",
+  "versao": "1.0",
+  "descricao": "Registro político, econômico e administrativo dos impérios.",
+
+  "regras_gerais": [
+    "Existem 18 impérios no mundo.",
+    "Não inventar nomes ou características oficiais dos impérios ainda não documentados.",
+    "Cada império possui interesses, conflitos, instituições e relações diplomáticas próprias.",
+    "As decisões políticas devem produzir consequências coerentes.",
+    "Nenhum império deve agir como se conhecesse informações que não recebeu."
+  ],
+
+  "imperios": [
+    {
+      "nome": "Império Gremort",
+      "continente": "Gremoria",
+      "situacao": "Continente conquistado e governado pelo império.",
+      "governo": {
+        "tipo": "Monarquia imperial com estrutura feudal",
+        "autoridade_maxima": "Imperador",
+        "estrutura": [
+          "Família imperial",
+          "Arquiduques",
+          "Nobreza",
+          "Autoridades regionais",
+          "Administração local"
+        ]
+      },
+
+      "familia_imperial": {
+        "total_filhos_do_imperador": 17,
+        "total_irmaos_de_diablo": 16,
+        "protagonista": "Diablo Gremort",
+        "observacao": "A posição e os interesses dos demais filhos devem ser desenvolvidos conforme as informações estabelecidas na campanha."
+      },
+
+      "sucessao": {
+        "total_arquiduques": 12,
+        "votos_necessarios": 8,
+        "votos_comprometidos": 5,
+        "votos_favoraveis_ao_primogenito": 2,
+        "votos_indefinidos": 5,
+        "observacao": "Não presumir que os votos indefinidos pertençam a qualquer candidato."
+      },
+
+      "economia": {
+        "moeda": "Ouro Continental",
+        "referencia_poder_aquisitivo": "Aproximadamente equivalente ao poder de compra de um dólar no modelo fictício do universo.",
+        "setores": [
+          "Indústria",
+          "Ferrovias",
+          "Mineração de cristais de mana",
+          "Agricultura",
+          "Comércio",
+          "Produção militar"
+        ],
+        "distribuicao_da_riqueza": {
+          "familia_imperial_percentual": 25,
+          "arquiduques_percentual": 30,
+          "demais_nobres_e_mercadores_percentual": 45
+        }
+      },
+
+      "populacao": {
+        "proporcao_militar_percentual": 30,
+        "proporcao_civil_percentual": 69,
+        "alta_sociedade_percentual": 1,
+        "observacao": "Essas proporções são referências gerais do Codex e não devem ser aplicadas automaticamente a cada cidade ou região."
+      },
+
+      "composicao_racial": {
+        "humanos_percentual": 55,
+        "elfos_percentual": 10,
+        "meio_bestas_percentual": 35
+      },
+
+      "tecnologia": [
+        "Ferrovias",
+        "Motores",
+        "Dirigíveis",
+        "Aviação inicial",
+        "Navios a vapor",
+        "Indústria pesada",
+        "Comunicações"
+      ],
+
+      "recursos_estrategicos": [
+        "Cristais de mana",
+        "Infraestrutura ferroviária",
+        "Produção industrial",
+        "Recursos agrícolas"
+      ],
+
+      "politica": {
+        "conflitos": [
+          "Disputa pela sucessão imperial",
+          "Interesses divergentes entre arquiduques",
+          "Relações de poder entre nobreza e família imperial"
+        ],
+        "observacao": "As alianças e rivalidades individuais devem ser registradas quando forem estabelecidas."
+      },
+
+      "militar": {
+        "situacao": "Potência militar imperial",
+        "servico_de_diablo": {
+          "duracao_anos": 4,
+          "situacao": "Concluído",
+          "conflito": "Aliança Dinamarquesa"
+        }
+      }
+    }
+  ],
+
+  "imperios_a_documentar": [
+    "Império 2",
+    "Império 3",
+    "Império 4",
+    "Império 5",
+    "Império 6",
+    "Império 7",
+    "Império 8",
+    "Império 9",
+    "Império 10",
+    "Império 11",
+    "Império 12",
+    "Império 13",
+    "Império 14",
+    "Império 15",
+    "Império 16",
+    "Império 17",
+    "Império 18"
+  ],
+
+  "instrucoes_ao_mestre": [
+    "A política deve ser tratada como um sistema de interesses, não como uma sequência de acontecimentos aleatórios.",
+    "Nobres e governantes possuem objetivos próprios.",
+    "Decisões do protagonista podem alterar alianças, reputações e disputas.",
+    "O mundo continua funcionando mesmo quando Diablo não está presente.",
+    "Não conceder automaticamente títulos, dinheiro, autoridade ou reconhecimento ao protagonista.",
+    "Toda mudança política importante deve ser registrada na memória da campanha."
+  ]
+}
