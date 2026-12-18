@@ -1,7 +1,10 @@
+
 {
-  "arquivo": "magia.json",
-  "versao": "1.0",
-  "descricao": "Sistema de magia de Imperiosos em Guerra",
+  "projeto": "Imperiosos em Guerra",
+  "arquivo": "Magia.json",
+  "versao": "1.1",
+  "status": "canonico",
+  "descricao": "Sistema de magia do universo Imperiosos em Guerra.",
 
   "principios": {
     "magia_tem_custo": true,
@@ -10,7 +13,9 @@
     "magia_exige_condicoes": true,
     "magia_produz_consequencias": true,
     "poder_nao_garante_vitoria": true,
-    "efeitos_nao_devem_ser_inventados_sem_fundamento": true
+    "efeitos_nao_devem_ser_inventados_sem_fundamento": true,
+    "conhecimento_nao_significa_dominio": true,
+    "nivel_magico_nao_garante_vitoria": true
   },
 
   "categorias": {
@@ -33,9 +38,11 @@
     "tempo": "A execução pode exigir tempo, concentração ou preparação.",
     "condicoes": "Algumas magias dependem de condições específicas.",
     "falha": "Uma tentativa pode falhar, mesmo quando o personagem possui conhecimento.",
-    "sinais": "O uso de magia pode produzir sinais perceptíveis.",
+    "sinais": "O uso de magia pode produzir sinais perceptíveis, dependendo da habilidade utilizada.",
     "consequencias": "O uso pode gerar consequências físicas, sociais, econômicas ou estratégicas.",
-    "defesa": "Existem formas de resistir, interromper ou neutralizar efeitos mágicos."
+    "defesa": "Existem formas de resistir, interromper ou neutralizar efeitos mágicos.",
+    "conhecimento": "Um personagem não pode utilizar automaticamente uma habilidade que não aprendeu ou não domina.",
+    "limites": "Nenhuma habilidade deve ser considerada ilimitada sem uma regra canônica que estabeleça isso."
   },
 
   "progressao": {
@@ -44,7 +51,8 @@
     "regra_de_aprendizado": "O tempo necessário para aprender dobra a cada nível.",
     "livros": {
       "limite_pratico": 6,
-      "descricao": "Livros podem ensinar habilidades práticas até o nível 6."
+      "descricao": "Livros podem ensinar habilidades práticas até o nível 6.",
+      "observacao": "O acesso a um livro não garante domínio automático da habilidade."
     },
     "acima_do_nivel_6": {
       "metodos": [
@@ -53,7 +61,13 @@
         "orientacao_de_mentor"
       ],
       "observacao": "Livros sozinhos não garantem o domínio dos níveis superiores."
-    }
+    },
+    "informacoes_pendentes": [
+      "Tempo absoluto necessário para aprender cada nível",
+      "Exigências específicas de cada nível",
+      "Diferenças de talento entre indivíduos",
+      "Critérios de domínio completo"
+    ]
   },
 
   "cristais_de_mana": {
@@ -70,21 +84,24 @@
       "formas_de_extracao",
       "armazenamento",
       "riscos"
-    ]
+    ],
+    "regra": "Não estabelecer propriedades, valores ou capacidades específicas dos cristais sem documentação ou descoberta durante a campanha."
   },
 
   "protagonista": {
     "nome": "Diablo Gremort",
     "nivel_conhecido": 4,
     "proximo_nivel": 5,
+    "progresso": "Aproximando-se do nível 5",
     "talento": "Gênio dos Gênios",
     "talento_unico": true,
     "segredo": true,
     "pessoas_que_conhecem_o_segredo": [
-      "Diablo",
+      "Diablo Gremort",
       "Imperador Gremort",
       "Elizabeth"
-    ]
+    ],
+    "regra_de_conhecimento": "Nenhum outro personagem deve conhecer o verdadeiro talento ou progresso mágico de Diablo sem descobrir essas informações durante a campanha."
   },
 
   "regras_para_o_mestre": [
@@ -94,7 +111,11 @@
     "Não ignorar custos e consequências.",
     "Não revelar automaticamente conhecimentos secretos.",
     "Não alterar as regras estabelecidas sem justificativa dentro da história.",
-    "Registrar novas regras quando forem confirmadas durante a campanha."
+    "Registrar novas regras quando forem confirmadas durante a campanha.",
+    "Diferenciar capacidade teórica, habilidade aprendida e domínio prático.",
+    "Considerar o contexto e as condições de execução de cada magia.",
+    "Não conceder habilidades ao protagonista sem que tenham sido aprendidas ou estabelecidas.",
+    "Não modificar retroativamente os níveis mágicos dos personagens sem justificativa canônica."
   ],
 
   "informacoes_pendentes": [
