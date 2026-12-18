@@ -1,397 +1,887 @@
-const ORIGIN = "https://diablogremort.github.io";
-const CAMPAIGN = "Imperiosos em Guerra";
-const SESSION_DURATION = 12 * 60 * 60;
+/* =====================================================
+   IMPERIOSOS EM GUERRA
+   Interface, universo, histórico e Mestre com IA
+   ===================================================== */
 
-const enc = new TextEncoder();
-const dec = new TextDecoder();
+const jogo = {
+    personagem: {
+        nome: "Diablo Gremort",
+        idade: 16,
+        raca: "Elfo",
+        imperio: "Gremort",
+        posicao: "12º na linha de sucessão pretendida",
+        nivelMagico: 4,
+        cabelo: "Preto",
+        olhos: "Azuis",
+        situacao: "Quatro anos de serviço militar concluídos",
+        talento: "Gênio dos Gênios",
+        segredo: "Conhecido apenas por Diablo, pelo Imperador e por Elizabeth"
+    },
+    campanha: {
+        nome: "Imperiosos em Guerra",
+        ano: 1200,
+        capitulo: "O retorno do filho esquecido"
+    },
+    dados: {}
+};
 
-function response(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Access-Control-Allow-Origin": ORIGIN,
-      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, Authorization",
-      "Vary": "Origin"
-    }
-  });
+/* =====================================================
+   ARQUIVOS DO UNIVERSO
+   ===================================================== */
+
+const arquivosDoMundo = [
+    "Continentes.json",
+    "Economia.json",
+    "Impérios.json",
+    "Magia.json",
+    "Memoria_campanha.json",
+    "Militar.json",
+    "Mundo.json",
+    "Personagens.json",
+    "Política.json",
+    "Racas.json",
+    "Regra_mestre.json",
+    "Tecnologia.json"
+];
+
+const PASTA_DADOS = "./Dados/";
+const API_URL = "https://imperios-em-guerra.ederaugusto988.workers.dev";
+
+const CHAVE_ACOES = "imperiosos_em_guerra_acoes";
+const CHAVE_DIALOGOS = "imperiosos_em_guerra_dialogos";
+
+let arquivosCarregados = [];
+let arquivosComErro = [];
+
+/* =====================================================
+   ELEMENTOS DA PÁGINA
+   ===================================================== */
+
+const narrativa = document.getElementById("conteudo-narrativa");
+const dialogos = document.getElementById("conteudo-dialogo");
+const campoAcao = document.getElementById("acao-jogador");
+const botaoEnviar = document.getElementById("btn-enviar");
+const botaoPersonagem = document.getElementById("btn-personagem");
+const botaoCronicas = document.getElementById("btn-cronicas");
+const statusAcao = document.getElementById("status-acao");
+
+/* =====================================================
+   AUTENTICAÇÃO E COMUNICAÇÃO COM O SERVIDOR
+   ===================================================== */
+
+function obterTokenAcesso() {
+    return window.IMP &&
+        typeof window.IMP.obterToken === "function"
+        ? window.IMP.obterToken()
+        : null;
 }
 
-function b64(bytes) {
-  let s = "";
-  for (const b of bytes) s += String.fromCharCode(b);
-  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
+async function requisicaoAPI(caminho, opcoes = {}) {
+    const token = obterTokenAcesso();
 
-function unb64(s) {
-  s = s.replace(/-/g, "+").replace(/_/g, "/");
-  const binary = atob(s + "=".repeat((4 - s.length % 4) % 4));
-  return Uint8Array.from(binary, c => c.charCodeAt(0));
-}
-
-async function key(secret) {
-  return crypto.subtle.importKey(
-    "raw",
-    enc.encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign", "verify"]
-  );
-}
-
-async function createSession(secret) {
-  const payload = {
-    exp: Math.floor(Date.now() / 1000) + SESSION_DURATION,
-    purpose: "imperiosos-access"
-  };
-
-  const data = b64(enc.encode(JSON.stringify(payload)));
-  const signature = await crypto.subtle.sign(
-    "HMAC",
-    await key(secret),
-    enc.encode(data)
-  );
-
-  return data + "." + b64(new Uint8Array(signature));
-}
-
-async function validateSession(token, secret) {
-  try {
-    const parts = token.split(".");
-    if (parts.length !== 2) return false;
-
-    const valid = await crypto.subtle.verify(
-      "HMAC",
-      await key(secret),
-      unb64(parts[1]),
-      enc.encode(parts[0])
-    );
-
-    if (!valid) return false;
-
-    const payload = JSON.parse(dec.decode(unb64(parts[0])));
-
-    return payload.purpose === "imperiosos-access" &&
-      Number.isFinite(payload.exp) &&
-      payload.exp > Math.floor(Date.now() / 1000);
-  } catch {
-    return false;
-  }
-}
-
-async function authorized(request, env) {
-  const header = request.headers.get("Authorization") || "";
-  if (!header.startsWith("Bearer ")) return false;
-
-  return validateSession(
-    header.slice(7),
-    env.SESSION_SECRET
-  );
-}
-
-async function login(request, env) {
-  if (!env.ACCESS_PASSWORD || !env.SESSION_SECRET) {
-    return response({ error: "Autenticação não configurada." }, 503);
-  }
-
-  if (env.SESSION_SECRET.length < 32) {
-    return response({ error: "Chave de sessão inválida." }, 503);
-  }
-
-  let body;
-  try {
-    body = await request.json();
-  } catch {
-    return response({ error: "Requisição inválida." }, 400);
-  }
-
-  if (
-    typeof body.password !== "string" ||
-    !body.password ||
-    body.password.length > 256
-  ) {
-    return response({ error: "Senha inválida." }, 401);
-  }
-
-  const received = new Uint8Array(
-    await crypto.subtle.digest("SHA-256", enc.encode(body.password))
-  );
-
-  const expected = new Uint8Array(
-    await crypto.subtle.digest("SHA-256", enc.encode(env.ACCESS_PASSWORD))
-  );
-
-  let difference = 0;
-  for (let i = 0; i < received.length; i++) {
-    difference |= received[i] ^ expected[i];
-  }
-
-  if (difference !== 0) {
-    return response({ error: "Senha incorreta." }, 401);
-  }
-
-  const token = await createSession(env.SESSION_SECRET);
-
-  return response({
-    success: true,
-    token
-  });
-}
-
-async function campaignId(db) {
-  let result = await db.prepare(
-    "SELECT id FROM campaigns WHERE name = ? LIMIT 1"
-  ).bind(CAMPAIGN).first();
-
-  if (result) return result.id;
-
-  result = await db.prepare(
-    "INSERT INTO campaigns (name) VALUES (?) RETURNING id"
-  ).bind(CAMPAIGN).first();
-
-  return result.id;
-}
-
-async function createTurn(request, env) {
-  const body = await request.json();
-
-  if (
-    typeof body.player_text !== "string" ||
-    !body.player_text.trim() ||
-    body.player_text.length > 30000
-  ) {
-    return response({ error: "Texto do jogador inválido." }, 400);
-  }
-
-  const cid = await campaignId(env.DB);
-
-  const next = await env.DB.prepare(`
-    SELECT COALESCE(MAX(turn_number), 0) + 1 AS number
-    FROM turns WHERE campaign_id = ?
-  `).bind(cid).first();
-
-  const inserted = await env.DB.prepare(`
-    INSERT INTO turns (campaign_id, turn_number, status)
-    VALUES (?, ?, 'in_progress')
-    RETURNING id
-  `).bind(cid, next.number).first();
-
-  await env.DB.prepare(`
-    INSERT INTO messages
-    (turn_id, sequence_number, speaker, original_text)
-    VALUES (?, 1, 'player', ?)
-  `).bind(inserted.id, body.player_text).run();
-
-  return response({
-    success: true,
-    turn_number: next.number
-  }, 201);
-}
-
-async function saveMaster(request, env, number) {
-  const body = await request.json();
-
-  if (
-    typeof body.text !== "string" ||
-    !body.text.trim() ||
-    body.text.length > 50000
-  ) {
-    return response({ error: "Resposta inválida." }, 400);
-  }
-
-  const cid = await campaignId(env.DB);
-
-  const turn = await env.DB.prepare(`
-    SELECT id FROM turns
-    WHERE campaign_id = ? AND turn_number = ?
-  `).bind(cid, number).first();
-
-  if (!turn) {
-    return response({ error: "Turno não encontrado." }, 404);
-  }
-
-  const last = await env.DB.prepare(`
-    SELECT COALESCE(MAX(sequence_number), 0) + 1 AS number
-    FROM messages WHERE turn_id = ?
-  `).bind(turn.id).first();
-
-  await env.DB.prepare(`
-    INSERT INTO messages
-    (turn_id, sequence_number, speaker, original_text)
-    VALUES (?, ?, 'master', ?)
-  `).bind(turn.id, last.number, body.text).run();
-
-  await env.DB.prepare(`
-    UPDATE turns
-    SET status = 'completed', completed_at = CURRENT_TIMESTAMP
-    WHERE id = ?
-  `).bind(turn.id).run();
-
-  return response({ success: true, turn_number: number });
-}
-
-async function getTurn(env, number) {
-  const cid = await campaignId(env.DB);
-
-  const turn = await env.DB.prepare(`
-    SELECT * FROM turns
-    WHERE campaign_id = ? AND turn_number = ?
-  `).bind(cid, number).first();
-
-  if (!turn) {
-    return response({ error: "Turno não encontrado." }, 404);
-  }
-
-  const messages = await env.DB.prepare(`
-    SELECT * FROM messages
-    WHERE turn_id = ?
-    ORDER BY sequence_number ASC
-  `).bind(turn.id).all();
-
-  return response({
-    turn,
-    messages: messages.results
-  });
-}
-
-async function getMessages(url, env) {
-  const cid = await campaignId(env.DB);
-
-  const from = Math.max(1, Number(url.searchParams.get("from")) || 1);
-  const to = Math.max(from, Number(url.searchParams.get("to")) || from);
-
-  if (!Number.isSafeInteger(from) ||
-      !Number.isSafeInteger(to) ||
-      to - from > 999) {
-    return response({ error: "Intervalo inválido." }, 400);
-  }
-
-  const result = await env.DB.prepare(`
-    SELECT
-      turns.turn_number,
-      turns.location,
-      turns.chapter,
-      messages.sequence_number,
-      messages.speaker,
-      messages.original_text,
-      messages.created_at
-    FROM messages
-    INNER JOIN turns ON turns.id = messages.turn_id
-    WHERE turns.campaign_id = ?
-      AND turns.turn_number BETWEEN ? AND ?
-    ORDER BY turns.turn_number, messages.sequence_number
-    LIMIT 5000
-  `).bind(cid, from, to).all();
-
-  return response({
-    from,
-    to,
-    messages: result.results
-  });
-}
-
-async function getTurns(url, env) {
-  const cid = await campaignId(env.DB);
-  const limit = Math.min(200, Math.max(
-    1,
-    Number(url.searchParams.get("limit")) || 50
-  ));
-
-  const result = await env.DB.prepare(`
-    SELECT * FROM turns
-    WHERE campaign_id = ?
-    ORDER BY turn_number DESC
-    LIMIT ?
-  `).bind(cid, limit).all();
-
-  return response({ turns: result.results });
-}
-
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    const path = url.pathname;
-    const origin = request.headers.get("Origin");
-
-    if (request.method === "OPTIONS") {
-      if (origin !== ORIGIN) {
-        return new Response(null, { status: 403 });
-      }
-
-      return new Response(null, {
-        status: 204,
-        headers: {
-          "Access-Control-Allow-Origin": ORIGIN,
-          "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-          "Access-Control-Allow-Headers": "Content-Type, Authorization",
-          "Vary": "Origin"
-        }
-      });
+    if (!token) {
+        throw new Error(
+            "Sessão não autenticada. Entre novamente no jogo."
+        );
     }
 
-    if (origin && origin !== ORIGIN) {
-      return response({ error: "Origem não autorizada." }, 403);
-    }
+    const cabecalhos = {
+        "Authorization": "Bearer " + token,
+        ...(opcoes.headers || {})
+    };
+
+    const resposta = await fetch(API_URL + caminho, {
+        ...opcoes,
+        headers: cabecalhos
+    });
+
+    let resultado;
 
     try {
-      if (path === "/api/login" && request.method === "POST") {
-        return await login(request, env);
-      }
-
-      if (!path.startsWith("/api/")) {
-        return response({ error: "Rota não encontrada." }, 404);
-      }
-
-      if (!env.DB) {
-        return response({ error: "Banco não configurado." }, 503);
-      }
-
-      if (!(await authorized(request, env))) {
-        return response({ error: "Acesso não autorizado." }, 401);
-      }
-
-      if (path === "/api/status" && request.method === "GET") {
-        const cid = await campaignId(env.DB);
-        const count = await env.DB.prepare(
-          "SELECT COUNT(*) AS total FROM turns WHERE campaign_id = ?"
-        ).bind(cid).first();
-
-        return response({
-          online: true,
-          campaign: CAMPAIGN,
-          total_turns: count.total,
-          ai: "not_connected"
-        });
-      }
-
-      if (path === "/api/turn" && request.method === "POST") {
-        return await createTurn(request, env);
-      }
-
-      if (path === "/api/messages" && request.method === "GET") {
-        return await getMessages(url, env);
-      }
-
-      if (path === "/api/turns" && request.method === "GET") {
-        return await getTurns(url, env);
-      }
-
-      const masterRoute = path.match(/^\/api\/turn\/(\d+)\/master$/);
-      if (masterRoute && request.method === "POST") {
-        return await saveMaster(request, env, Number(masterRoute[1]));
-      }
-
-      const turnRoute = path.match(/^\/api\/turn\/(\d+)$/);
-      if (turnRoute && request.method === "GET") {
-        return await getTurn(env, Number(turnRoute[1]));
-      }
-
-      return response({ error: "Rota não encontrada." }, 404);
-
-    } catch (error) {
-      console.error(error);
-      return response({ error: "Erro interno do servidor." }, 500);
+        resultado = await resposta.json();
+    } catch {
+        throw new Error(
+            "O servidor retornou uma resposta inválida."
+        );
     }
-  }
-};
+
+    if (!resposta.ok) {
+        const erro = new Error(
+            resultado.error ||
+            "Erro ao comunicar com o servidor."
+        );
+
+        erro.status = resposta.status;
+        erro.data = resultado;
+
+        throw erro;
+    }
+
+    return resultado;
+}
+
+/* =====================================================
+   ARMAZENAMENTO LOCAL
+   O banco D1 continua sendo o registro principal.
+   ===================================================== */
+
+function carregarDados(chave) {
+    try {
+        const dados = localStorage.getItem(chave);
+        return dados ? JSON.parse(dados) : [];
+    } catch (erro) {
+        console.error("Erro ao carregar armazenamento:", erro);
+        return [];
+    }
+}
+
+function salvarDados(chave, dados) {
+    try {
+        localStorage.setItem(chave, JSON.stringify(dados));
+    } catch (erro) {
+        console.error("Erro ao salvar dados:", erro);
+        mostrarStatus(
+            "Não foi possível salvar os dados neste navegador."
+        );
+    }
+}
+
+let acoes = carregarDados(CHAVE_ACOES);
+let mensagens = carregarDados(CHAVE_DIALOGOS);
+
+/* =====================================================
+   STATUS
+   ===================================================== */
+
+function mostrarStatus(mensagem) {
+    if (statusAcao) {
+        statusAcao.textContent = mensagem;
+    }
+}
+
+/* =====================================================
+   CARREGAMENTO DOS 12 ARQUIVOS DO UNIVERSO
+   ===================================================== */
+
+async function carregarMundo() {
+    arquivosCarregados = [];
+    arquivosComErro = [];
+
+    mostrarStatus("Carregando os arquivos do universo...");
+
+    const resultados = await Promise.allSettled(
+        arquivosDoMundo.map(async nomeArquivo => {
+            const caminho =
+                PASTA_DADOS + encodeURIComponent(nomeArquivo);
+
+            const resposta = await fetch(caminho, {
+                cache: "no-store"
+            });
+
+            if (!resposta.ok) {
+                throw new Error(
+                    "Erro HTTP " + resposta.status +
+                    " ao acessar " + caminho
+                );
+            }
+
+            const conteudo = await resposta.json();
+
+            if (
+                conteudo === null ||
+                typeof conteudo !== "object"
+            ) {
+                throw new Error(
+                    "O arquivo não contém um JSON válido."
+                );
+            }
+
+            return {
+                nome: nomeArquivo,
+                dados: conteudo
+            };
+        })
+    );
+
+    resultados.forEach((resultado, indice) => {
+        const nomeArquivo = arquivosDoMundo[indice];
+
+        if (resultado.status === "fulfilled") {
+            const item = resultado.value;
+
+            jogo.dados[item.nome] = item.dados;
+            arquivosCarregados.push(item.nome);
+
+            console.log("Arquivo carregado:", item.nome);
+        } else {
+            arquivosComErro.push({
+                nome: nomeArquivo,
+                erro: resultado.reason.message
+            });
+
+            console.error(
+                "Falha ao carregar " + nomeArquivo + ":",
+                resultado.reason
+            );
+        }
+    });
+
+    console.log(
+        "Resultado do carregamento:",
+        arquivosCarregados.length + " de " +
+        arquivosDoMundo.length
+    );
+
+    if (arquivosCarregados.length === 12) {
+        mostrarStatus(
+            "Universo carregado: 12 de 12 arquivos disponíveis."
+        );
+    } else {
+        mostrarStatus(
+            "Universo carregado parcialmente: " +
+            arquivosCarregados.length + " de 12 arquivos."
+        );
+    }
+
+    return jogo.dados;
+}
+
+/* =====================================================
+   CONSULTA DOS DADOS CARREGADOS
+   ===================================================== */
+
+function consultarArquivo(nomeArquivo) {
+    if (!jogo.dados[nomeArquivo]) {
+        console.warn(
+            "Arquivo ainda não carregado:",
+            nomeArquivo
+        );
+
+        return null;
+    }
+
+    return jogo.dados[nomeArquivo];
+}
+
+function listarArquivosCarregados() {
+    return arquivosCarregados.slice();
+}
+
+/* =====================================================
+   DIÁLOGOS
+   ===================================================== */
+
+function criarMensagem(tipo, autor, texto, data) {
+    const mensagem = document.createElement("div");
+
+    mensagem.className =
+        tipo === "jogador"
+            ? "mensagem-jogador"
+            : "mensagem-sistema";
+
+    const nome = document.createElement("strong");
+    nome.textContent = autor;
+
+    const conteudo = document.createElement("p");
+    conteudo.textContent = texto;
+
+    const horario = document.createElement("small");
+    horario.textContent = formatarData(data);
+
+    mensagem.appendChild(nome);
+    mensagem.appendChild(conteudo);
+    mensagem.appendChild(horario);
+
+    return mensagem;
+}
+
+function formatarData(data) {
+    const dataConvertida = new Date(data);
+
+    if (Number.isNaN(dataConvertida.getTime())) {
+        return "";
+    }
+
+    return dataConvertida.toLocaleString("pt-BR");
+}
+
+function atualizarDialogos() {
+    if (!dialogos) return;
+
+    dialogos.innerHTML = "";
+
+    if (mensagens.length === 0) {
+        const aviso = document.createElement("p");
+
+        aviso.className = "mensagem-sistema";
+        aviso.textContent =
+            "O Mestre está aguardando o início da interação.";
+
+        dialogos.appendChild(aviso);
+        return;
+    }
+
+    mensagens.forEach(item => {
+        dialogos.appendChild(
+            criarMensagem(
+                item.tipo,
+                item.autor,
+                item.texto,
+                item.data
+            )
+        );
+    });
+
+    dialogos.scrollTop = dialogos.scrollHeight;
+}
+
+/* =====================================================
+   REGISTRO DAS AÇÕES E RESPOSTAS
+   ===================================================== */
+
+function registrarMensagemJogador(texto, turno) {
+    const data = new Date().toISOString();
+
+    const registro = {
+        texto: texto,
+        data: data,
+        turno: turno
+    };
+
+    acoes.push(registro);
+
+    mensagens.push({
+        tipo: "jogador",
+        autor: "Diablo Gremort",
+        texto: texto,
+        data: data,
+        turno: turno
+    });
+
+    salvarDados(CHAVE_ACOES, acoes);
+    salvarDados(CHAVE_DIALOGOS, mensagens);
+}
+
+function registrarRespostaMestre(texto, turno) {
+    if (!texto || typeof texto !== "string") {
+        return;
+    }
+
+    mensagens.push({
+        tipo: "sistema",
+        autor: "Mestre",
+        texto: texto,
+        data: new Date().toISOString(),
+        turno: turno
+    });
+
+    salvarDados(CHAVE_DIALOGOS, mensagens);
+}
+
+/* =====================================================
+   ENVIAR AÇÃO DO JOGADOR
+   ===================================================== */
+
+async function enviarAcao() {
+    if (!campoAcao) return;
+
+    const texto = campoAcao.value.trim();
+
+    if (!texto) {
+        mostrarStatus("Escreva uma ação antes de enviar.");
+        campoAcao.focus();
+        return;
+    }
+
+    if (!obterTokenAcesso()) {
+        mostrarStatus("Entre novamente para enviar sua ação.");
+        return;
+    }
+
+    if (botaoEnviar) {
+        botaoEnviar.disabled = true;
+    }
+
+    mostrarStatus("O Mestre está analisando sua ação...");
+
+    try {
+        const resultado = await requisicaoAPI("/api/turn", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                player_text: texto
+            })
+        });
+
+        registrarMensagemJogador(
+            texto,
+            resultado.turn_number
+        );
+
+        if (resultado.master_text) {
+            registrarRespostaMestre(
+                resultado.master_text,
+                resultado.turn_number
+            );
+        }
+
+        atualizarDialogos();
+
+        campoAcao.value = "";
+
+        if (resultado.master_text) {
+            mostrarStatus(
+                "Turno " + resultado.turn_number +
+                " registrado. O Mestre respondeu."
+            );
+        } else {
+            mostrarStatus(
+                "Ação registrada no turno " +
+                resultado.turn_number +
+                ". Aguardando resposta do Mestre."
+            );
+        }
+
+    } catch (erro) {
+        console.error("Erro ao enviar ação:", erro);
+
+        /*
+         * O Worker pode salvar a ação no banco e depois
+         * falhar ao gerar a resposta da IA.
+         * Nesse caso, NÃO devemos enviar a mesma ação novamente.
+         */
+
+        if (erro.data && erro.data.saved === true) {
+            registrarMensagemJogador(
+                texto,
+                erro.data.turn_number
+            );
+
+            atualizarDialogos();
+
+            campoAcao.value = "";
+
+            mostrarStatus(
+                "Sua ação foi salva no turno " +
+                erro.data.turn_number +
+                ", mas o Mestre não conseguiu responder. " +
+                "Não envie a mesma ação novamente."
+            );
+
+        } else {
+            mostrarStatus(
+                "Não foi possível enviar sua ação: " +
+                erro.message +
+                " Sua ação continua no campo."
+            );
+        }
+
+    } finally {
+        if (botaoEnviar) {
+            botaoEnviar.disabled = false;
+        }
+    }
+}
+
+/* =====================================================
+   RECUPERAÇÃO DO HISTÓRICO PERMANENTE
+   ===================================================== */
+
+async function carregarHistoricoServidor() {
+    if (!obterTokenAcesso()) return;
+
+    try {
+        mostrarStatus("Recuperando o histórico permanente...");
+
+        const lista = await requisicaoAPI(
+            "/api/turns?limit=1"
+        );
+
+        const ultimoTurno =
+            lista.turns && lista.turns.length
+                ? Number(lista.turns[0].turn_number)
+                : 0;
+
+        if (!ultimoTurno) {
+            mostrarStatus(
+                "Banco conectado. Nenhum turno registrado ainda."
+            );
+            return;
+        }
+
+        const mensagensServidor = [];
+
+        /*
+         * Recupera o histórico em blocos.
+         * O conteúdo original vem do banco D1.
+         */
+
+        for (
+            let inicio = 1;
+            inicio <= ultimoTurno;
+            inicio += 1000
+        ) {
+            const fim = Math.min(
+                inicio + 999,
+                ultimoTurno
+            );
+
+            const dados = await requisicaoAPI(
+                "/api/messages?from=" +
+                inicio + "&to=" + fim
+            );
+
+            (dados.messages || []).forEach(item => {
+                mensagensServidor.push({
+                    tipo: item.speaker === "player"
+                        ? "jogador"
+                        : "sistema",
+
+                    autor: item.speaker === "player"
+                        ? "Diablo Gremort"
+                        : "Mestre",
+
+                    texto: item.original_text,
+                    data: item.created_at,
+                    turno: item.turn_number
+                });
+            });
+        }
+
+        /*
+         * Evita duplicar mensagens que já estão
+         * armazenadas no navegador.
+         */
+
+        const registrosLocaisAntigos = mensagens.filter(local => {
+            if (!local.turno) return true;
+
+            return !mensagensServidor.some(remoto =>
+                remoto.turno === local.turno &&
+                remoto.tipo === local.tipo &&
+                remoto.texto === local.texto
+            );
+        });
+
+        mensagens = mensagensServidor.concat(
+            registrosLocaisAntigos
+        );
+
+        mensagens.sort((a, b) =>
+            new Date(a.data).getTime() -
+            new Date(b.data).getTime()
+        );
+
+        acoes = mensagens
+            .filter(item => item.tipo === "jogador")
+            .map(item => ({
+                texto: item.texto,
+                data: item.data,
+                turno: item.turno
+            }));
+
+        salvarDados(CHAVE_ACOES, acoes);
+        salvarDados(CHAVE_DIALOGOS, mensagens);
+
+        atualizarDialogos();
+
+        mostrarStatus(
+            "Histórico recuperado do banco: " +
+            mensagensServidor.length +
+            " mensagens em " +
+            ultimoTurno +
+            " turnos."
+        );
+
+    } catch (erro) {
+        console.error(
+            "Falha ao recuperar histórico do D1:",
+            erro
+        );
+
+        mostrarStatus(
+            "Não foi possível recuperar o histórico: " +
+            erro.message
+        );
+    }
+}
+
+/* =====================================================
+   FICHA DO PERSONAGEM
+   ===================================================== */
+
+function abrirFicha() {
+    fecharModal();
+
+    const modal = criarModal("FICHA COMPLETA");
+
+    const conteudo = document.createElement("div");
+    conteudo.className = "conteudo-ficha";
+
+    const dados = [
+        ["Nome", jogo.personagem.nome],
+        ["Idade", jogo.personagem.idade],
+        ["Raça", jogo.personagem.raca],
+        ["Império", jogo.personagem.imperio],
+        ["Posição", jogo.personagem.posicao],
+        ["Nível mágico conhecido", jogo.personagem.nivelMagico],
+        ["Cabelo", jogo.personagem.cabelo],
+        ["Olhos", jogo.personagem.olhos],
+        ["Situação", jogo.personagem.situacao],
+        ["Talento excepcional", jogo.personagem.talento],
+        ["Segredo", jogo.personagem.segredo]
+    ];
+
+    dados.forEach(([titulo, valor]) => {
+        const linha = document.createElement("div");
+        linha.className = "linha-ficha";
+
+        const nome = document.createElement("strong");
+        nome.textContent = titulo;
+
+        const informacao = document.createElement("span");
+        informacao.textContent = valor;
+
+        linha.appendChild(nome);
+        linha.appendChild(informacao);
+
+        conteudo.appendChild(linha);
+    });
+
+    modal.corpo.appendChild(conteudo);
+}
+
+/* =====================================================
+   HISTÓRICO DAS CRÔNICAS
+   ===================================================== */
+
+function abrirHistorico() {
+    fecharModal();
+
+    const modal = criarModal("REGISTRO DAS CRÔNICAS");
+
+    if (acoes.length === 0) {
+        const aviso = document.createElement("p");
+
+        aviso.textContent =
+            "Nenhuma ação foi registrada até agora.";
+
+        modal.corpo.appendChild(aviso);
+        return;
+    }
+
+    acoes.slice().reverse().forEach((acao, indice) => {
+        const bloco = document.createElement("div");
+        bloco.className = "registro-historico";
+
+        const titulo = document.createElement("strong");
+        titulo.textContent =
+            "Registro " + (acoes.length - indice);
+
+        const data = document.createElement("small");
+        data.textContent = formatarData(acao.data);
+
+        const texto = document.createElement("p");
+        texto.textContent = acao.texto;
+
+        bloco.appendChild(titulo);
+        bloco.appendChild(data);
+        bloco.appendChild(texto);
+
+        modal.corpo.appendChild(bloco);
+    });
+}
+
+/* =====================================================
+   SISTEMA DE JANELAS
+   ===================================================== */
+
+function criarModal(titulo) {
+    fecharModal();
+
+    const fundo = document.createElement("div");
+    fundo.id = "modal-jogo";
+
+    fundo.style.position = "fixed";
+    fundo.style.inset = "0";
+    fundo.style.zIndex = "1000";
+    fundo.style.background = "rgba(0, 0, 0, 0.85)";
+    fundo.style.display = "flex";
+    fundo.style.justifyContent = "center";
+    fundo.style.alignItems = "center";
+    fundo.style.padding = "20px";
+
+    const janela = document.createElement("div");
+
+    janela.style.width = "min(650px, 100%)";
+    janela.style.maxHeight = "85vh";
+    janela.style.overflowY = "auto";
+    janela.style.background = "#1b1c20";
+    janela.style.border = "1px solid #c49a45";
+    janela.style.padding = "22px";
+    janela.style.borderRadius = "5px";
+    janela.style.color = "#e8e3d8";
+
+    const cabecalho = document.createElement("div");
+
+    cabecalho.style.display = "flex";
+    cabecalho.style.justifyContent = "space-between";
+    cabecalho.style.alignItems = "center";
+    cabecalho.style.gap = "15px";
+    cabecalho.style.marginBottom = "20px";
+
+    const tituloElemento = document.createElement("h2");
+
+    tituloElemento.textContent = titulo;
+    tituloElemento.style.color = "#e2bd70";
+    tituloElemento.style.fontSize = "19px";
+
+    const botaoFechar = document.createElement("button");
+
+    botaoFechar.textContent = "FECHAR";
+    botaoFechar.addEventListener("click", fecharModal);
+
+    const corpo = document.createElement("div");
+
+    cabecalho.appendChild(tituloElemento);
+    cabecalho.appendChild(botaoFechar);
+
+    janela.appendChild(cabecalho);
+    janela.appendChild(corpo);
+
+    fundo.appendChild(janela);
+
+    fundo.addEventListener("click", evento => {
+        if (evento.target === fundo) {
+            fecharModal();
+        }
+    });
+
+    document.body.appendChild(fundo);
+
+    return {
+        fundo: fundo,
+        corpo: corpo
+    };
+}
+
+function fecharModal() {
+    const modal = document.getElementById("modal-jogo");
+
+    if (modal) {
+        modal.remove();
+    }
+}
+
+/* =====================================================
+   ESTILIZAÇÃO
+   ===================================================== */
+
+const estiloExtra = document.createElement("style");
+
+estiloExtra.textContent = `
+    .conteudo-ficha {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .linha-ficha {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 10px;
+        border-bottom: 1px solid #494039;
+    }
+
+    .linha-ficha strong {
+        color: #c49a45;
+    }
+
+    .linha-ficha span {
+        text-align: right;
+    }
+
+    .registro-historico {
+        padding: 14px;
+        margin-bottom: 12px;
+        background: #25262b;
+        border-left: 3px solid #c49a45;
+    }
+
+    .registro-historico strong {
+        display: block;
+        color: #e2bd70;
+    }
+
+    .registro-historico small {
+        display: block;
+        color: #aaa49a;
+        margin: 5px 0;
+    }
+
+    .registro-historico p {
+        line-height: 1.6;
+        white-space: pre-wrap;
+    }
+
+    .mensagem-jogador p,
+    .mensagem-sistema p {
+        white-space: pre-wrap;
+    }
+
+    @media (max-width: 480px) {
+        .linha-ficha {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .linha-ficha span {
+            text-align: left;
+        }
+    }
+`;
+
+document.head.appendChild(estiloExtra);
+
+/* =====================================================
+   EVENTOS DOS BOTÕES
+   ===================================================== */
+
+if (botaoEnviar) {
+    botaoEnviar.addEventListener("click", enviarAcao);
+}
+
+if (botaoPersonagem) {
+    botaoPersonagem.addEventListener("click", abrirFicha);
+}
+
+if (botaoCronicas) {
+    botaoCronicas.addEventListener("click", abrirHistorico);
+}
+
+if (campoAcao) {
+    campoAcao.addEventListener("keydown", evento => {
+        if (evento.key === "Enter" && evento.ctrlKey) {
+            enviarAcao();
+        }
+    });
+}
+
+/* =====================================================
+   INICIALIZAÇÃO
+   ===================================================== */
+
+atualizarDialogos();
+
+carregarMundo();
+
+window.addEventListener("imperios-login-sucesso", () => {
+    carregarHistoricoServidor();
+});
+
+console.log("Imperiosos em Guerra: interface inicializada.");
+console.log("Banco permanente: conectado ao Worker.");
+console.log("Mestre com IA: integração preparada.");
