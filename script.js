@@ -10,13 +10,10 @@ const jogo = {
         raca: "Elfo",
         imperio: "Gremort",
         poderSecreto: 4,
-        proximoNivel: 5,
-        disfarce: "Ativo",
-        posicaoSucessoria: "A reivindicar o 12º lugar"
+        disfarce: "Ativo"
     },
 
     campanha: {
-        iniciada: true,
         local: "Sala do Trono de Obsidiana",
         fase: "Prólogo"
     }
@@ -30,12 +27,16 @@ const conteudoNarrativa = document.getElementById(
 
 const narrativaInicial = conteudoNarrativa.innerHTML;
 
+const campoAcao = document.getElementById("acao-jogador");
+const botaoEnviar = document.getElementById("btn-enviar");
+const botaoFicha = document.getElementById("btn-personagem");
+const botaoHistoria = document.getElementById("btn-cronicas");
+
 let acoes = [];
-let telaAtual = "narrativa";
 
 
 /* =====================================
-   MEMÓRIA LOCAL
+   CARREGAR E SALVAR MEMÓRIA
 ===================================== */
 
 function carregarMemoria() {
@@ -46,11 +47,10 @@ function carregarMemoria() {
             const carregados = JSON.parse(dados);
 
             if (Array.isArray(carregados)) {
-                acoes = carregados.filter(
-                    item =>
-                        item &&
-                        typeof item.texto === "string" &&
-                        typeof item.data === "string"
+                acoes = carregados.filter(item =>
+                    item &&
+                    typeof item.texto === "string" &&
+                    typeof item.data === "string"
                 );
             }
         }
@@ -67,49 +67,25 @@ function salvarMemoria() {
             JSON.stringify(acoes)
         );
     } catch (erro) {
-        alert("Não foi possível salvar as ações neste navegador.");
+        alert("Não foi possível salvar os dados neste navegador.");
         console.error(erro);
     }
 }
 
 
 /* =====================================
-   REGISTRO DE AÇÕES
+   STATUS DAS AÇÕES
 ===================================== */
 
-function criarRegistro(acao) {
-    const registro = document.createElement("div");
+const statusAcao = document.createElement("p");
 
-    registro.className = "registro-acao";
+statusAcao.style.color = "#c49a45";
+statusAcao.style.fontSize = "13px";
+statusAcao.style.marginTop = "8px";
 
-    const titulo = document.createElement("h3");
-    titulo.textContent = "Ação de Diablo";
-
-    const texto = document.createElement("p");
-    texto.textContent = acao.texto;
-
-    const aviso = document.createElement("small");
-    aviso.textContent =
-        "Registrada localmente. Aguardando integração com o Mestre.";
-
-    registro.appendChild(titulo);
-    registro.appendChild(texto);
-    registro.appendChild(aviso);
-
-    return registro;
-}
-
-function mostrarNarrativa() {
-    telaAtual = "narrativa";
-
-    conteudoNarrativa.innerHTML = narrativaInicial;
-
-    acoes.forEach(acao => {
-        conteudoNarrativa.appendChild(
-            criarRegistro(acao)
-        );
-    });
-}
+document
+    .querySelector(".entrada-jogador")
+    .appendChild(statusAcao);
 
 
 /* =====================================
@@ -117,9 +93,7 @@ function mostrarNarrativa() {
 ===================================== */
 
 function enviarAcao() {
-    const campo = document.getElementById("acao-jogador");
-
-    const texto = campo.value.trim();
+    const texto = campoAcao.value.trim();
 
     if (!texto) {
         alert("Descreva uma ação antes de enviar.");
@@ -135,14 +109,134 @@ function enviarAcao() {
 
     salvarMemoria();
 
-    mostrarNarrativa();
+    campoAcao.value = "";
 
-    campo.value = "";
+    statusAcao.textContent =
+        "Ação registrada! Aguardando a integração com o Mestre.";
 
-    alert(
-        "Sua ação foi registrada! A integração com o Mestre ainda será construída."
-    );
+    console.log("Ação registrada:", novaAcao);
 }
+
+
+/* =====================================
+   JANELA DA HISTÓRIA
+===================================== */
+
+const fundoHistoria = document.createElement("div");
+
+fundoHistoria.style.cssText = `
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+`;
+
+const janelaHistoria = document.createElement("div");
+
+janelaHistoria.style.cssText = `
+    background: #1b1c20;
+    border: 1px solid #c49a45;
+    border-radius: 5px;
+    width: 100%;
+    max-width: 750px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 25px;
+    color: #e8e3d8;
+`;
+
+fundoHistoria.appendChild(janelaHistoria);
+document.body.appendChild(fundoHistoria);
+
+function mostrarHistoria() {
+    janelaHistoria.innerHTML = "";
+
+    const titulo = document.createElement("h2");
+    titulo.textContent = "HISTÓRIA DO JOGO";
+
+    titulo.style.color = "#e2bd70";
+    titulo.style.marginBottom = "15px";
+
+    janelaHistoria.appendChild(titulo);
+
+    const descricao = document.createElement("p");
+
+    descricao.textContent =
+        "Registro das ações e acontecimentos da campanha. " +
+        "O histórico geral do mundo será desenvolvido posteriormente.";
+
+    descricao.style.marginBottom = "20px";
+    descricao.style.lineHeight = "1.6";
+
+    janelaHistoria.appendChild(descricao);
+
+    if (acoes.length === 0) {
+        const vazio = document.createElement("p");
+
+        vazio.textContent = "Nenhuma ação registrada ainda.";
+
+        janelaHistoria.appendChild(vazio);
+    }
+
+    acoes.forEach((acao, indice) => {
+        const registro = document.createElement("div");
+
+        registro.style.cssText = `
+            background: #25262b;
+            border-left: 3px solid #c49a45;
+            padding: 15px;
+            margin-bottom: 12px;
+        `;
+
+        const numero = document.createElement("h3");
+        numero.textContent = "Ação " + (indice + 1);
+
+        numero.style.color = "#e2bd70";
+        numero.style.marginBottom = "8px";
+
+        const texto = document.createElement("p");
+        texto.textContent = acao.texto;
+
+        const data = document.createElement("small");
+
+        data.textContent =
+            new Date(acao.data).toLocaleString("pt-BR");
+
+        data.style.color = "#aaa49a";
+
+        registro.appendChild(numero);
+        registro.appendChild(texto);
+        registro.appendChild(data);
+
+        janelaHistoria.appendChild(registro);
+    });
+
+    const fechar = document.createElement("button");
+
+    fechar.textContent = "FECHAR HISTÓRIA";
+    fechar.style.marginTop = "15px";
+    fechar.onclick = fecharHistoria;
+
+    janelaHistoria.appendChild(fechar);
+
+    fundoHistoria.style.display = "flex";
+}
+
+function fecharHistoria() {
+    fundoHistoria.style.display = "none";
+}
+
+botaoHistoria.addEventListener("click", mostrarHistoria);
+
+fundoHistoria.addEventListener("click", function(evento) {
+    if (evento.target === fundoHistoria) {
+        fecharHistoria();
+    }
+});
 
 
 /* =====================================
@@ -150,163 +244,49 @@ function enviarAcao() {
 ===================================== */
 
 function mostrarPersonagem() {
-    telaAtual = "personagem";
-
     conteudoNarrativa.innerHTML = `
         <h3>Diablo Gremort</h3>
 
         <p><strong>Idade:</strong> 16 anos.</p>
-
         <p><strong>Raça:</strong> Elfo.</p>
-
         <p><strong>Origem:</strong> Família Imperial de Gremort.</p>
+        <p><strong>Posição sucessória:</strong> 12º lugar.</p>
+        <p><strong>Poder secreto:</strong> Nível 4.</p>
+        <p><strong>Disfarce:</strong> Ativo.</p>
 
-        <p><strong>Posição sucessória:</strong>
-        Reivindicação do 12º lugar.</p>
-
-        <p><strong>Poder secreto:</strong> Nível 4,
-        próximo do nível 5.</p>
-
-        <p><strong>Disfarce:</strong> Ativo.
-        Diablo finge ser fraco, fútil e tolo diante da corte.</p>
-
-        <p><strong>Histórico:</strong>
-        Começou seu treinamento aos 12 anos e retornou
-        recentemente do serviço militar.</p>
-
-        <p><strong>Característica:</strong>
-        Extremamente desconfiado de comidas e bebidas
-        oferecidas por terceiros.</p>
+        <p>
+            Diablo esconde seu verdadeiro potencial
+            diante dos integrantes da corte.
+        </p>
 
         <div class="destaque">
             O verdadeiro potencial de Diablo permanece
             escondido dos olhos da corte.
         </div>
 
-        <button onclick="mostrarNarrativa()">
+        <button id="btn-voltar-narrativa">
             VOLTAR À NARRATIVA
         </button>
     `;
+
+    document
+        .getElementById("btn-voltar-narrativa")
+        .addEventListener("click", voltarNarrativa);
 }
 
-
-/* =====================================
-   INFORMAÇÕES DO MUNDO
-===================================== */
-
-function mostrarMundo() {
-    telaAtual = "mundo";
-
-    conteudoNarrativa.innerHTML = `
-        <h3>O Mundo Conhecido</h3>
-
-        <p>Um mundo de dimensões colossais,
-        onde indústria, magia e política se misturam.</p>
-
-        <h3>Geopolítica</h3>
-
-        <p><strong>Continentes:</strong> 9.</p>
-
-        <p><strong>Impérios:</strong> 18.</p>
-
-        <p><strong>Países:</strong> 274.</p>
-
-        <p><strong>Ducados e cidades independentes:</strong> 329.</p>
-
-        <h3>Império Gremort</h3>
-
-        <p>É a maior potência militar do planeta
-        e o único império que conquistou sozinho
-        um continente inteiro: Gremoria.</p>
-
-        <h3>Aliança Dinamarquesa</h3>
-
-        <p>Formada pelos impérios Ostra e Áustria,
-        além de 47 países e 74 ducados.</p>
-
-        <div class="destaque">
-            O mundo não existe apenas para Diablo.
-            Outros governos, povos e interesses continuam
-            fazendo parte da história.
-        </div>
-
-        <button onclick="mostrarNarrativa()">
-            VOLTAR À NARRATIVA
-        </button>
-    `;
+function voltarNarrativa() {
+    conteudoNarrativa.innerHTML = narrativaInicial;
 }
 
-
-/* =====================================
-   CRÔNICAS DA CAMPANHA
-===================================== */
-
-function mostrarCronicas() {
-    telaAtual = "cronicas";
-
-    conteudoNarrativa.innerHTML = `
-        <h3>Crônicas da Campanha</h3>
-
-        <p>Registro das decisões tomadas pelo jogador.</p>
-    `;
-
-    if (acoes.length === 0) {
-        const mensagem = document.createElement("p");
-
-        mensagem.textContent =
-            "Nenhuma ação foi registrada ainda.";
-
-        conteudoNarrativa.appendChild(mensagem);
-    }
-
-    acoes.forEach((acao, indice) => {
-        const registro = document.createElement("div");
-
-        registro.className = "registro-acao";
-
-        const titulo = document.createElement("h3");
-        titulo.textContent = "Ação " + (indice + 1);
-
-        const texto = document.createElement("p");
-        texto.textContent = acao.texto;
-
-        registro.appendChild(titulo);
-        registro.appendChild(texto);
-
-        conteudoNarrativa.appendChild(registro);
-    });
-
-    const botao = document.createElement("button");
-
-    botao.textContent = "VOLTAR À NARRATIVA";
-    botao.onclick = mostrarNarrativa;
-
-    conteudoNarrativa.appendChild(botao);
-}
+botaoFicha.addEventListener("click", mostrarPersonagem);
 
 
 /* =====================================
    INICIALIZAÇÃO
 ===================================== */
 
-document
-    .getElementById("btn-enviar")
-    .addEventListener("click", enviarAcao);
-
-document
-    .getElementById("btn-personagem")
-    .addEventListener("click", mostrarPersonagem);
-
-document
-    .getElementById("btn-cronicas")
-    .addEventListener("click", mostrarCronicas);
-
-document
-    .getElementById("btn-mundo")
-    .addEventListener("click", mostrarMundo);
+botaoEnviar.addEventListener("click", enviarAcao);
 
 carregarMemoria();
-
-mostrarNarrativa();
 
 console.log("Imperiosos em Guerra iniciado.");
