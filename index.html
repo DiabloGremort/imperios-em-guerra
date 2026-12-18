@@ -1,154 +1,409 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101114">
+    <meta name="description" content="Imperiosos em Guerra — Um RPG narrativo de mundo aberto.">
     <title>Imperiosos em Guerra</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- CABEÇALHO -->
     <header class="cabecalho">
-        <div class="titulo">
+        <div class="marca">
             <h1>IMPERIOSOS EM GUERRA</h1>
-            <p>O destino dos impérios está em suas mãos.</p>
+            <p>Um mundo. Milhões de destinos. Suas decisões têm consequências.</p>
         </div>
 
-        <div class="informacoes">
+        <div class="informacoes-imperio">
             <span>IMPÉRIO GREMORT</span>
-            <span>ANO: 1200</span>
+            <span>ANO 1200</span>
         </div>
 
-        <button id="btn-cronicas">HISTÓRIA</button>
+        <nav class="acoes-cabecalho">
+            <button id="btn-cronicas" type="button">HISTÓRIA</button>
+        </nav>
     </header>
 
-    <!-- INTERFACE PRINCIPAL -->
-    <main class="interface">
+    <main class="estrutura-principal">
 
-        <!-- LATERAL ESQUERDA -->
+        <!-- PAINEL DO PERSONAGEM -->
         <aside class="painel personagem">
 
-            <h2>PERSONAGEM</h2>
+            <div class="titulo-painel">
+                <h2>PERSONAGEM</h2>
+            </div>
 
-            <div class="retrato">
-                <div class="silhueta">D</div>
-                <h3>Diablo Gremort</h3>
+            <div class="retrato-personagem">
+                <div class="letra-retrato">D</div>
+            </div>
+
+            <div class="identidade-personagem">
+                <h2>DIABLO GREMORT</h2>
                 <p>Príncipe Imperial</p>
             </div>
 
-            <div class="atributos">
-                <p><strong>Idade:</strong> 16 anos</p>
-                <p><strong>Raça:</strong> Elfo</p>
-                <p><strong>Império:</strong> Gremort</p>
-                <p><strong>Posição:</strong> 12º na sucessão</p>
-                <p><strong>Poder secreto:</strong> Nível 4</p>
-                <p><strong>Disfarce:</strong> Ativo</p>
-            </div>
+            <div class="separador"></div>
 
-            <button id="btn-personagem">FICHA COMPLETA</button>
+            <section class="dados-personagem">
+                <h3>IDENTIFICAÇÃO</h3>
 
-            <div class="inventario">
-                <h2>INVENTÁRIO</h2>
-
-                <div class="inventario-conteudo">
-                    <p>Nenhum item registrado.</p>
+                <div class="linha-dado">
+                    <span>Idade</span>
+                    <strong>16 anos</strong>
                 </div>
-            </div>
+
+                <div class="linha-dado">
+                    <span>Raça</span>
+                    <strong>Elfo</strong>
+                </div>
+
+                <div class="linha-dado">
+                    <span>Família</span>
+                    <strong>Gremort</strong>
+                </div>
+
+                <div class="linha-dado">
+                    <span>Sucessão</span>
+                    <strong>12º lugar pretendido</strong>
+                </div>
+
+                <div class="linha-dado">
+                    <span>Nível</span>
+                    <strong>4</strong>
+                </div>
+
+                <div class="linha-dado">
+                    <span>Cabelos</span>
+                    <strong>Negros</strong>
+                </div>
+
+                <div class="linha-dado">
+                    <span>Olhos</span>
+                    <strong>Azuis</strong>
+                </div>
+            </section>
+
+            <div class="separador"></div>
+
+            <section class="dados-personagem">
+                <h3>SITUAÇÃO</h3>
+
+                <div class="linha-dado">
+                    <span>Serviço militar</span>
+                    <strong>Concluído</strong>
+                </div>
+
+                <div class="linha-dado">
+                    <span>Tempo de serviço</span>
+                    <strong>4 anos</strong>
+                </div>
+
+                <div class="linha-dado">
+                    <span>Mesada</span>
+                    <strong>A confirmar</strong>
+                </div>
+
+                <div class="linha-dado">
+                    <span>Posição sucessória</span>
+                    <strong>A confirmar</strong>
+                </div>
+            </section>
+
+            <div class="separador"></div>
+
+            <section class="dados-personagem">
+                <h3>CARACTERÍSTICAS</h3>
+
+                <div class="linha-dado">
+                    <span>Traço excepcional</span>
+                    <strong>Gênio dos Gênios</strong>
+                </div>
+
+                <div class="linha-dado">
+                    <span>Segredo conhecido por</span>
+                    <strong>Imperador e Elizabeth</strong>
+                </div>
+
+                <div class="linha-dado">
+                    <span>Disfarce público</span>
+                    <strong>Definido pelo jogador</strong>
+                </div>
+            </section>
+
+            <button id="btn-personagem" class="botao-secundario" type="button">
+                FICHA COMPLETA
+            </button>
+
+            <div class="separador"></div>
+
+            <!-- INVENTÁRIO -->
+            <section class="inventario">
+                <h3>INVENTÁRIO</h3>
+
+                <div id="lista-inventario">
+                    <p class="texto-vazio">
+                        Nenhum item registrado.
+                    </p>
+                </div>
+            </section>
 
         </aside>
 
+
         <!-- ÁREA CENTRAL -->
-        <section class="painel narrativa">
+        <section class="area-principal">
 
-            <div class="titulo-narrativa">
-                <h2 id="nome-ato">A HISTÓRIA</h2>
-                <span id="numero-ato">PRÓLOGO</span>
-            </div>
+            <section class="painel narrativa">
 
-            <!-- NARRATIVA DA IA -->
-            <div id="conteudo-narrativa">
+                <div class="cabecalho-narrativa">
+                    <div>
+                        <span class="identificador-capitulo">CAPÍTULO 01</span>
+                        <h2>A HISTÓRIA</h2>
+                        <p>O retorno do filho esquecido</p>
+                    </div>
 
-                <h3>A Sala do Trono de Obsidiana</h3>
-
-                <p>
-                    O chão de obsidiana polida reflete as luzes
-                    pálidas das lâmpadas a vapor que percorrem
-                    as paredes da Castelania Capital de Gremort.
-                </p>
-
-                <p>
-                    O ar é pesado, com cheiro de graxa de máquina,
-                    incenso e a névoa fria da noite que se aproxima.
-                </p>
-
-                <p>
-                    Diante de você, elevado em uma plataforma
-                    de sete degraus de aço, senta-se o Imperador.
-                </p>
-
-                <p>
-                    Com 2.345 anos de idade, seus olhos azuis
-                    cortantes observam cada microexpressão da sua face.
-                </p>
-
-                <p>
-                    Você tem 16 anos e veste seu uniforme militar
-                    manchado pela fuligem dos campos de batalha.
-                </p>
-
-                <p>
-                    Você retornou da linha de frente contra a
-                    Aliança Dinamarquesa. Agora está diante do
-                    homem mais poderoso do mundo: seu pai.
-                </p>
-
-                <div class="destaque">
-                    O Imperador aguarda sua postura.
-                    O que você fará?
+                    <div class="estado-campanha">
+                        <span>ESTADO DA CAMPANHA</span>
+                        <strong>EM ANDAMENTO</strong>
+                    </div>
                 </div>
 
-                      </div>
+                <div class="separador"></div>
 
-            <!-- DIÁLOGOS DO MESTRE -->
-            <div class="area-dialogo">
+                <article id="conteudo-narrativa">
 
-                <h2>DIÁLOGOS</h2>
+                    <h3>O RETORNO DO FILHO ESQUECIDO</h3>
+
+                    <p>
+                        A chuva começara antes do anoitecer e ainda não havia cessado
+                        quando os portões externos da Castelania Capital se abriram.
+                        A água escorria pelas pedras antigas, acumulando-se entre os
+                        trilhos de serviço e as canaletas de metal instaladas durante
+                        a última reforma.
+                    </p>
+
+                    <p>
+                        Ao longe, as chaminés das fábricas desenhavam colunas escuras
+                        contra o céu. A capital continuava funcionando: locomotivas
+                        atravessavam os bairros industriais, mensageiros cruzavam
+                        as avenidas cobertas e os sinos das repartições marcavam
+                        o encerramento do expediente.
+                    </p>
+
+                    <p>
+                        A guerra não havia parado a cidade. Apenas ensinara seus
+                        habitantes a conviver com a ausência.
+                    </p>
+
+                    <p>
+                        O veículo militar que transportava Diablo avançou lentamente
+                        pelo pátio interno. Não houve recepção oficial, banda ou
+                        formação de honra. Alguns guardas reconheceram o uniforme;
+                        outros apenas observaram o jovem oficial que retornava
+                        da fronteira.
+                    </p>
+
+                    <p>
+                        A fuligem ainda permanecia nas costuras do tecido, e a
+                        viagem deixara marcas de cansaço que nenhuma cerimônia
+                        conseguiria esconder.
+                    </p>
+
+                    <p>
+                        Quatro anos de serviço obrigatório haviam terminado.
+                        Para a maior parte da corte, aquilo seria pouco mais que
+                        o cumprimento de uma obrigação imposta ao filho inconveniente
+                        do imperador.
+                    </p>
+
+                    <p>
+                        O castelo parecia maior do que nas lembranças. As paredes
+                        de pedra escura haviam sido atravessadas por tubulações
+                        novas, lâmpadas protegidas por grades de bronze e elevadores
+                        de carga que serviam às alas administrativas.
+                    </p>
+
+                    <p>
+                        A arquitetura antiga não fora substituída; fora adaptada.
+                        Retratos de imperadores anteriores observavam os corredores,
+                        enquanto funcionários carregavam pastas, caixas lacradas
+                        e correspondências vindas das províncias.
+                    </p>
+
+                    <p>
+                        Havia cheiro de cera, papel úmido, carvão e óleo de máquina.
+                    </p>
+
+                    <p>
+                        Um criado aguardava perto da escadaria. Não demonstrou
+                        surpresa ao vê-lo. Fez uma reverência precisa, sem calor
+                        excessivo, e informou que Sua Majestade o receberia naquela
+                        noite.
+                    </p>
+
+                    <p>
+                        Não explicou por que a audiência não ocorreria diante do
+                        conselho, nem comentou a ausência de outros membros da
+                        família imperial. O criado não ofereceu mais informações.
+                    </p>
+
+                    <p>
+                        A Sala do Trono de Obsidiana estava iluminada por lâmpadas
+                        a vapor instaladas entre colunas de pedra negra. O piso
+                        polido refletia a luz em linhas irregulares.
+                    </p>
+
+                    <p>
+                        Não havia multidão: apenas dois guardas junto às portas,
+                        um secretário afastado e o imperador.
+                    </p>
+
+                    <p>
+                        O imperador parecia exatamente tão antigo quanto o próprio
+                        império e, ao mesmo tempo, inexplicavelmente distante do
+                        peso dos séculos. Os olhos azuis eram os mesmos de Diablo.
+                    </p>
+
+                    <p>
+                        Não havia neles uma expressão simples que pudesse ser
+                        confundida com afeto ou hostilidade. Sobre uma mesa lateral
+                        repousavam documentos militares, um mapa dobrado e uma
+                        pequena caixa de correspondência.
+                    </p>
+
+                    <p>
+                        O pai não se levantou.
+                    </p>
+
+                    <p>
+                        Por alguns segundos, observou o uniforme do filho. Depois,
+                        seu olhar passou pelo rosto, pelas mãos e pelas marcas
+                        da viagem.
+                    </p>
+
+                    <p>
+                        Não perguntou imediatamente se Diablo estava ferido.
+                        Também não comentou a aparência cansada.
+                    </p>
+
+                    <p>
+                        O silêncio pareceu deliberado, como se o imperador estivesse
+                        permitindo que o filho decidisse como começaria aquela
+                        conversa.
+                    </p>
+
+                    <p class="fala-personagem">
+                        — Quatro anos — disse finalmente. A voz não precisou ser
+                        elevada para preencher a sala. — O serviço que lhe foi
+                        imposto está concluído. Recebi os relatórios da fronteira.
+                        Também recebi a confirmação de que alcançou o quarto nível.
+                    </p>
+
+                    <p>
+                        O imperador tocou um dos documentos, mas não o abriu.
+                    </p>
+
+                    <p class="fala-personagem">
+                        — Você veio cobrar o que lhe prometi. O reconhecimento
+                        formal como décimo segundo na linha de sucessão e a
+                        correção de sua mesada para vinte mil ouros continentais
+                        por mês. Não esqueci.
+                    </p>
+
+                    <p>
+                        A chuva bateu contra as janelas altas. Do lado de fora,
+                        a capital continuava sua rotina, indiferente ao fato de
+                        que uma conversa privada poderia alterar o lugar de um
+                        príncipe na ordem imperial.
+                    </p>
+
+                    <p>
+                        O imperador inclinou ligeiramente a cabeça.
+                    </p>
+
+                    <p class="fala-personagem">
+                        — Antes de responder, quero saber uma coisa. Você voltou
+                        porque cumpriu sua obrigação... ou porque acredita que
+                        chegou a hora de deixar de ser tratado como alguém descartável?
+                    </p>
+
+                    <p>
+                        Ele não sorriu. Não havia conselho para a resposta, nem
+                        garantia de que a conversa terminaria em acordo.
+                    </p>
+
+                    <p>
+                        Pela primeira vez naquela noite, o silêncio pertencia
+                        inteiramente a Diablo.
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- DIÁLOGOS -->
+            <section class="painel area-dialogo">
+
+                <div class="cabecalho-secao">
+                    <h2>DIÁLOGOS</h2>
+                    <span>REGISTRO DA CENA</span>
+                </div>
 
                 <div id="conteudo-dialogo">
-                    <p class="mensagem-sistema">
-                        O Mestre está aguardando o início da interação.
-                    </p>
+
+                    <div class="mensagem-sistema">
+                        <strong>MESTRE</strong>
+                        <p>
+                            A audiência está em andamento. O imperador aguarda
+                            a resposta de Diablo.
+                        </p>
+                    </div>
+
                 </div>
 
-            </div>
+            </section>
+
 
             <!-- AÇÃO DO JOGADOR -->
-            <div class="entrada-jogador">
+            <section class="painel entrada-jogador">
 
-                <label for="acao-jogador">SUA AÇÃO</label>
+                <label for="acao-jogador">O QUE DIABLO FARÁ?</label>
 
                 <textarea
                     id="acao-jogador"
-                    placeholder="Descreva o que Diablo faz, diz ou pensa..."
+                    placeholder="Descreva livremente o que Diablo faz, diz ou tenta realizar..."
+                    rows="4"
                 ></textarea>
 
-                <button id="btn-enviar">
-                    ENVIAR AÇÃO
-                </button>
+                <div class="rodape-entrada">
+                    <span>
+                        Você controla exclusivamente Diablo.
+                    </span>
 
-            </div>
+                    <button id="btn-enviar" type="button">
+                        ENVIAR AÇÃO
+                    </button>
+                </div>
+
+                <p id="status-acao" aria-live="polite"></p>
+
+            </section>
 
         </section>
 
     </main>
 
-    <footer>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
         <p>IMPERIOSOS EM GUERRA</p>
-        <p>Um mundo vivo. Decisões permanentes. Consequências reais.</p>
+        <span>O mundo não existe para servir ao protagonista.</span>
     </footer>
+
 
     <script src="script.js"></script>
 
