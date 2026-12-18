@@ -10,10 +10,12 @@
         "https://imperios-em-guerra.ederaugusto988.workers.dev";
 
     let tokenDeAcesso = null;
+    let verificandoLogin = false;
 
-    // Disponibiliza o acesso ao token para o restante do site.
+    // Disponibiliza o acesso ao servidor para o restante do site.
     window.IMP = {
         apiUrl: API_URL,
+
         obterToken: function () {
             return tokenDeAcesso;
         }
@@ -31,6 +33,7 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
+            overflow-y: auto;
             background:
                 radial-gradient(
                     ellipse at top,
@@ -77,6 +80,7 @@
         }
 
         #tela-login input {
+            box-sizing: border-box;
             width: 100%;
             padding: 13px;
             margin-bottom: 18px;
@@ -121,6 +125,16 @@
             font-size: 25px;
             margin-bottom: 15px;
         }
+
+        @media (max-width: 480px) {
+            #tela-login .caixa-login {
+                padding: 30px 20px;
+            }
+
+            #tela-login h1 {
+                font-size: 21px;
+            }
+        }
     `;
 
     document.head.appendChild(estilo);
@@ -132,7 +146,8 @@
 
     tela.innerHTML = `
         <div class="caixa-login">
-            <div class="ornamento">⚙</div>
+
+            <div class="ornamento" aria-hidden="true">⚙</div>
 
             <h1>IMPERIOSOS EM GUERRA</h1>
 
@@ -141,24 +156,33 @@
             </p>
 
             <form id="formulario-login">
+
                 <label for="senha-login">
                     SENHA DE ACESSO
                 </label>
 
                 <input
                     id="senha-login"
+                    name="password"
                     type="password"
                     placeholder="Digite sua senha"
                     autocomplete="current-password"
+                    aria-describedby="mensagem-login"
                     required
                 >
 
                 <button id="botao-login" type="submit">
                     ENTRAR NO IMPÉRIO
                 </button>
+
             </form>
 
-            <p id="mensagem-login" aria-live="polite"></p>
+            <p
+                id="mensagem-login"
+                role="status"
+                aria-live="polite"
+            ></p>
+
         </div>
     `;
 
@@ -177,68 +201,115 @@
     const mensagem =
         document.getElementById("mensagem-login");
 
+
+    // Atualiza o estado visual do botão.
+    function atualizarBotao(ocupado) {
+        botao.disabled = ocupado;
+
+        botao.textContent = ocupado
+            ? "VERIFICANDO..."
+            : "ENTRAR NO IMPÉRIO";
+    }
+
+
     // Envia a senha ao servidor.
     formulario.addEventListener("submit", async function (evento) {
         evento.preventDefault();
+
+        // Impede várias tentativas simultâneas.
+        if (verificandoLogin) {
+            return;
+        }
 
         const senha = campoSenha.value;
 
         if (!senha) {
             mensagem.textContent = "Digite sua senha.";
+            campoSenha.focus();
             return;
         }
 
-        botao.disabled = true;
-        botao.textContent = "VERIFICANDO...";
-        mensagem.textContent = "Verificando autorização...";
+        verificandoLogin = true;
+
+        atualizarBotao(true);
+
+        mensagem.textContent =
+            "Verificando autorização...";
 
         try {
             const resposta = await fetch(
                 API_URL + "/api/login",
                 {
                     method: "POST",
+
                     headers: {
                         "Content-Type": "application/json"
                     },
+
                     body: JSON.stringify({
                         password: senha
                     })
                 }
             );
 
-            const dados = await resposta.json();
+            // Trata respostas que não sejam JSON válido.
+            let dados;
 
-            if (!resposta.ok || !dados.success || !dados.token) {
-                throw new Error(
-                    dados.error || "Não foi possível entrar."
-                );
+            try {
+                dados = await resposta.json();
+            } catch {
+                dados = {};
+            }
+
+            if (
+                !resposta.ok ||
+                !dados ||
+                !dados.success ||
+                typeof dados.token !== "string" ||
+                !dados.token
+            ) {
+                throw new Error("Acesso não autorizado. Verifique a senha.");
             }
 
             // O token fica somente na memória desta página.
             tokenDeAcesso = dados.token;
 
+            // Limpa o campo de senha.
             campoSenha.value = "";
 
             mensagem.textContent = "Acesso autorizado.";
 
+            // Avisa o restante do site que o login foi concluído.
             window.dispatchEvent(
                 new CustomEvent("imperios-login-sucesso")
             );
 
+            // Remove a tela de autenticação.
             tela.remove();
+
             document.body.style.overflow = "";
 
         } catch (erro) {
-            mensagem.textContent =
-                erro.message === "Failed to fetch"
-                    ? "Não foi possível conectar ao servidor."
-                    : erro.message;
+            tokenDeAcesso = null;
+
+            if (
+                erro instanceof TypeError ||
+                erro.name === "NetworkError"
+            ) {
+                mensagem.textContent =
+                    "Não foi possível conectar ao servidor. Verifique sua conexão.";
+            } else {
+                mensagem.textContent =
+                    erro.message ||
+                    "Não foi possível realizar a autenticação.";
+            }
 
             campoSenha.value = "";
             campoSenha.focus();
 
-            botao.disabled = false;
-            botao.textContent = "ENTRAR NO IMPÉRIO";
+            verificandoLogin = false;
+
+            atualizarBotao(false);
         }
     });
 
