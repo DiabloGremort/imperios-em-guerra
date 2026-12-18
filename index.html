@@ -4,14 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Imperiosos em Guerra</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- CABEÇALHO -->
     <header class="cabecalho">
         <div class="titulo">
             <h1>IMPERIOSOS EM GUERRA</h1>
@@ -22,12 +21,14 @@
             <span>IMPÉRIO GREMORT</span>
             <span>ANO: 1200</span>
         </div>
+
+        <button id="btn-cronicas">HISTÓRIA</button>
     </header>
 
+    <!-- INTERFACE PRINCIPAL -->
     <main class="interface">
 
-        <!-- PAINEL DO PERSONAGEM -->
-
+        <!-- LATERAL ESQUERDA -->
         <aside class="painel personagem">
 
             <h2>PERSONAGEM</h2>
@@ -42,36 +43,40 @@
                 <p><strong>Idade:</strong> 16 anos</p>
                 <p><strong>Raça:</strong> Elfo</p>
                 <p><strong>Império:</strong> Gremort</p>
-                <p><strong>Posição:</strong> 12º na sucessão (a reivindicar)</p>
+                <p><strong>Posição:</strong> 12º na sucessão</p>
                 <p><strong>Poder secreto:</strong> Nível 4</p>
                 <p><strong>Disfarce:</strong> Ativo</p>
             </div>
 
-            <div class="acoes-personagem">
-                <button id="btn-personagem">Ficha completa</button>
-                <button id="btn-cronicas">Crônicas</button>
+            <button id="btn-personagem">FICHA COMPLETA</button>
+
+            <div class="inventario">
+                <h2>INVENTÁRIO</h2>
+
+                <div class="inventario-conteudo">
+                    <p>Nenhum item registrado.</p>
+                </div>
             </div>
 
         </aside>
 
-
-        <!-- ÁREA PRINCIPAL DA NARRATIVA -->
-
+        <!-- ÁREA CENTRAL -->
         <section class="painel narrativa">
 
             <div class="titulo-narrativa">
-                <h2>A HISTÓRIA</h2>
-                <span>PRÓLOGO</span>
+                <h2 id="nome-ato">A HISTÓRIA</h2>
+                <span id="numero-ato">PRÓLOGO</span>
             </div>
 
+            <!-- NARRATIVA DA IA -->
             <div id="conteudo-narrativa">
 
                 <h3>A Sala do Trono de Obsidiana</h3>
 
                 <p>
-                    O chão de obsidiana polida reflete as luzes pálidas
-                    das lâmpadas a vapor que percorrem as paredes da
-                    Castelania Capital de Gremort.
+                    O chão de obsidiana polida reflete as luzes
+                    pálidas das lâmpadas a vapor que percorrem
+                    as paredes da Castelania Capital de Gremort.
                 </p>
 
                 <p>
@@ -80,20 +85,18 @@
                 </p>
 
                 <p>
-                    Diante de você, elevado em uma plataforma de sete
-                    degraus de aço, senta-se o Imperador.
+                    Diante de você, elevado em uma plataforma
+                    de sete degraus de aço, senta-se o Imperador.
                 </p>
 
                 <p>
-                    Com 2.345 anos de idade, seus olhos azuis cortantes
-                    observam cada microexpressão da sua face.
+                    Com 2.345 anos de idade, seus olhos azuis
+                    cortantes observam cada microexpressão da sua face.
                 </p>
 
                 <p>
                     Você tem 16 anos e veste seu uniforme militar
-                    manchado pela fuligem dos campos de batalha,
-                    onde cumpriu seus quatro anos obrigatórios
-                    de serviço.
+                    manchado pela fuligem dos campos de batalha.
                 </p>
 
                 <p>
@@ -109,9 +112,10 @@
 
             </div>
 
+            <!-- AÇÃO DO JOGADOR -->
             <div class="entrada-jogador">
 
-                <label for="acao-jogador">SUAS AÇÕES</label>
+                <label for="acao-jogador">SUA AÇÃO</label>
 
                 <textarea
                     id="acao-jogador"
@@ -125,38 +129,6 @@
             </div>
 
         </section>
-
-
-        <!-- PAINEL DO MUNDO -->
-
-        <aside class="painel mundo">
-
-            <h2>O MUNDO</h2>
-
-            <div class="informacao-mundo">
-                <h3>Império Gremort</h3>
-                <p>Continente: Gremoria</p>
-                <p>Capital: Castelania</p>
-                <p>Governo: Monarquia Imperial</p>
-            </div>
-
-            <div class="informacao-mundo">
-                <h3>Situação política</h3>
-                <p>Disputa sucessória imperial</p>
-                <p>Conflito com a Aliança Dinamarquesa</p>
-            </div>
-
-            <div class="informacao-mundo">
-                <h3>Indicadores</h3>
-                <p>Campanha: Em preparação</p>
-                <p>Turno: Prólogo</p>
-            </div>
-
-            <button id="btn-mundo">
-                CONSULTAR MUNDO
-            </button>
-
-        </aside>
 
     </main>
 
