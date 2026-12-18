@@ -1,292 +1,433 @@
-/* =====================================
+/* =====================================================
    IMPERIOSOS EM GUERRA
-   SISTEMA PRINCIPAL
-===================================== */
+   Sistema de interface e registro local
+   ===================================================== */
 
 const jogo = {
-    protagonista: {
+    personagem: {
         nome: "Diablo Gremort",
         idade: 16,
         raca: "Elfo",
         imperio: "Gremort",
-        poderSecreto: 4,
-        disfarce: "Ativo"
+        posicao: "12º na linha de sucessão pretendida",
+        nivelMagico: 4,
+        cabelo: "Preto",
+        olhos: "Azuis",
+        situacao: "Quatro anos de serviço militar concluídos",
+        talento: "Gênio dos Gênios",
+        segredo: "Conhecido apenas por Diablo, pelo Imperador e por Elizabeth"
     },
 
     campanha: {
-        local: "Sala do Trono de Obsidiana",
-        fase: "Prólogo"
+        nome: "Imperiosos em Guerra",
+        ano: 1200,
+        capitulo: "O retorno do filho esquecido"
     }
 };
 
-const CHAVE_MEMORIA = "imperiosos_em_guerra_acoes";
+const CHAVE_ACOES = "imperiosos_em_guerra_acoes";
+const CHAVE_DIALOGOS = "imperiosos_em_guerra_dialogos";
 
-const conteudoNarrativa = document.getElementById(
-    "conteudo-narrativa"
-);
+/* ELEMENTOS DA PÁGINA */
 
-const narrativaInicial = conteudoNarrativa.innerHTML;
-
+const narrativa = document.getElementById("conteudo-narrativa");
+const dialogos = document.getElementById("conteudo-dialogo");
 const campoAcao = document.getElementById("acao-jogador");
+
 const botaoEnviar = document.getElementById("btn-enviar");
-const botaoFicha = document.getElementById("btn-personagem");
-const botaoHistoria = document.getElementById("btn-cronicas");
+const botaoPersonagem = document.getElementById("btn-personagem");
+const botaoCronicas = document.getElementById("btn-cronicas");
 
-let acoes = [];
+const statusAcao = document.getElementById("status-acao");
 
+/* MEMÓRIA LOCAL */
 
-/* =====================================
-   CARREGAR E SALVAR MEMÓRIA
-===================================== */
+let acoes = carregarDados(CHAVE_ACOES);
+let mensagens = carregarDados(CHAVE_DIALOGOS);
 
-function carregarMemoria() {
+const narrativaOriginal = narrativa
+    ? narrativa.innerHTML
+    : "";
+
+/* FUNÇÕES DE ARMAZENAMENTO */
+
+function carregarDados(chave) {
     try {
-        const dados = localStorage.getItem(CHAVE_MEMORIA);
-
-        if (dados) {
-            const carregados = JSON.parse(dados);
-
-            if (Array.isArray(carregados)) {
-                acoes = carregados.filter(item =>
-                    item &&
-                    typeof item.texto === "string" &&
-                    typeof item.data === "string"
-                );
-            }
-        }
+        const dados = localStorage.getItem(chave);
+        return dados ? JSON.parse(dados) : [];
     } catch (erro) {
-        console.error("Erro ao carregar memória:", erro);
-        acoes = [];
+        console.error("Erro ao carregar dados:", erro);
+        return [];
     }
 }
 
-function salvarMemoria() {
+function salvarDados(chave, dados) {
     try {
-        localStorage.setItem(
-            CHAVE_MEMORIA,
-            JSON.stringify(acoes)
-        );
+        localStorage.setItem(chave, JSON.stringify(dados));
     } catch (erro) {
-        alert("Não foi possível salvar os dados neste navegador.");
-        console.error(erro);
+        console.error("Erro ao salvar dados:", erro);
+        mostrarStatus("Não foi possível salvar os dados neste navegador.");
     }
 }
 
+/* STATUS */
 
-/* =====================================
-   STATUS DAS AÇÕES
-===================================== */
+function mostrarStatus(mensagem) {
+    if (!statusAcao) return;
 
-const statusAcao = document.createElement("p");
+    statusAcao.textContent = mensagem;
+}
 
-statusAcao.style.color = "#c49a45";
-statusAcao.style.fontSize = "13px";
-statusAcao.style.marginTop = "8px";
+/* DIÁLOGOS */
 
-document
-    .querySelector(".entrada-jogador")
-    .appendChild(statusAcao);
+function criarMensagem(tipo, autor, texto, data) {
+    const mensagem = document.createElement("div");
 
+    mensagem.className =
+        tipo === "jogador"
+            ? "mensagem-jogador"
+            : "mensagem-sistema";
 
-/* =====================================
-   ENVIAR AÇÃO DO JOGADOR
-===================================== */
+    const nome = document.createElement("strong");
+    nome.textContent = autor;
 
-function enviarAcao() {
-    const texto = campoAcao.value.trim();
+    const conteudo = document.createElement("p");
+    conteudo.textContent = texto;
 
-    if (!texto) {
-        alert("Descreva uma ação antes de enviar.");
+    const horario = document.createElement("small");
+    horario.textContent = formatarData(data);
+
+    mensagem.appendChild(nome);
+    mensagem.appendChild(conteudo);
+    mensagem.appendChild(horario);
+
+    return mensagem;
+}
+
+function formatarData(data) {
+    const dataConvertida = new Date(data);
+
+    if (Number.isNaN(dataConvertida.getTime())) {
+        return "";
+    }
+
+    return dataConvertida.toLocaleString("pt-BR");
+}
+
+function atualizarDialogos() {
+    if (!dialogos) return;
+
+    dialogos.innerHTML = "";
+
+    if (mensagens.length === 0) {
+        const aviso = document.createElement("p");
+        aviso.className = "mensagem-sistema";
+        aviso.textContent =
+            "O Mestre está aguardando o início da interação.";
+
+        dialogos.appendChild(aviso);
         return;
     }
 
-    const novaAcao = {
+    mensagens.forEach(item => {
+        dialogos.appendChild(
+            criarMensagem(
+                item.tipo,
+                item.autor,
+                item.texto,
+                item.data
+            )
+        );
+    });
+
+    dialogos.scrollTop = dialogos.scrollHeight;
+}
+
+/* ENVIAR AÇÃO */
+
+function enviarAcao() {
+    if (!campoAcao) return;
+
+    const texto = campoAcao.value.trim();
+
+    if (!texto) {
+        mostrarStatus("Escreva uma ação antes de enviar.");
+        campoAcao.focus();
+        return;
+    }
+
+    const registro = {
         texto: texto,
         data: new Date().toISOString()
     };
 
-    acoes.push(novaAcao);
+    acoes.push(registro);
 
-    salvarMemoria();
+    mensagens.push({
+        tipo: "jogador",
+        autor: "Diablo Gremort",
+        texto: texto,
+        data: registro.data
+    });
+
+    salvarDados(CHAVE_ACOES, acoes);
+    salvarDados(CHAVE_DIALOGOS, mensagens);
+
+    atualizarDialogos();
 
     campoAcao.value = "";
 
-    statusAcao.textContent =
-        "Ação registrada! Aguardando a integração com o Mestre.";
-
-    console.log("Ação registrada:", novaAcao);
+    mostrarStatus(
+        "Ação registrada. O Mestre com IA ainda não está conectado."
+    );
 }
 
+/* FICHA DO PERSONAGEM */
 
-/* =====================================
-   JANELA DA HISTÓRIA
-===================================== */
+function abrirFicha() {
+    fecharModal();
 
-const fundoHistoria = document.createElement("div");
+    const modal = criarModal("FICHA COMPLETA");
 
-fundoHistoria.style.cssText = `
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.85);
-    z-index: 9999;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-`;
+    const conteudo = document.createElement("div");
+    conteudo.className = "conteudo-ficha";
 
-const janelaHistoria = document.createElement("div");
+    const dados = [
+        ["Nome", jogo.personagem.nome],
+        ["Idade", jogo.personagem.idade],
+        ["Raça", jogo.personagem.raca],
+        ["Império", jogo.personagem.imperio],
+        ["Posição", jogo.personagem.posicao],
+        ["Nível mágico conhecido", jogo.personagem.nivelMagico],
+        ["Cabelo", jogo.personagem.cabelo],
+        ["Olhos", jogo.personagem.olhos],
+        ["Situação", jogo.personagem.situacao],
+        ["Talento excepcional", jogo.personagem.talento],
+        ["Segredo", jogo.personagem.segredo]
+    ];
 
-janelaHistoria.style.cssText = `
-    background: #1b1c20;
-    border: 1px solid #c49a45;
-    border-radius: 5px;
-    width: 100%;
-    max-width: 750px;
-    max-height: 80vh;
-    overflow-y: auto;
-    padding: 25px;
-    color: #e8e3d8;
-`;
+    dados.forEach(([titulo, valor]) => {
+        const linha = document.createElement("div");
+        linha.className = "linha-ficha";
 
-fundoHistoria.appendChild(janelaHistoria);
-document.body.appendChild(fundoHistoria);
+        const nome = document.createElement("strong");
+        nome.textContent = titulo;
 
-function mostrarHistoria() {
-    janelaHistoria.innerHTML = "";
+        const informacao = document.createElement("span");
+        informacao.textContent = valor;
 
-    const titulo = document.createElement("h2");
-    titulo.textContent = "HISTÓRIA DO JOGO";
+        linha.appendChild(nome);
+        linha.appendChild(informacao);
 
-    titulo.style.color = "#e2bd70";
-    titulo.style.marginBottom = "15px";
+        conteudo.appendChild(linha);
+    });
 
-    janelaHistoria.appendChild(titulo);
+    modal.corpo.appendChild(conteudo);
+}
 
-    const descricao = document.createElement("p");
+/* HISTÓRICO */
 
-    descricao.textContent =
-        "Registro das ações e acontecimentos da campanha. " +
-        "O histórico geral do mundo será desenvolvido posteriormente.";
+function abrirHistorico() {
+    fecharModal();
 
-    descricao.style.marginBottom = "20px";
-    descricao.style.lineHeight = "1.6";
-
-    janelaHistoria.appendChild(descricao);
+    const modal = criarModal("REGISTRO DAS CRÔNICAS");
 
     if (acoes.length === 0) {
-        const vazio = document.createElement("p");
-
-        vazio.textContent = "Nenhuma ação registrada ainda.";
-
-        janelaHistoria.appendChild(vazio);
+        const aviso = document.createElement("p");
+        aviso.textContent = "Nenhuma ação foi registrada até agora.";
+        modal.corpo.appendChild(aviso);
+        return;
     }
 
-    acoes.forEach((acao, indice) => {
-        const registro = document.createElement("div");
+    acoes.slice().reverse().forEach((acao, indice) => {
+        const bloco = document.createElement("div");
+        bloco.className = "registro-historico";
 
-        registro.style.cssText = `
-            background: #25262b;
-            border-left: 3px solid #c49a45;
-            padding: 15px;
-            margin-bottom: 12px;
-        `;
+        const titulo = document.createElement("strong");
+        titulo.textContent =
+            "Registro " + (acoes.length - indice);
 
-        const numero = document.createElement("h3");
-        numero.textContent = "Ação " + (indice + 1);
-
-        numero.style.color = "#e2bd70";
-        numero.style.marginBottom = "8px";
+        const data = document.createElement("small");
+        data.textContent = formatarData(acao.data);
 
         const texto = document.createElement("p");
         texto.textContent = acao.texto;
 
-        const data = document.createElement("small");
+        bloco.appendChild(titulo);
+        bloco.appendChild(data);
+        bloco.appendChild(texto);
 
-        data.textContent =
-            new Date(acao.data).toLocaleString("pt-BR");
+        modal.corpo.appendChild(bloco);
+    });
+}
 
-        data.style.color = "#aaa49a";
+/* SISTEMA DE JANELAS */
 
-        registro.appendChild(numero);
-        registro.appendChild(texto);
-        registro.appendChild(data);
+function criarModal(titulo) {
+    fecharModal();
 
-        janelaHistoria.appendChild(registro);
+    const fundo = document.createElement("div");
+    fundo.id = "modal-jogo";
+
+    fundo.style.position = "fixed";
+    fundo.style.inset = "0";
+    fundo.style.zIndex = "1000";
+    fundo.style.background = "rgba(0, 0, 0, 0.85)";
+    fundo.style.display = "flex";
+    fundo.style.justifyContent = "center";
+    fundo.style.alignItems = "center";
+    fundo.style.padding = "20px";
+
+    const janela = document.createElement("div");
+
+    janela.style.width = "min(650px, 100%)";
+    janela.style.maxHeight = "85vh";
+    janela.style.overflowY = "auto";
+    janela.style.background = "#1b1c20";
+    janela.style.border = "1px solid #c49a45";
+    janela.style.padding = "22px";
+    janela.style.borderRadius = "5px";
+    janela.style.color = "#e8e3d8";
+
+    const cabecalho = document.createElement("div");
+
+    cabecalho.style.display = "flex";
+    cabecalho.style.justifyContent = "space-between";
+    cabecalho.style.alignItems = "center";
+    cabecalho.style.gap = "15px";
+    cabecalho.style.marginBottom = "20px";
+
+    const tituloElemento = document.createElement("h2");
+    tituloElemento.textContent = titulo;
+    tituloElemento.style.color = "#e2bd70";
+    tituloElemento.style.fontSize = "19px";
+
+    const botaoFechar = document.createElement("button");
+    botaoFechar.textContent = "FECHAR";
+    botaoFechar.addEventListener("click", fecharModal);
+
+    const corpo = document.createElement("div");
+
+    cabecalho.appendChild(tituloElemento);
+    cabecalho.appendChild(botaoFechar);
+
+    janela.appendChild(cabecalho);
+    janela.appendChild(corpo);
+    fundo.appendChild(janela);
+
+    fundo.addEventListener("click", evento => {
+        if (evento.target === fundo) {
+            fecharModal();
+        }
     });
 
-    const fechar = document.createElement("button");
+    document.body.appendChild(fundo);
 
-    fechar.textContent = "FECHAR HISTÓRIA";
-    fechar.style.marginTop = "15px";
-    fechar.onclick = fecharHistoria;
-
-    janelaHistoria.appendChild(fechar);
-
-    fundoHistoria.style.display = "flex";
+    return {
+        fundo: fundo,
+        corpo: corpo
+    };
 }
 
-function fecharHistoria() {
-    fundoHistoria.style.display = "none";
-}
+function fecharModal() {
+    const modal = document.getElementById("modal-jogo");
 
-botaoHistoria.addEventListener("click", mostrarHistoria);
-
-fundoHistoria.addEventListener("click", function(evento) {
-    if (evento.target === fundoHistoria) {
-        fecharHistoria();
+    if (modal) {
+        modal.remove();
     }
-});
-
-
-/* =====================================
-   FICHA DO PERSONAGEM
-===================================== */
-
-function mostrarPersonagem() {
-    conteudoNarrativa.innerHTML = `
-        <h3>Diablo Gremort</h3>
-
-        <p><strong>Idade:</strong> 16 anos.</p>
-        <p><strong>Raça:</strong> Elfo.</p>
-        <p><strong>Origem:</strong> Família Imperial de Gremort.</p>
-        <p><strong>Posição sucessória:</strong> 12º lugar.</p>
-        <p><strong>Poder secreto:</strong> Nível 4.</p>
-        <p><strong>Disfarce:</strong> Ativo.</p>
-
-        <p>
-            Diablo esconde seu verdadeiro potencial
-            diante dos integrantes da corte.
-        </p>
-
-        <div class="destaque">
-            O verdadeiro potencial de Diablo permanece
-            escondido dos olhos da corte.
-        </div>
-
-        <button id="btn-voltar-narrativa">
-            VOLTAR À NARRATIVA
-        </button>
-    `;
-
-    document
-        .getElementById("btn-voltar-narrativa")
-        .addEventListener("click", voltarNarrativa);
 }
 
-function voltarNarrativa() {
-    conteudoNarrativa.innerHTML = narrativaInicial;
+/* ESTILIZAÇÃO DOS ELEMENTOS CRIADOS */
+
+const estiloExtra = document.createElement("style");
+
+estiloExtra.textContent = `
+    .conteudo-ficha {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .linha-ficha {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 10px;
+        border-bottom: 1px solid #494039;
+    }
+
+    .linha-ficha strong {
+        color: #c49a45;
+    }
+
+    .linha-ficha span {
+        text-align: right;
+    }
+
+    .registro-historico {
+        padding: 14px;
+        margin-bottom: 12px;
+        background: #25262b;
+        border-left: 3px solid #c49a45;
+    }
+
+    .registro-historico strong {
+        display: block;
+        color: #e2bd70;
+    }
+
+    .registro-historico small {
+        display: block;
+        color: #aaa49a;
+        margin: 5px 0;
+    }
+
+    .registro-historico p {
+        line-height: 1.6;
+    }
+
+    @media (max-width: 480px) {
+        .linha-ficha {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .linha-ficha span {
+            text-align: left;
+        }
+    }
+`;
+
+document.head.appendChild(estiloExtra);
+
+/* EVENTOS DOS BOTÕES */
+
+if (botaoEnviar) {
+    botaoEnviar.addEventListener("click", enviarAcao);
 }
 
-botaoFicha.addEventListener("click", mostrarPersonagem);
+if (botaoPersonagem) {
+    botaoPersonagem.addEventListener("click", abrirFicha);
+}
 
+if (botaoCronicas) {
+    botaoCronicas.addEventListener("click", abrirHistorico);
+}
 
-/* =====================================
-   INICIALIZAÇÃO
-===================================== */
+/* ATALHO: CTRL + ENTER PARA ENVIAR */
 
-botaoEnviar.addEventListener("click", enviarAcao);
+if (campoAcao) {
+    campoAcao.addEventListener("keydown", evento => {
+        if (evento.key === "Enter" && evento.ctrlKey) {
+            enviarAcao();
+        }
+    });
+}
 
-carregarMemoria();
+/* INICIALIZAÇÃO */
 
-console.log("Imperiosos em Guerra iniciado.");
+atualizarDialogos();
+
+console.log("Imperiosos em Guerra: interface inicializada.");
+console.log("Mestre com IA: ainda não conectado.");
+console.log("Armazenamento: navegador local.");
