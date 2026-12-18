@@ -1,0 +1,82 @@
+{
+  "arquivo": "racas.json",
+  "versao": "1.0",
+
+  "regras_gerais": {
+    "total_de_racas": 3,
+    "principio": "Todas as raças possuem diversidade individual, cultural e social.",
+    "observacao": "Não tratar uma raça inteira como se todos os seus integrantes tivessem a mesma personalidade ou comportamento."
+  },
+
+  "racas": [
+    {
+      "nome": "Humanos",
+      "proporcao_em_gremort": "55%",
+      "caracteristicas": [
+        "Possuem grande diversidade cultural.",
+        "Estão presentes em diferentes posições sociais."
+      ],
+      "detalhes_pendentes": [
+        "Expectativa de vida",
+        "Características biológicas",
+        "Diferenças regionais"
+      ]
+    },
+    {
+      "nome": "Elfos",
+      "proporcao_em_gremort": "10%",
+      "caracteristicas": [
+        "Podem viver por milênios.",
+        "Possuem relação importante com a mana.",
+        "O excesso de mana pode provocar consequências fatais."
+      ],
+      "detalhes_pendentes": [
+        "Idade de maturidade",
+        "Expectativa de vida detalhada",
+        "Características físicas gerais",
+        "Diversidade cultural",
+        "Limites de absorção de mana"
+      ]
+    },
+    {
+      "nome": "Meio-bestas",
+      "proporcao_em_gremort": "35%",
+      "caracteristicas": [
+        "Constituem uma das três raças existentes.",
+        "Possuem diversidade entre seus diferentes grupos."
+      ],
+      "detalhes_pendentes": [
+        "Subgrupos existentes",
+        "Características físicas",
+        "Expectativa de vida",
+        "Diversidade cultural",
+        "Relação com a magia"
+      ]
+    }
+  ],
+
+  "principios_de_convivencia": [
+    "Não presumir que uma raça seja naturalmente superior às outras.",
+    "Não atribuir personalidade coletiva a uma raça.",
+    "Preconceitos podem existir na sociedade, mas não devem ser tratados como verdades biológicas.",
+    "Diferenças culturais devem ser construídas de acordo com cada região.",
+    "Personagens devem possuir individualidade."
+  ],
+
+  "regras_para_o_mestre": [
+    "Não inventar características biológicas como fatos oficiais.",
+    "Não confundir idade cronológica com maturidade.",
+    "Não presumir que todos os elfos sejam poderosos em magia.",
+    "Não presumir que todos os meio-bestas possuam as mesmas características.",
+    "Registrar novas informações quando forem estabelecidas na história."
+  ],
+
+  "informacoes_pendentes": [
+    "Características detalhadas de cada raça",
+    "Expectativa de vida",
+    "Maturidade biológica e social",
+    "Culturas e tradições",
+    "Distribuição geográfica",
+    "Relações históricas entre as raças"
+  ]
+}
