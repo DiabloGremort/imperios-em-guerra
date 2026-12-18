@@ -29,7 +29,6 @@ const jogo = {
 
 /* =====================================================
    ARQUIVOS DO UNIVERSO
-   Os nomes respeitam maiúsculas e acentos do GitHub.
    ===================================================== */
 
 const arquivosDoMundo = [
@@ -48,6 +47,51 @@ const arquivosDoMundo = [
 ];
 
 const PASTA_DADOS = "./Dados/";
+
+/* =====================================================
+   CONEXÃO COM O SERVIDOR E O BANCO D1
+   ===================================================== */
+
+const API_URL = "https://imperios-em-guerra.ederaugusto988.workers.dev";
+
+function obterTokenAcesso() {
+    return window.IMP && typeof window.IMP.obterToken === "function"
+        ? window.IMP.obterToken()
+        : null;
+}
+
+async function requisicaoAPI(caminho, opcoes = {}) {
+    const token = obterTokenAcesso();
+
+    if (!token) {
+        throw new Error("Sessão não autenticada. Entre novamente no jogo.");
+    }
+
+    const cabecalhos = {
+        "Authorization": "Bearer " + token,
+        ...(opcoes.headers || {})
+    };
+
+    const resposta = await fetch(API_URL + caminho, {
+        ...opcoes,
+        headers: cabecalhos
+    });
+
+    let resultado;
+    try {
+        resultado = await resposta.json();
+    } catch {
+        throw new Error("O servidor retornou uma resposta inválida.");
+    }
+
+    if (!resposta.ok) {
+        throw new Error(
+            resultado.error || "Erro ao comunicar com o servidor."
+        );
+    }
+
+    return resultado;
+}
 
 let arquivosCarregados = [];
 let arquivosComErro = [];
@@ -284,7 +328,7 @@ function atualizarDialogos() {
    ENVIAR AÇÃO DO JOGADOR
    ===================================================== */
 
-function enviarAcao() {
+async function enviarAcao() {
     if (!campoAcao) return;
 
     const texto = campoAcao.value.trim();
@@ -295,29 +339,147 @@ function enviarAcao() {
         return;
     }
 
-    const registro = {
-        texto: texto,
-        data: new Date().toISOString()
-    };
+    if (!obterTokenAcesso()) {
+        mostrarStatus("Entre novamente para enviar sua ação.");
+        return;
+    }
 
-    acoes.push(registro);
+    if (botaoEnviar) botaoEnviar.disabled = true;
+    mostrarStatus("Salvando sua ação no registro permanente...");
 
-    mensagens.push({
-        tipo: "jogador",
-        autor: "Diablo Gremort",
-        texto: texto,
-        data: registro.data
-    });
+    try {
+        const resultado = await requisicaoAPI("/api/turn", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                player_text: texto
+            })
+        });
 
-    salvarDados(CHAVE_ACOES, acoes);
-    salvarDados(CHAVE_DIALOGOS, mensagens);
+        const registro = {
+            texto: texto,
+            data: new Date().toISOString(),
+            turno: resultado.turn_number
+        };
 
-    atualizarDialogos();
-    campoAcao.value = "";
+        acoes.push(registro);
 
-    mostrarStatus(
-        "Ação registrada. O Mestre com IA ainda não está conectado."
-    );
+        mensagens.push({
+            tipo: "jogador",
+            autor: "Diablo Gremort",
+            texto: texto,
+            data: registro.data,
+            turno: resultado.turn_number
+        });
+
+        salvarDados(CHAVE_ACOES, acoes);
+        salvarDados(CHAVE_DIALOGOS, mensagens);
+
+        atualizarDialogos();
+        campoAcao.value = "";
+
+        mostrarStatus(
+            "Ação salva permanentemente! Turno " +
+            resultado.turn_number +
+            ". O Mestre com IA ainda não está conectado."
+        );
+    } catch (erro) {
+        console.error("Falha ao salvar ação no D1:", erro);
+        mostrarStatus(
+            "Não foi possível salvar no servidor: " + erro.message +
+            " Sua ação continua no campo; tente novamente."
+        );
+    } finally {
+        if (botaoEnviar) botaoEnviar.disabled = false;
+    }
+}
+
+/* =====================================================
+   RECUPERAÇÃO DO HISTÓRICO PERMANENTE
+   ===================================================== */
+
+async function carregarHistoricoServidor() {
+    if (!obterTokenAcesso()) return;
+
+    try {
+        mostrarStatus("Recuperando o histórico permanente...");
+
+        const lista = await requisicaoAPI("/api/turns?limit=1");
+        const ultimoTurno = lista.turns && lista.turns.length
+            ? Number(lista.turns[0].turn_number)
+            : 0;
+
+        if (!ultimoTurno) {
+            mostrarStatus(
+                "Banco conectado. Nenhum turno foi registrado ainda."
+            );
+            return;
+        }
+
+        const mensagensServidor = [];
+
+        for (let inicio = 1; inicio <= ultimoTurno; inicio += 1000) {
+            const fim = Math.min(inicio + 999, ultimoTurno);
+            const dados = await requisicaoAPI(
+                "/api/messages?from=" + inicio + "&to=" + fim
+            );
+
+            (dados.messages || []).forEach(item => {
+                mensagensServidor.push({
+                    tipo: item.speaker === "player" ? "jogador" : "sistema",
+                    autor: item.speaker === "player"
+                        ? "Diablo Gremort"
+                        : "Mestre",
+                    texto: item.original_text,
+                    data: item.created_at,
+                    turno: item.turn_number
+                });
+            });
+        }
+
+        if (mensagensServidor.length) {
+            const registrosLocaisAntigos = mensagens.filter(local => {
+                if (!local.turno) return true;
+
+                return !mensagensServidor.some(remoto =>
+                    remoto.turno === local.turno &&
+                    remoto.tipo === local.tipo &&
+                    remoto.texto === local.texto
+                );
+            });
+
+            mensagens = mensagensServidor.concat(registrosLocaisAntigos);
+            mensagens.sort((a, b) =>
+                new Date(a.data).getTime() - new Date(b.data).getTime()
+            );
+
+            acoes = mensagens
+                .filter(item => item.tipo === "jogador")
+                .map(item => ({
+                    texto: item.texto,
+                    data: item.data,
+                    turno: item.turno
+                }));
+
+            salvarDados(CHAVE_ACOES, acoes);
+            salvarDados(CHAVE_DIALOGOS, mensagens);
+            atualizarDialogos();
+        }
+
+        mostrarStatus(
+            "Histórico recuperado do banco: " +
+            mensagensServidor.length + " mensagens em " +
+            ultimoTurno + " turnos."
+        );
+    } catch (erro) {
+        console.error("Falha ao recuperar histórico do D1:", erro);
+        mostrarStatus(
+            "Não foi possível recuperar o histórico do servidor: " +
+            erro.message
+        );
+    }
 }
 
 /* =====================================================
@@ -584,7 +746,10 @@ atualizarDialogos();
 
 carregarMundo();
 
+window.addEventListener("imperios-login-sucesso", () => {
+    carregarHistoricoServidor();
+});
+
 console.log("Imperiosos em Guerra: interface inicializada.");
+console.log("Banco permanente: conectado ao Worker, aguardando autenticação.");
 console.log("Mestre com IA: ainda não conectado.");
-console.log("Armazenamento: navegador local.");
-         
