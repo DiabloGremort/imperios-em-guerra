@@ -1,0 +1,87 @@
+{
+  "arquivo": "continentes.json",
+  "versao": "1.0",
+
+  "total_de_continentes": 9,
+
+  "continentes": [
+    {
+      "nome": "Eldoria",
+      "regioes_conhecidas": ["Roma", "França", "Dinamarca", "Itália"],
+      "caracteristicas": "Quatro grandes potências rivais e intensa atividade diplomática."
+    },
+    {
+      "nome": "Magical",
+      "regioes_conhecidas": ["Garina", "Magica", "Camarão"],
+      "caracteristicas": "Presença de cristais de mana e disputas por recursos."
+    },
+    {
+      "nome": "Gremoria",
+      "regioes_conhecidas": ["Império Gremort"],
+      "caracteristicas": "Continente conquistado e governado pelo Império Gremort. Possui estrutura feudal e industrial, ferrovias e minas de mana.",
+      "importancia": "Principal região da campanha."
+    },
+    {
+      "nome": "Dinarque",
+      "regioes_conhecidas": ["Ostra", "Áustria"],
+      "caracteristicas": "Regiões frias, fiordes e tradição marítima."
+    },
+    {
+      "nome": "Valdemar",
+      "regioes_conhecidas": ["Brasil", "Cily"],
+      "caracteristicas": "Centro industrial, com ferrovias e atividade produtiva."
+    },
+    {
+      "nome": "Amazonia",
+      "regioes_conhecidas": ["Al Teria"],
+      "caracteristicas": "Florestas antigas e presença de nobreza élfica."
+    },
+    {
+      "nome": "Selva",
+      "regioes_conhecidas": ["Margão"],
+      "caracteristicas": "Montanhas, vulcões e presença de meio-bestas."
+    },
+    {
+      "nome": "Islandia",
+      "regioes_conhecidas": ["Japão", "Sakura"],
+      "caracteristicas": "Culturas insulares e forte tradição marítima."
+    },
+    {
+      "nome": "Narnia",
+      "regioes_conhecidas": ["Valia", "Carpa"],
+      "caracteristicas": "Tundras, militarização e proximidade de Gremoria."
+    }
+  ],
+
+  "arquipelagos": {
+    "maritimos": {
+      "quantidade": 15,
+      "nomes": []
+    },
+    "flutuantes": {
+      "quantidade": 7,
+      "nomes": [],
+      "sustentacao": "Cristais de mana"
+    }
+  },
+
+  "regras_geograficas": [
+    "Não inventar fronteiras oficiais.",
+    "Não alterar fronteiras sem acontecimentos que justifiquem a mudança.",
+    "Não inventar capitais como se fossem informações confirmadas.",
+    "Cada continente possui diversidade interna.",
+    "Regiões desconhecidas podem ser exploradas durante a campanha, mas devem ser registradas quando estabelecidas.",
+    "Viagens devem respeitar distâncias, transporte, clima e condições geográficas."
+  ],
+
+  "informacoes_pendentes": [
+    "Mapa mundial",
+    "Nome do planeta",
+    "Fronteiras políticas",
+    "Capitais",
+    "Localização dos arquipélagos",
+    "Climas detalhados",
+    "Rotas comerciais",
+    "Distâncias entre regiões"
+  ]
+}
