@@ -1,0 +1,110 @@
+{
+  "arquivo": "magia.json",
+  "versao": "1.0",
+  "descricao": "Sistema de magia de Imperiosos em Guerra",
+
+  "principios": {
+    "magia_tem_custo": true,
+    "magia_tem_limites": true,
+    "magia_pode_falhar": true,
+    "magia_exige_condicoes": true,
+    "magia_produz_consequencias": true,
+    "poder_nao_garante_vitoria": true,
+    "efeitos_nao_devem_ser_inventados_sem_fundamento": true
+  },
+
+  "categorias": {
+    "elemental": {
+      "descricao": "Magias relacionadas aos elementos naturais.",
+      "detalhes": "Subtipos, técnicas e limites específicos ainda precisam ser documentados."
+    },
+    "cura": {
+      "descricao": "Magias relacionadas à recuperação e ao tratamento de ferimentos.",
+      "detalhes": "Não significa cura instantânea ou capacidade de reverter qualquer dano."
+    },
+    "sobrenatural": {
+      "descricao": "Magias que não se enquadram diretamente nas categorias anteriores.",
+      "detalhes": "Efeitos e limitações específicos ainda precisam ser documentados."
+    }
+  },
+
+  "regras_de_uso": {
+    "custo": "Toda magia possui algum custo, que deve ser coerente com seu poder e complexidade.",
+    "tempo": "A execução pode exigir tempo, concentração ou preparação.",
+    "condicoes": "Algumas magias dependem de condições específicas.",
+    "falha": "Uma tentativa pode falhar, mesmo quando o personagem possui conhecimento.",
+    "sinais": "O uso de magia pode produzir sinais perceptíveis.",
+    "consequencias": "O uso pode gerar consequências físicas, sociais, econômicas ou estratégicas.",
+    "defesa": "Existem formas de resistir, interromper ou neutralizar efeitos mágicos."
+  },
+
+  "progressao": {
+    "nivel_minimo": 1,
+    "nivel_maximo": 10,
+    "regra_de_aprendizado": "O tempo necessário para aprender dobra a cada nível.",
+    "livros": {
+      "limite_pratico": 6,
+      "descricao": "Livros podem ensinar habilidades práticas até o nível 6."
+    },
+    "acima_do_nivel_6": {
+      "metodos": [
+        "treinamento",
+        "experiencia",
+        "orientacao_de_mentor"
+      ],
+      "observacao": "Livros sozinhos não garantem o domínio dos níveis superiores."
+    }
+  },
+
+  "cristais_de_mana": {
+    "existem": true,
+    "importancia": [
+      "economica",
+      "estrategica",
+      "magica"
+    ],
+    "detalhes_pendentes": [
+      "origem",
+      "variedades",
+      "precos",
+      "formas_de_extracao",
+      "armazenamento",
+      "riscos"
+    ]
+  },
+
+  "protagonista": {
+    "nome": "Diablo Gremort",
+    "nivel_conhecido": 4,
+    "proximo_nivel": 5,
+    "talento": "Gênio dos Gênios",
+    "talento_unico": true,
+    "segredo": true,
+    "pessoas_que_conhecem_o_segredo": [
+      "Diablo",
+      "Imperador Gremort",
+      "Elizabeth"
+    ]
+  },
+
+  "regras_para_o_mestre": [
+    "Não permitir que personagens usem magia sem respeitar seus conhecimentos.",
+    "Não criar habilidades ilimitadas.",
+    "Não transformar toda tentativa em sucesso.",
+    "Não ignorar custos e consequências.",
+    "Não revelar automaticamente conhecimentos secretos.",
+    "Não alterar as regras estabelecidas sem justificativa dentro da história.",
+    "Registrar novas regras quando forem confirmadas durante a campanha."
+  ],
+
+  "informacoes_pendentes": [
+    "Tipos específicos de magia elemental",
+    "Subcategorias de magia sobrenatural",
+    "Custos detalhados de cada magia",
+    "Funcionamento exato da cura",
+    "Tabela de progressão entre níveis",
+    "Tempo de aprendizado por nível",
+    "Limites individuais de mana",
+    "Funcionamento detalhado dos cristais"
+  ]
+}
