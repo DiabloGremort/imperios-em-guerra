@@ -1,26 +1,32 @@
+
 const ORIGIN = "https://diablogremort.github.io";
 const SITE_BASE = "https://diablogremort.github.io/imperios-em-guerra";
 const CAMPAIGN = "Imperiosos em Guerra";
+
 const SESSION_DURATION = 12 * 60 * 60;
 const AI_MODEL = "@cf/zai-org/glm-4.7-flash";
+
 const MAX_OUTPUT_TOKENS = 900;
 const HISTORY_MESSAGES = 16;
+const MAX_HISTORY_CONTEXT = 60000;
+const MAX_WORLD_CONTEXT = 52000;
+
 const MAX_PLAYER_TEXT = 30000;
 const MAX_MASTER_TEXT = 50000;
 
 const WORLD_FILES = [
+  "Regra_mestre.json",
+  "Mundo.json",
+  "Impérios.json",
+  "Personagens.json",
+  "Memoria_campanha.json",
+  "Política.json",
+  "Magia.json",
   "Continentes.json",
   "Economia.json",
-  "Impérios.json",
-  "Magia.json",
-  "Memoria_campanha.json",
   "Militar.json",
-  "Mundo.json",
-  "Personagens.json",
-  "Política.json",
-  "Racas.json",
-  "Regra_mestre.json",
-  "Tecnologia.json"
+  "Tecnologia.json",
+  "Racas.json"
 ];
 
 const enc = new TextEncoder();
@@ -102,7 +108,12 @@ async function createSession(secret) {
 
 async function validateSession(token, secret) {
   try {
-    if (typeof token !== "string" || !token || !secret) {
+    if (
+      typeof token !== "string" ||
+      !token ||
+      token.length > 4096 ||
+      !secret
+    ) {
       return false;
     }
 
@@ -142,6 +153,7 @@ async function authorized(request, env) {
 
   if (
     !header.startsWith("Bearer ") ||
+    header.length > 4100 ||
     !env.SESSION_SECRET
   ) {
     return false;
@@ -241,6 +253,11 @@ async function login(request, env) {
   });
 }
 
+/*
+ * Localiza a campanha existente.
+ * Se não existir, cria uma única entrada.
+ * Não apaga nem reinicia campanhas anteriores.
+ */
 async function campaignId(db) {
   let result = await db.prepare(`
     SELECT id
@@ -253,14 +270,20 @@ async function campaignId(db) {
     return result.id;
   }
 
-  result = await db.prepare(`
-    INSERT INTO campaigns (name)
+  await db.prepare(`
+    INSERT OR IGNORE INTO campaigns (name)
     VALUES (?)
-    RETURNING id
+  `).bind(CAMPAIGN).run();
+
+  result = await db.prepare(`
+    SELECT id
+    FROM campaigns
+    WHERE name = ?
+    LIMIT 1
   `).bind(CAMPAIGN).first();
 
   if (!result) {
-    throw new Error("Não foi possível criar a campanha.");
+    throw new Error("Não foi possível localizar ou criar a campanha.");
   }
 
   return result.id;
@@ -268,27 +291,53 @@ async function campaignId(db) {
 
 /*
  * Carrega os arquivos JSON do universo.
- * Arquivos inválidos ou indisponíveis são ignorados.
+ *
+ * Importante:
+ * - Não corta arquivos no meio.
+ * - Não entrega JSON parcialmente inválido à IA.
+ * - Prioriza regras e dados fundamentais.
+ * - Ignora arquivos indisponíveis sem interromper toda a campanha.
+ * - Se a carga inteira falhar, o cache poderá ser tentado novamente.
  */
 async function loadWorldData() {
-  if (worldDataCache) {
-    return worldDataCache;
-  }
+  if (!worldDataCache) {
+    worldDataCache = (async () => {
+      const results = await Promise.all(
+        WORLD_FILES.map(async name => {
+          try {
+            const fileUrl =
+              SITE_BASE + "/Dados/" + encodeURIComponent(name);
 
-  worldDataCache = (async () => {
-    const results = await Promise.all(
-      WORLD_FILES.map(async name => {
-        try {
-          const fileUrl =
-            SITE_BASE + "/Dados/" + encodeURIComponent(name);
+            const res = await fetch(fileUrl, {
+              headers: {
+                "Accept": "application/json"
+              }
+            });
 
-          const res = await fetch(fileUrl);
+            if (!res.ok) {
+              console.error(
+                "Arquivo do universo indisponível:",
+                name,
+                res.status
+              );
 
-          if (!res.ok) {
-            console.error(
-              "Arquivo do universo indisponível:",
+              return {
+                name,
+                content: null
+              };
+            }
+
+            const parsed = await res.json();
+
+            return {
               name,
-              res.status
+              content: JSON.stringify(parsed)
+            };
+          } catch (error) {
+            console.error(
+              "Erro ao carregar arquivo do universo:",
+              name,
+              error?.message || error
             );
 
             return {
@@ -296,44 +345,60 @@ async function loadWorldData() {
               content: null
             };
           }
+        })
+      );
 
-          const parsed = await res.json();
-          const compact = JSON.stringify(parsed);
+      let totalLength = 0;
+      const included = [];
+      const skipped = [];
 
-          return {
-            name,
-            content: compact.length > 5500
-              ? compact.slice(0, 5500) +
-                " [ARQUIVO CORTADO PARA CABER NO CONTEXTO]"
-              : compact
-          };
-        } catch (error) {
-          console.error(
-            "Erro ao carregar arquivo do universo:",
-            name,
-            error?.message || error
-          );
-
-          return {
-            name,
-            content: null
-          };
+      for (const item of results) {
+        if (!item.content) {
+          continue;
         }
-      })
-    );
 
-    return results
-      .filter(item => item.content)
-      .map(item => (
-        "### " + item.name + "\n" + item.content
-      ))
-      .join("\n\n")
-      .slice(0, 52000);
-  })();
+        const section =
+          "### " + item.name + "\n" + item.content;
 
-  return worldDataCache;
+        const extraLength = section.length + 2;
+
+        if (
+          totalLength + extraLength >
+          MAX_WORLD_CONTEXT
+        ) {
+          skipped.push(item.name);
+          continue;
+        }
+
+        included.push(section);
+        totalLength += extraLength;
+      }
+
+      let output = included.join("\n\n");
+
+      if (skipped.length) {
+        output +=
+          "\n\n### ARQUIVOS NÃO INCLUÍDOS POR LIMITE DE CONTEXTO\n" +
+          skipped.join(", ") +
+          "\nNão invente informações que dependam desses arquivos.";
+      }
+
+      return output;
+    })();
+  }
+
+  try {
+    return await worldDataCache;
+  } catch (error) {
+    worldDataCache = null;
+    throw error;
+  }
 }
 
+/*
+ * Recupera mensagens recentes anteriores ao turno atual.
+ * As mensagens originais no banco não são alteradas.
+ */
 async function getRecentHistory(db, cid, beforeTurn) {
   const result = await db.prepare(`
     SELECT
@@ -355,7 +420,33 @@ async function getRecentHistory(db, cid, beforeTurn) {
     HISTORY_MESSAGES
   ).all();
 
-  return (result.results || []).reverse();
+  const messages = (result.results || []).reverse();
+
+  const selected = [];
+  let totalLength = 0;
+
+  for (const item of messages) {
+    const text = String(item.original_text || "");
+
+    const entry = {
+      ...item,
+      original_text: text
+    };
+
+    const length = text.length + 100;
+
+    if (
+      totalLength + length >
+      MAX_HISTORY_CONTEXT
+    ) {
+      continue;
+    }
+
+    selected.push(entry);
+    totalLength += length;
+  }
+
+  return selected;
 }
 
 function buildSystemPrompt(worldData, history) {
@@ -481,6 +572,9 @@ ${historyText}
 `.trim();
 }
 
+/*
+ * Gera a resposta do Mestre.
+ */
 async function generateMasterText(
   env,
   cid,
@@ -571,76 +665,96 @@ async function generateMasterText(
     );
   }
 
-  return text.trim();
+  text = text.trim();
+
+  if (text.length > MAX_MASTER_TEXT) {
+    throw new Error(
+      "A resposta do Mestre ultrapassou o limite permitido."
+    );
+  }
+
+  return text;
 }
 
 /*
- * Salva a resposta do Mestre.
- * Impede inserir duas respostas do Mestre no mesmo turno.
+ * Salva a resposta do Mestre de forma atômica.
+ *
+ * A inserção só acontece se ainda não existir
+ * uma resposta do Mestre naquele turno.
+ *
+ * Isso reduz o risco de respostas duplicadas
+ * quando duas requisições chegam próximas.
  */
 async function insertMasterText(db, turnId, text) {
-  const turn = await db.prepare(`
-    SELECT status
-    FROM turns
-    WHERE id = ?
-    LIMIT 1
-  `).bind(turnId).first();
-
-  if (!turn) {
-    throw new Error("Turno não encontrado.");
+  if (
+    typeof text !== "string" ||
+    !text.trim() ||
+    text.length > MAX_MASTER_TEXT
+  ) {
+    throw new Error("Texto do Mestre inválido.");
   }
 
-  const existing = await db.prepare(`
-    SELECT id
-    FROM messages
-    WHERE turn_id = ?
-      AND speaker = 'master'
-    LIMIT 1
-  `).bind(turnId).first();
+  const results = await db.batch([
+    db.prepare(`
+      INSERT INTO messages (
+        turn_id,
+        sequence_number,
+        speaker,
+        original_text
+      )
+      SELECT
+        ?,
+        COALESCE(
+          (
+            SELECT MAX(sequence_number) + 1
+            FROM messages
+            WHERE turn_id = ?
+          ),
+          1
+        ),
+        'master',
+        ?
+      WHERE NOT EXISTS (
+        SELECT 1
+        FROM messages
+        WHERE turn_id = ?
+          AND speaker = 'master'
+      )
+    `).bind(
+      turnId,
+      turnId,
+      text.trim(),
+      turnId
+    ),
 
-  if (existing) {
-    return false;
-  }
+    db.prepare(`
+      UPDATE turns
+      SET
+        status = 'completed',
+        completed_at = CURRENT_TIMESTAMP
+      WHERE id = ?
+        AND EXISTS (
+          SELECT 1
+          FROM messages
+          WHERE messages.turn_id = turns.id
+            AND messages.speaker = 'master'
+        )
+    `).bind(turnId)
+  ]);
 
-  const last = await db.prepare(`
-    SELECT COALESCE(MAX(sequence_number), 0) + 1 AS number
-    FROM messages
-    WHERE turn_id = ?
-  `).bind(turnId).first();
+  const inserted = results?.[0]?.meta?.changes || 0;
 
-  await db.prepare(`
-    INSERT INTO messages (
-      turn_id,
-      sequence_number,
-      speaker,
-      original_text
-    )
-    VALUES (?, ?, 'master', ?)
-  `).bind(
-    turnId,
-    last.number,
-    text
-  ).run();
-
-  await db.prepare(`
-    UPDATE turns
-    SET
-      status = 'completed',
-      completed_at = CURRENT_TIMESTAMP
-    WHERE id = ?
-  `).bind(turnId).run();
-
-  return true;
+  return inserted > 0;
 }
 
 /*
  * Cria o turno e salva a fala do jogador.
  *
- * O D1 batch executa as duas operações em uma transação:
- * se uma falhar, ambas são revertidas.
+ * O D1 batch executa as operações em uma transação.
+ * A mensagem do jogador só é confirmada junto com
+ * a criação do turno.
  *
- * A numeração é calculada dentro do próprio INSERT,
- * reduzindo conflitos entre requisições simultâneas.
+ * Não apaga nem modifica mensagens anteriores.
  */
 async function createSavedTurn(db, cid, playerText) {
   const results = await db.batch([
@@ -744,8 +858,8 @@ async function createTurn(request, env) {
   }
 
   /*
-   * A fala do jogador já está salva.
-   * Se a IA falhar, não é necessário enviar a ação novamente.
+   * A ação do jogador já está salva.
+   * Se a IA falhar, não envie a mesma ação novamente.
    */
   try {
     const masterText = await generateMasterText(
@@ -791,6 +905,10 @@ async function createTurn(request, env) {
   }
 }
 
+/*
+ * Permite salvar manualmente uma resposta do Mestre
+ * para um turno existente.
+ */
 async function saveMaster(request, env, number) {
   const body = await readJson(request);
 
@@ -864,6 +982,9 @@ async function saveMaster(request, env, number) {
   }
 }
 
+/*
+ * Recupera um turno específico e todas as suas mensagens.
+ */
 async function getTurn(env, number) {
   const cid = await campaignId(env.DB);
 
@@ -895,6 +1016,12 @@ async function getTurn(env, number) {
   });
 }
 
+/*
+ * Recupera mensagens de um intervalo de turnos.
+ *
+ * O intervalo máximo continua sendo de 1.000 turnos,
+ * permitindo que o site carregue o histórico em blocos.
+ */
 async function getMessages(url, env) {
   const fromValue = Number(
     url.searchParams.get("from")
@@ -956,6 +1083,9 @@ async function getMessages(url, env) {
   });
 }
 
+/*
+ * Lista os turnos mais recentes.
+ */
 async function getTurns(url, env) {
   const cid = await campaignId(env.DB);
 
@@ -997,6 +1127,9 @@ export default {
     const path = url.pathname;
     const origin = request.headers.get("Origin");
 
+    /*
+     * Tratamento de CORS.
+     */
     if (request.method === "OPTIONS") {
       if (origin !== ORIGIN) {
         return new Response(null, {
@@ -1024,6 +1157,9 @@ export default {
     }
 
     try {
+      /*
+       * Login não exige sessão anterior.
+       */
       if (
         path === "/api/login" &&
         request.method === "POST"
@@ -1045,6 +1181,9 @@ export default {
         );
       }
 
+      /*
+       * Todas as demais rotas exigem autenticação.
+       */
       if (!(await authorized(request, env))) {
         return response(
           { error: "Acesso não autorizado." },
@@ -1052,6 +1191,9 @@ export default {
         );
       }
 
+      /*
+       * Status da campanha.
+       */
       if (
         path === "/api/status" &&
         request.method === "GET"
@@ -1073,6 +1215,9 @@ export default {
         });
       }
 
+      /*
+       * Criação de turno.
+       */
       if (
         path === "/api/turn" &&
         request.method === "POST"
@@ -1080,6 +1225,9 @@ export default {
         return await createTurn(request, env);
       }
 
+      /*
+       * Recuperação de mensagens.
+       */
       if (
         path === "/api/messages" &&
         request.method === "GET"
@@ -1087,6 +1235,9 @@ export default {
         return await getMessages(url, env);
       }
 
+      /*
+       * Listagem de turnos.
+       */
       if (
         path === "/api/turns" &&
         request.method === "GET"
@@ -1094,6 +1245,9 @@ export default {
         return await getTurns(url, env);
       }
 
+      /*
+       * Salvamento manual da resposta do Mestre.
+       */
       const masterRoute = path.match(
         /^\/api\/turn\/(\d+)\/master$/
       );
@@ -1118,6 +1272,9 @@ export default {
         );
       }
 
+      /*
+       * Recuperação de um turno específico.
+       */
       const turnRoute = path.match(
         /^\/api\/turn\/(\d+)$/
       );
