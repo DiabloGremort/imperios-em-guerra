@@ -1,41 +1,642 @@
-.mensagem-sistema { background: rgba(196,154,69,.08); border-left: 3px solid var(--dourado); }
-.mensagem-jogador { background: rgba(100,120,150,.12); border-left: 3px solid #7188a5; }
-.mensagem-sistema strong, .mensagem-jogador strong { display: block; margin-bottom: 5px; color: var(--dourado-claro); }
 
-/* CAMPO DE AÇÃO */
-.entrada-jogador { display: flex; flex-direction: column; gap: 12px; }
-.entrada-jogador label { color: var(--dourado-claro); font-size: 14px; }
-#acao-jogador { width: 100%; min-height: 110px; resize: vertical; padding: 14px; background: #111216; color: var(--texto); border: 1px solid var(--borda); border-radius: 4px; outline: none; font-size: 15px; line-height: 1.6; }
-#acao-jogador:focus { border-color: var(--dourado); }
-#acao-jogador::placeholder { color: #77736d; }
-.rodape-entrada { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.rodape-entrada span { color: var(--texto-fraco); font-size: 12px; }
+/* =====================================================
+   IMPERIOSOS EM GUERRA
+   Layout principal — Medieval / Steampunk
+   ===================================================== */
 
-/* BOTÕES E RODAPÉ */
-.botao, button { padding: 10px 17px; background: #30291f; color: var(--dourado-claro); border: 1px solid var(--dourado); border-radius: 3px; transition: background .2s, color .2s; }
-.botao:hover, button:hover { background: var(--dourado); color: #171512; }
-#btn-enviar { min-width: 150px; font-weight: bold; letter-spacing: 1px; }
-#status-acao { min-height: 22px; color: var(--verde); font-size: 13px; }
-.rodape { padding: 20px; margin-top: 20px; border-top: 1px solid var(--borda); text-align: center; color: var(--texto-fraco); font-size: 12px; }
-
-/* BARRA DE ROLAGEM */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #141519; }
-::-webkit-scrollbar-thumb { background: #62533b; border-radius: 5px; }
-
-/* TELAS MENORES */
-@media (max-width: 850px) {
-    .estrutura-principal { grid-template-columns: 1fr; padding: 15px; }
-    .personagem { position: static; max-height: none; }
-    .cabecalho { padding: 20px; }
-    .informacoes-imperio { width: 100%; justify-content: space-between; }
+:root {
+    --fundo: #101114;
+    --fundo-painel: #1b1c20;
+    --fundo-secundario: #222329;
+    --dourado: #c49a45;
+    --dourado-claro: #e2bd70;
+    --texto: #e8e3d8;
+    --texto-fraco: #aaa49a;
+    --borda: #494039;
+    --verde: #8fae82;
+    --azul: #7188a5;
 }
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #252329 0%, transparent 65%),
+        var(--fundo);
+    color: var(--texto);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   CABEÇALHO
+   ===================================================== */
+
+.cabecalho {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 35px;
+    background: rgba(20, 20, 23, 0.98);
+    border-bottom: 2px solid var(--dourado);
+    box-shadow: 0 5px 20px rgba(0,0,0,.35);
+}
+
+.marca h1 {
+    color: var(--dourado-claro);
+    font-size: clamp(22px, 3vw, 32px);
+    letter-spacing: 3px;
+}
+
+.marca p {
+    color: var(--texto-fraco);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.informacoes-imperio {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    color: var(--dourado-claro);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.acoes-cabecalho {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* =====================================================
+   ESTRUTURA PRINCIPAL — TRÊS COLUNAS
+   ===================================================== */
+
+.estrutura-principal {
+    display: grid;
+    grid-template-columns:
+        minmax(240px, 270px)
+        minmax(400px, 1fr)
+        minmax(260px, 320px);
+    align-items: start;
+    gap: 20px;
+    width: 100%;
+    max-width: 1900px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+/* =====================================================
+   PAINÉIS
+   ===================================================== */
+
+.painel {
+    min-width: 0;
+    background: var(--fundo-painel);
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+    padding: 22px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.25);
+}
+
+.titulo-painel,
+.cabecalho-secao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.titulo-painel h2,
+.cabecalho-secao h2 {
+    color: var(--dourado-claro);
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.cabecalho-secao span {
+    color: var(--texto-fraco);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.separador {
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--dourado),
+        transparent
+    );
+    margin: 18px 0;
+}
+
+/* =====================================================
+   PAINEL DO PERSONAGEM — ESQUERDA
+   ===================================================== */
+
+.personagem {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.retrato-personagem {
+    width: 125px;
+    height: 145px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #393027, #151519);
+    border: 2px solid var(--dourado);
+    box-shadow: inset 0 0 20px rgba(0,0,0,.6);
+}
+
+.letra-retrato {
+    color: var(--dourado-claro);
+    font-size: 75px;
+    font-weight: bold;
+}
+
+.identidade-personagem {
+    text-align: center;
+}
+
+.identidade-personagem h2 {
+    color: var(--dourado-claro);
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.identidade-personagem p {
+    color: var(--texto-fraco);
+    font-size: 13px;
+}
+
+.dados-personagem h3,
+.inventario h3 {
+    color: var(--dourado);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.linha-dado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    font-size: 12px;
+}
+
+.linha-dado span {
+    color: var(--texto-fraco);
+}
+
+.linha-dado strong {
+    color: var(--texto);
+    text-align: right;
+    max-width: 58%;
+    overflow-wrap: anywhere;
+}
+
+.texto-vazio {
+    color: var(--texto-fraco);
+    font-size: 12px;
+}
+
+.botao-secundario {
+    width: 100%;
+    margin-top: 18px;
+}
+
+/* =====================================================
+   ÁREA CENTRAL
+   ===================================================== */
+
+.area-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    width: 100%;
+}
+
+.narrativa {
+    min-width: 0;
+}
+
+.cabecalho-narrativa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.identificador-capitulo {
+    display: inline-block;
+    color: var(--dourado);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.narrativa h2 {
+    color: var(--dourado-claro);
+    font-size: 24px;
+}
+
+.cabecalho-narrativa p {
+    color: var(--texto-fraco);
+    font-size: 13px;
+}
+
+.estado-campanha {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.estado-campanha span,
+.estado-campanha strong {
+    display: block;
+}
+
+.estado-campanha span {
+    color: var(--texto-fraco);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.estado-campanha strong {
+    color: var(--verde);
+    font-size: 12px;
+}
+
+#conteudo-narrativa {
+    color: #d8d3c9;
+    font-size: 15px;
+    line-height: 1.9;
+    overflow-wrap: break-word;
+}
+
+#conteudo-narrativa h3 {
+    color: var(--dourado-claro);
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+#conteudo-narrativa p {
+    margin-bottom: 17px;
+    text-align: justify;
+}
+
+.fala-personagem {
+    color: #e6c98d;
+    font-style: italic;
+}
+
+/* =====================================================
+   PAINEL DA DIREITA
+   ===================================================== */
+
+.area-direita {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    width: 100%;
+}
+
+.painel-direita {
+    min-width: 0;
+    width: 100%;
+}
+
+/* =====================================================
+   DIÁLOGOS
+   ===================================================== */
+
+.area-dialogo {
+    min-width: 0;
+}
+
+#conteudo-dialogo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.mensagem-sistema,
+.mensagem-jogador {
+    padding: 13px;
+    border-radius: 3px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.mensagem-sistema {
+    background: rgba(196,154,69,.08);
+    border-left: 3px solid var(--dourado);
+}
+
+.mensagem-jogador {
+    background: rgba(100,120,150,.12);
+    border-left: 3px solid var(--azul);
+}
+
+.mensagem-sistema strong,
+.mensagem-jogador strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--dourado-claro);
+}
+
+.mensagem-sistema p,
+.mensagem-jogador p {
+    line-height: 1.6;
+}
+
+.mensagem-sistema small,
+.mensagem-jogador small {
+    display: block;
+    color: var(--texto-fraco);
+    margin-top: 8px;
+    font-size: 10px;
+}
+
+/* =====================================================
+   CAMPO DE AÇÃO
+   ===================================================== */
+
+.entrada-jogador {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.entrada-jogador label {
+    color: var(--dourado-claro);
+    font-size: 14px;
+}
+
+#acao-jogador {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+    padding: 14px;
+    background: #111216;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 4px;
+    outline: none;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+#acao-jogador:focus {
+    border-color: var(--dourado);
+}
+
+#acao-jogador::placeholder {
+    color: #77736d;
+}
+
+.rodape-entrada {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.rodape-entrada span {
+    color: var(--texto-fraco);
+    font-size: 12px;
+}
+
+/* =====================================================
+   BOTÕES
+   ===================================================== */
+
+.botao,
+button {
+    padding: 10px 17px;
+    background: #30291f;
+    color: var(--dourado-claro);
+    border: 1px solid var(--dourado);
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .2s, color .2s;
+}
+
+.botao:hover,
+button:hover {
+    background: var(--dourado);
+    color: #171512;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#btn-enviar {
+    min-width: 150px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#status-acao {
+    min-height: 22px;
+    color: var(--verde);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   MODAIS E HISTÓRICO
+   ===================================================== */
+
+.conteudo-ficha {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.linha-ficha {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.linha-ficha strong {
+    color: var(--dourado);
+}
+
+.linha-ficha span {
+    text-align: right;
+}
+
+.registro-historico {
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #25262b;
+    border-left: 3px solid var(--dourado);
+}
+
+.registro-historico strong {
+    display: block;
+    color: var(--dourado-claro);
+}
+
+.registro-historico small {
+    display: block;
+    color: var(--texto-fraco);
+    margin: 5px 0;
+}
+
+.registro-historico p {
+    line-height: 1.6;
+}
+
+/* =====================================================
+   RODAPÉ
+   ===================================================== */
+
+.rodape {
+    padding: 20px;
+    margin-top: 20px;
+    border-top: 1px solid var(--borda);
+    text-align: center;
+    color: var(--texto-fraco);
+    font-size: 12px;
+}
+
+/* =====================================================
+   BARRA DE ROLAGEM
+   ===================================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #141519;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #62533b;
+    border-radius: 5px;
+}
+
+/* =====================================================
+   RESPONSIVIDADE
+   ===================================================== */
+
+@media (max-width: 1150px) {
+    .estrutura-principal {
+        grid-template-columns: 230px minmax(0, 1fr);
+    }
+
+    .area-direita {
+        grid-column: 2;
+    }
+
+    .personagem {
+        grid-row: 1 / span 2;
+    }
+}
+
+@media (max-width: 850px) {
+    .estrutura-principal {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .personagem {
+        position: static;
+        grid-row: auto;
+        max-height: none;
+    }
+
+    .area-direita {
+        grid-column: auto;
+    }
+
+    .cabecalho {
+        padding: 20px;
+    }
+
+    .informacoes-imperio {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
 @media (max-width: 480px) {
-    .cabecalho h1 { font-size: 21px; }
-    .painel { padding: 16px; }
-    .narrativa h2 { font-size: 20px; }
-    #conteudo-narrativa { font-size: 15px; }
-    .informacoes-imperio { flex-wrap: wrap; gap: 8px; }
-    .cabecalho-narrativa { flex-direction: column; }
-    .estado-campanha { text-align: left; }
+    .cabecalho {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho h1 {
+        font-size: 21px;
+    }
+
+    .acoes-cabecalho {
+        justify-content: flex-start;
+    }
+
+    .painel {
+        padding: 16px;
+    }
+
+    .narrativa h2 {
+        font-size: 20px;
+    }
+
+    #conteudo-narrativa {
+        font-size: 15px;
+    }
+
+    .cabecalho-narrativa {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .estado-campanha {
+        text-align: left;
+    }
+
+    .linha-ficha {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .linha-ficha span {
+        text-align: left;
+    }
 }
