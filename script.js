@@ -1,6 +1,6 @@
 /* =====================================================
    IMPERIOSOS EM GUERRA
-   Interface, carregamento do Codex e memória local
+   Interface, dados do mundo e registro local
    ===================================================== */
 
 const jogo = {
@@ -24,35 +24,40 @@ const jogo = {
         capitulo: "O retorno do filho esquecido"
     },
 
-    dados: {},
-    arquivosCarregados: []
+    dados: {}
 };
+
+/* =====================================================
+   ARQUIVOS DO UNIVERSO
+   Os nomes respeitam maiúsculas e acentos do GitHub.
+   ===================================================== */
+
+const arquivosDoMundo = [
+    "Continentes.json",
+    "Economia.json",
+    "Impérios.json",
+    "Magia.json",
+    "Memoria_campanha.json",
+    "Militar.json",
+    "Mundo.json",
+    "Personagens.json",
+    "Política.json",
+    "Racas.json",
+    "Regra_mestre.json",
+    "Tecnologia.json"
+];
+
+const PASTA_DADOS = "./Dados/";
+
+let arquivosCarregados = [];
+let arquivosComErro = [];
 
 const CHAVE_ACOES = "imperiosos_em_guerra_acoes";
 const CHAVE_DIALOGOS = "imperiosos_em_guerra_dialogos";
 
-/*
-   Todos os arquivos de dados do universo.
-   O PDF original continua sendo a fonte principal
-   do conteúdo utilizado para organizar esses arquivos.
-*/
-
-const arquivosDoMundo = [
-    "mundo",
-    "imperios",
-    "personagens",
-    "magia",
-    "tecnologia",
-    "economia",
-    "politica",
-    "militar",
-    "racas",
-    "continentes",
-    "regras_mestre",
-    "memoria_campanha"
-];
-
-/* ELEMENTOS DA PÁGINA */
+/* =====================================================
+   ELEMENTOS DA PÁGINA
+   ===================================================== */
 
 const narrativa = document.getElementById("conteudo-narrativa");
 const dialogos = document.getElementById("conteudo-dialogo");
@@ -62,21 +67,16 @@ const botaoPersonagem = document.getElementById("btn-personagem");
 const botaoCronicas = document.getElementById("btn-cronicas");
 const statusAcao = document.getElementById("status-acao");
 
-/* MEMÓRIA LOCAL */
-
-let acoes = carregarDados(CHAVE_ACOES);
-let mensagens = carregarDados(CHAVE_DIALOGOS);
-
-/* FUNÇÕES DE ARMAZENAMENTO */
+/* =====================================================
+   ARMAZENAMENTO LOCAL
+   ===================================================== */
 
 function carregarDados(chave) {
     try {
         const dados = localStorage.getItem(chave);
-        const resultado = dados ? JSON.parse(dados) : [];
-
-        return Array.isArray(resultado) ? resultado : [];
+        return dados ? JSON.parse(dados) : [];
     } catch (erro) {
-        console.error("Erro ao carregar dados:", erro);
+        console.error("Erro ao carregar armazenamento:", erro);
         return [];
     }
 }
@@ -86,13 +86,16 @@ function salvarDados(chave, dados) {
         localStorage.setItem(chave, JSON.stringify(dados));
     } catch (erro) {
         console.error("Erro ao salvar dados:", erro);
-        mostrarStatus(
-            "Não foi possível salvar os dados neste navegador."
-        );
+        mostrarStatus("Não foi possível salvar os dados neste navegador.");
     }
 }
 
-/* STATUS */
+let acoes = carregarDados(CHAVE_ACOES);
+let mensagens = carregarDados(CHAVE_DIALOGOS);
+
+/* =====================================================
+   STATUS
+   ===================================================== */
 
 function mostrarStatus(mensagem) {
     if (statusAcao) {
@@ -100,87 +103,118 @@ function mostrarStatus(mensagem) {
     }
 }
 
-/* CARREGAMENTO DOS ARQUIVOS DO UNIVERSO */
+/* =====================================================
+   CARREGAMENTO DOS 12 ARQUIVOS DO UNIVERSO
+   ===================================================== */
 
 async function carregarMundo() {
+    arquivosCarregados = [];
+    arquivosComErro = [];
+
     mostrarStatus("Carregando os arquivos do universo...");
 
     const resultados = await Promise.allSettled(
-        arquivosDoMundo.map(async nome => {
-            const resposta = await fetch(
-                "./dados/" + nome + ".json",
-                { cache: "no-cache" }
-            );
+        arquivosDoMundo.map(async nomeArquivo => {
+            const caminho =
+                PASTA_DADOS + encodeURIComponent(nomeArquivo);
+
+            const resposta = await fetch(caminho, {
+                cache: "no-store"
+            });
 
             if (!resposta.ok) {
                 throw new Error(
-                    "Não foi possível carregar " + nome + ".json"
+                    "Erro HTTP " + resposta.status +
+                    " ao acessar " + caminho
                 );
             }
 
-            const dados = await resposta.json();
+            const conteudo = await resposta.json();
 
             if (
-                dados === null ||
-                typeof dados !== "object" ||
-                Array.isArray(dados)
+                conteudo === null ||
+                typeof conteudo !== "object"
             ) {
                 throw new Error(
-                    "O arquivo " + nome + ".json não contém um objeto válido."
+                    "O arquivo não contém um objeto ou lista JSON válido."
                 );
             }
 
             return {
-                nome: nome,
-                dados: dados
+                nome: nomeArquivo,
+                dados: conteudo
             };
         })
     );
 
-    const carregados = [];
-    const erros = [];
+    resultados.forEach((resultado, indice) => {
+        const nomeArquivo = arquivosDoMundo[indice];
 
-    resultados.forEach(resultado => {
         if (resultado.status === "fulfilled") {
             const item = resultado.value;
 
             jogo.dados[item.nome] = item.dados;
-            carregados.push(item.nome);
+            arquivosCarregados.push(item.nome);
+
+            console.log("Arquivo carregado:", item.nome);
         } else {
-            erros.push(resultado.reason.message);
+            arquivosComErro.push({
+                nome: nomeArquivo,
+                erro: resultado.reason.message
+            });
+
+            console.error(
+                "Falha ao carregar " + nomeArquivo + ":",
+                resultado.reason
+            );
         }
     });
 
-    jogo.arquivosCarregados = carregados;
-
     console.log(
-        "Arquivos do universo carregados:",
-        carregados
+        "Resultado do carregamento:",
+        arquivosCarregados.length + " de " +
+        arquivosDoMundo.length
     );
 
-    if (erros.length > 0) {
-        console.error("Erros no carregamento:", erros);
-
+    if (arquivosCarregados.length === arquivosDoMundo.length) {
         mostrarStatus(
-            carregados.length + " de " +
-            arquivosDoMundo.length +
-            " arquivos carregados. Verifique os arquivos ausentes."
+            "Universo carregado: 12 de 12 arquivos disponíveis."
         );
     } else {
         mostrarStatus(
-            "Universo carregado: " +
-            carregados.length +
-            " arquivos disponíveis. Mestre com IA ainda não conectado."
+            "Universo carregado parcialmente: " +
+            arquivosCarregados.length + " de 12 arquivos. " +
+            "Confira o console para identificar os erros."
         );
     }
 
-    return {
-        carregados: carregados,
-        erros: erros
-    };
+    return jogo.dados;
 }
 
-/* DIÁLOGOS */
+/* =====================================================
+   CONSULTA DOS DADOS CARREGADOS
+   ===================================================== */
+
+function consultarArquivo(nomeArquivo) {
+    if (!jogo.dados[nomeArquivo]) {
+        console.warn(
+            "Arquivo ainda não carregado:",
+            nomeArquivo
+        );
+
+        return null;
+    }
+
+    return jogo.dados[nomeArquivo];
+}
+
+function listarArquivosCarregados() {
+    return arquivosCarregados.slice();
+}
+
+/* =====================================================
+   DIÁLOGOS
+   ===================================================== */
 
 function criarMensagem(tipo, autor, texto, data) {
     const mensagem = document.createElement("div");
@@ -246,7 +280,9 @@ function atualizarDialogos() {
     dialogos.scrollTop = dialogos.scrollHeight;
 }
 
-/* ENVIAR AÇÃO */
+/* =====================================================
+   ENVIAR AÇÃO DO JOGADOR
+   ===================================================== */
 
 function enviarAcao() {
     if (!campoAcao) return;
@@ -260,7 +296,6 @@ function enviarAcao() {
     }
 
     const registro = {
-        numero: acoes.length + 1,
         texto: texto,
         data: new Date().toISOString()
     };
@@ -281,12 +316,13 @@ function enviarAcao() {
     campoAcao.value = "";
 
     mostrarStatus(
-        "Ação registrada neste navegador. " +
-        "O Mestre com IA ainda não está conectado."
+        "Ação registrada. O Mestre com IA ainda não está conectado."
     );
 }
 
-/* FICHA DO PERSONAGEM */
+/* =====================================================
+   FICHA DO PERSONAGEM
+   ===================================================== */
 
 function abrirFicha() {
     fecharModal();
@@ -329,7 +365,9 @@ function abrirFicha() {
     modal.corpo.appendChild(conteudo);
 }
 
-/* HISTÓRICO LOCAL */
+/* =====================================================
+   HISTÓRICO LOCAL
+   ===================================================== */
 
 function abrirHistorico() {
     fecharModal();
@@ -338,6 +376,7 @@ function abrirHistorico() {
 
     if (acoes.length === 0) {
         const aviso = document.createElement("p");
+
         aviso.textContent =
             "Nenhuma ação foi registrada até agora.";
 
@@ -367,7 +406,9 @@ function abrirHistorico() {
     });
 }
 
-/* SISTEMA DE JANELAS */
+/* =====================================================
+   SISTEMA DE JANELAS
+   ===================================================== */
 
 function criarModal(titulo) {
     fecharModal();
@@ -385,6 +426,7 @@ function criarModal(titulo) {
     fundo.style.padding = "20px";
 
     const janela = document.createElement("div");
+
     janela.style.width = "min(650px, 100%)";
     janela.style.maxHeight = "85vh";
     janela.style.overflowY = "auto";
@@ -395,6 +437,7 @@ function criarModal(titulo) {
     janela.style.color = "#e8e3d8";
 
     const cabecalho = document.createElement("div");
+
     cabecalho.style.display = "flex";
     cabecalho.style.justifyContent = "space-between";
     cabecalho.style.alignItems = "center";
@@ -402,11 +445,13 @@ function criarModal(titulo) {
     cabecalho.style.marginBottom = "20px";
 
     const tituloElemento = document.createElement("h2");
+
     tituloElemento.textContent = titulo;
     tituloElemento.style.color = "#e2bd70";
     tituloElemento.style.fontSize = "19px";
 
     const botaoFechar = document.createElement("button");
+
     botaoFechar.textContent = "FECHAR";
     botaoFechar.addEventListener("click", fecharModal);
 
@@ -442,7 +487,9 @@ function fecharModal() {
     }
 }
 
-/* ESTILIZAÇÃO DOS ELEMENTOS CRIADOS */
+/* =====================================================
+   ESTILIZAÇÃO
+   ===================================================== */
 
 const estiloExtra = document.createElement("style");
 
@@ -505,7 +552,9 @@ estiloExtra.textContent = `
 
 document.head.appendChild(estiloExtra);
 
-/* EVENTOS DOS BOTÕES */
+/* =====================================================
+   EVENTOS DOS BOTÕES
+   ===================================================== */
 
 if (botaoEnviar) {
     botaoEnviar.addEventListener("click", enviarAcao);
@@ -519,8 +568,6 @@ if (botaoCronicas) {
     botaoCronicas.addEventListener("click", abrirHistorico);
 }
 
-/* ATALHO: CTRL + ENTER PARA ENVIAR */
-
 if (campoAcao) {
     campoAcao.addEventListener("keydown", evento => {
         if (evento.key === "Enter" && evento.ctrlKey) {
@@ -529,13 +576,15 @@ if (campoAcao) {
     });
 }
 
-/* INICIALIZAÇÃO */
+/* =====================================================
+   INICIALIZAÇÃO
+   ===================================================== */
 
 atualizarDialogos();
 
 carregarMundo();
 
 console.log("Imperiosos em Guerra: interface inicializada.");
-console.log("Carregamento do Codex iniciado.");
 console.log("Mestre com IA: ainda não conectado.");
-console.log("Armazenamento atual: navegador local.");
+console.log("Armazenamento: navegador local.");
+         
