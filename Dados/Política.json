@@ -1,0 +1,96 @@
+{
+  "arquivo": "politica.json",
+  "versao": "1.0",
+
+  "estrutura_gremort": {
+    "forma_de_governo": "Monarquia imperial feudal",
+    "autoridade_maxima": "Imperador",
+    "estrutura": [
+      "Família imperial",
+      "Arquiduques",
+      "Nobreza",
+      "Autoridades regionais",
+      "Administração local"
+    ]
+  },
+
+  "sucessao_imperial": {
+    "total_de_arquiduques": 12,
+    "votos_necessarios": 8,
+    "votos_comprometidos": 5,
+    "votos_favoraveis_ao_primogenito": 2,
+    "votos_ainda_nao_definidos": 7,
+    "observacao": "Não inventar os posicionamentos dos arquiduques cujos votos ainda não foram definidos."
+  },
+
+  "familia_imperial": {
+    "total_de_filhos_do_imperador": 17,
+    "irmaos_de_diablo": 16,
+    "protagonista": "Diablo Gremort",
+    "posicao_de_diablo": "Filho mais novo",
+    "reconhecimento_oficial": "Pendente"
+  },
+
+  "poderes_politicos": [
+    {
+      "grupo": "Imperador",
+      "influencia": "Autoridade central do império."
+    },
+    {
+      "grupo": "Arquiduques",
+      "influencia": "Possuem influência territorial e participação na sucessão imperial."
+    },
+    {
+      "grupo": "Nobreza",
+      "influencia": "Exerce influência econômica, administrativa e política."
+    },
+    {
+      "grupo": "Família imperial",
+      "influencia": "Possui interesses próprios relacionados ao poder e à sucessão."
+    }
+  ],
+
+  "principios_politicos": [
+    "Cada personagem político possui interesses próprios.",
+    "Alianças podem mudar conforme acontecimentos e interesses.",
+    "Nenhum nobre deve agir apenas para favorecer Diablo.",
+    "Decisões políticas possuem consequências.",
+    "Informações políticas podem ser incompletas ou falsas.",
+    "O poder não depende exclusivamente de títulos.",
+    "A sucessão não deve ser resolvida sem acontecimentos e justificativas."
+  ],
+
+  "conflitos_conhecidos": [
+    {
+      "nome": "Disputa pela sucessão imperial",
+      "situacao": "Em andamento",
+      "detalhes": "Os arquiduques possuem votos na escolha do sucessor."
+    },
+    {
+      "nome": "Interesses da nobreza",
+      "situacao": "Dinâmica",
+      "detalhes": "Famílias nobres possuem interesses econômicos e políticos próprios."
+    }
+  ],
+
+  "regras_para_o_mestre": [
+    "Não decidir automaticamente quem apoiará Diablo.",
+    "Não inventar votos já comprometidos.",
+    "Não transformar todos os nobres em aliados ou inimigos.",
+    "Criar consequências políticas coerentes.",
+    "Permitir que personagens ajam fora da presença do protagonista.",
+    "Registrar mudanças de alianças e compromissos.",
+    "Não garantir que uma decisão política tenha sucesso."
+  ],
+
+  "informacoes_pendentes": [
+    "Nome dos 12 arquiduques",
+    "Identidade dos cinco votos comprometidos",
+    "Posicionamento dos sete votos indefinidos",
+    "Nomes dos 16 irmãos de Diablo",
+    "Estrutura administrativa dos territórios",
+    "Partidos e facções políticas",
+    "Tratados e acordos entre impérios",
+    "Relações diplomáticas detalhadas"
+  ]
+}
