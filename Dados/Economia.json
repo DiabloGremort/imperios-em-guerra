@@ -1,0 +1,78 @@
+{
+  "arquivo": "economia.json",
+  "versao": "1.0",
+
+  "moeda": {
+    "nome": "Ouro Continental",
+    "sigla": "OC",
+    "referencia_de_valor": "Poder de compra aproximadamente equivalente a um dólar americano no modelo fictício.",
+    "observacao": "Essa referência não representa uma conversão monetária real."
+  },
+
+  "distribuicao_de_riqueza": {
+    "familia_imperial": {
+      "porcentagem": 25
+    },
+    "arquiduques": {
+      "porcentagem": 30
+    },
+    "demais_nobres_e_mercadores": {
+      "porcentagem": 45
+    },
+    "observacao": "Distribuição apresentada pelo Codex. Não representa necessariamente a renda individual de cada habitante."
+  },
+
+  "principais_setores": [
+    "Indústria",
+    "Ferrovias",
+    "Mineração de cristais de mana",
+    "Agricultura",
+    "Comércio",
+    "Produção militar"
+  ],
+
+  "recursos_importantes": [
+    "Cristais de mana",
+    "Carvão",
+    "Metais",
+    "Alimentos",
+    "Matérias-primas",
+    "Combustíveis"
+  ],
+
+  "principios_economicos": [
+    "Recursos possuem disponibilidade limitada.",
+    "Guerras podem prejudicar rotas comerciais e produção.",
+    "Impostos variam conforme a autoridade e a região.",
+    "O comércio depende de transporte, segurança e infraestrutura.",
+    "A riqueza não está distribuída igualmente.",
+    "A economia de cada região deve respeitar suas características."
+  ],
+
+  "personagem": {
+    "nome": "Diablo Gremort",
+    "estipendio_mensal_pretendido": 20000,
+    "moeda": "Ouro Continental",
+    "situacao": "Ainda não confirmado pelo imperador",
+    "observacao": "O valor é uma reivindicação apresentada por Diablo, não uma renda já recebida."
+  },
+
+  "informacoes_pendentes": [
+    "Preços de alimentos",
+    "Salários de trabalhadores",
+    "Impostos por região",
+    "Custo de transporte",
+    "Preços de cristais de mana",
+    "Comércio entre impérios",
+    "Bancos e sistemas de crédito",
+    "Inflação e crises econômicas"
+  ],
+
+  "regras_para_o_mestre": [
+    "Não inventar preços como se fossem valores oficiais.",
+    "Manter coerência entre riqueza, posição social e poder econômico.",
+    "Registrar pagamentos, dívidas e propriedades importantes.",
+    "Não conceder dinheiro ao protagonista sem uma justificativa narrativa.",
+    "Considerar consequências econômicas de decisões políticas e militares."
+  ]
+}
