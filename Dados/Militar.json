@@ -1,0 +1,93 @@
+{
+  "arquivo": "militar.json",
+  "versao": "1.0",
+
+  "estrutura_militar": {
+    "organizacao": [
+      "Comando imperial",
+      "Comandos regionais",
+      "Oficiais",
+      "Tropas",
+      "Apoio logístico"
+    ],
+    "observacao": "A estrutura detalhada de cada império ainda precisa ser documentada."
+  },
+
+  "contexto_gremort": {
+    "participacao_militar_da_populacao": "30%",
+    "observacao": "O Codex apresenta essa proporção para a população de Gremort. Não significa que todos estejam simultaneamente em combate."
+  },
+
+  "conflito_conhecido": {
+    "nome": "Conflito contra a Aliança Dinamarquesa",
+    "situacao": "Conflito mencionado no histórico de Diablo",
+    "detalhes": "Não inventar causas, resultados ou tratados ainda não documentados."
+  },
+
+  "historico_diablo": {
+    "nome": "Diablo Gremort",
+    "tempo_de_servico": "Quatro anos",
+    "situacao": "Serviço militar concluído",
+    "inicio_do_treinamento": "Aos 12 anos",
+    "nivel_atual": 4,
+    "observacao": "O jogador decide como Diablo utiliza sua experiência militar."
+  },
+
+  "fatores_militares": [
+    "Quantidade de tropas",
+    "Experiência dos comandantes",
+    "Moral dos soldados",
+    "Abastecimento",
+    "Condições climáticas",
+    "Terreno",
+    "Comunicação",
+    "Transporte",
+    "Informações disponíveis",
+    "Interesses políticos"
+  ],
+
+  "logistica": {
+    "elementos": [
+      "Alimentos",
+      "Água",
+      "Medicamentos",
+      "Transporte",
+      "Manutenção de equipamentos",
+      "Comunicações",
+      "Recursos financeiros"
+    ],
+    "regra": "Operações militares dependem de recursos e organização. A falta deles pode comprometer os objetivos."
+  },
+
+  "principios": [
+    "Nenhum exército é invencível.",
+    "Vitórias e derrotas possuem consequências.",
+    "Informações militares podem estar incompletas ou incorretas.",
+    "Comandantes possuem objetivos e limitações próprias.",
+    "Soldados são personagens com vidas, interesses e sentimentos.",
+    "Guerras afetam civis, economia e política.",
+    "O resultado de um conflito não deve ser predeterminado.",
+    "O protagonista não controla automaticamente as forças militares de um império."
+  ],
+
+  "regras_para_o_mestre": [
+    "Não garantir vitórias ao protagonista.",
+    "Não inventar números oficiais de tropas.",
+    "Não ignorar abastecimento e condições ambientais.",
+    "Considerar as consequências humanas dos conflitos.",
+    "Permitir decisões independentes dos comandantes.",
+    "Registrar mudanças importantes no cenário militar.",
+    "Não transformar combates em descrições técnicas de execução de violência."
+  ],
+
+  "informacoes_pendentes": [
+    "Quantidade de soldados por império",
+    "Nomes dos comandantes",
+    "Organização das forças navais",
+    "Organização das forças aéreas",
+    "Equipamentos existentes",
+    "Histórico completo dos conflitos",
+    "Tratados militares",
+    "Alianças e rivalidades"
+  ]
+}
