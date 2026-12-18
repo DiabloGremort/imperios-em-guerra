@@ -1,12 +1,18 @@
+
 {
-  "arquivo": "memoria_campanha.json",
-  "versao": "1.0",
-  "objetivo": "Armazenar e permitir consultar integralmente a história da campanha, desde o primeiro turno.",
+  "arquivo": "Memoria_campanha.json",
+  "versao": "1.1",
+  "status": "canonico",
+
+  "objetivo": "Armazenar, preservar, organizar e permitir consultar integralmente a história da campanha desde o primeiro turno, mantendo os registros originais e a continuidade narrativa.",
+
   "capacidade_planejada": {
     "turnos_planejados": 10000,
     "limite_obrigatorio": false,
-    "preservar_historico_acima_da_meta": true
+    "preservar_historico_acima_da_meta": true,
+    "observacao": "Dez mil turnos representam uma meta inicial de planejamento, não um limite máximo. A capacidade real depende da implementação, dos limites técnicos e do armazenamento disponível."
   },
+
   "regras": {
     "apagar_historico": false,
     "reescrever_dialogos_antigos": false,
@@ -14,8 +20,12 @@
     "preservar_consequencias": true,
     "preservar_promessas": true,
     "preservar_relacionamentos": true,
-    "preservar_mensagens_originais": true
+    "preservar_mensagens_originais": true,
+    "permitir_retcons_sem_registro": false,
+    "permitir_correcoes_com_historico": true,
+    "observacao": "Os registros originais são imutáveis. Correções, esclarecimentos e novas informações devem ser registrados separadamente, sem apagar o conteúdo anterior."
   },
+
   "registro_integral": {
     "guardar_mensagem_do_jogador": true,
     "guardar_resposta_do_mestre": true,
@@ -23,8 +33,14 @@
     "guardar_data_e_horario": true,
     "guardar_numero_do_turno": true,
     "manter_ordem_cronologica": true,
-    "permitir_recuperacao_de_qualquer_turno": true
+    "permitir_recuperacao_de_qualquer_turno": true,
+    "guardar_identificador_da_campanha": true,
+    "guardar_identificadores_das_mensagens": true,
+    "preservar_texto_original": true,
+    "preservar_ordem_das_mensagens": true,
+    "observacao": "Cada turno deve manter seus registros originais associados à campanha, com identificação e ordenação suficientes para reconstruir a sequência histórica."
   },
+
   "memoria_do_mundo": {
     "consultar_todos_os_arquivos_do_codex": true,
     "consultar_personagens": true,
@@ -33,8 +49,11 @@
     "consultar_economia": true,
     "consultar_magia": true,
     "consultar_tecnologia": true,
-    "consultar_regras": true
+    "consultar_regras": true,
+    "consultar_historia_da_campanha": true,
+    "observacao": "Os arquivos canônicos definem as informações do mundo. Os registros da campanha documentam acontecimentos que ocorreram durante a narrativa."
   },
+
   "memoria_historica": {
     "pesquisar_por_turno": true,
     "pesquisar_por_personagem": true,
@@ -42,8 +61,14 @@
     "pesquisar_por_data": true,
     "pesquisar_por_assunto": true,
     "recuperar_dialogos_exatos": true,
-    "verificar_contradicoes": true
+    "verificar_contradicoes": true,
+    "pesquisar_por_intervalo_de_turnos": true,
+    "pesquisar_por_palavras_exatas": true,
+    "pesquisar_por_eventos": true,
+    "pesquisar_por_relacionamentos": true,
+    "observacao": "Essas são funcionalidades exigidas para a memória histórica. Sua disponibilidade depende da implementação dos mecanismos de pesquisa e recuperação no servidor."
   },
+
   "estado_da_campanha": {
     "guardar_local_atual": true,
     "guardar_data_atual": true,
@@ -52,19 +77,77 @@
     "guardar_relacionamentos": true,
     "guardar_promessas_pendentes": true,
     "guardar_consequencias_pendentes": true,
-    "guardar_eventos_fora_de_cena": true
+    "guardar_eventos_fora_de_cena": true,
+    "guardar_estado_politico": true,
+    "guardar_estado_militar": true,
+    "guardar_dinheiro": true,
+    "guardar_dividas": true,
+    "guardar_inventario": true,
+    "guardar_informacoes_secretas": true,
+    "guardar_alteracoes_de_personagens": true,
+    "observacao": "O estado atual deve ser atualizado a partir dos acontecimentos confirmados. Informações desconhecidas não devem ser preenchidas com suposições."
   },
+
   "consulta_do_mestre": {
     "acesso_ao_historico_completo": true,
     "consultar_passagens_antigas_quando_relevantes": true,
     "nao_substituir_historico_por_resumos": true,
     "usar_resumos_apenas_como_indice": true,
-    "verificar_fontes_originais_antes_de_afirmar_fatos": true
+    "verificar_fontes_originais_antes_de_afirmar_fatos": true,
+    "consultar_contexto_anterior": true,
+    "verificar_ordem_cronologica": true,
+    "diferenciar_memoria_de_inferencia": true,
+    "observacao": "O mestre deve consultar os registros originais quando uma informação histórica específica for importante para a resposta. Resumos podem facilitar a localização, mas não substituem a fonte original."
   },
+
+  "sistema_de_indices": {
+    "utilizar_indices_historicos": true,
+    "indices_por_personagem": true,
+    "indices_por_local": true,
+    "indices_por_data": true,
+    "indices_por_assunto": true,
+    "indices_por_evento": true,
+    "indices_por_turno": true,
+    "regra": "Os índices devem apontar para mensagens e acontecimentos originais. Eles podem ser atualizados ou reconstruídos sem modificar os registros históricos."
+  },
+
   "seguranca": {
     "nao_expor_chaves_de_api": true,
+    "nao_expor_segredos_de_autenticacao": true,
     "nao_depender_exclusivamente_do_localstorage": true,
     "manter_copias_de_seguranca": true,
-    "armazenamento_persistente_no_servidor": true
-  }
+    "armazenamento_persistente_no_servidor": true,
+    "proteger_acesso_a_campanha": true,
+    "validar_autorizacao_das_operacoes": true,
+    "evitar_perda_de_dados_em_falhas": true,
+    "observacao": "O armazenamento persistente deve ser realizado no servidor. Cópias de segurança precisam ser implementadas e verificadas separadamente. A existência de armazenamento persistente não garante, por si só, a existência de backups."
+  },
+
+  "estado_de_implementacao": {
+    "registro_persistente_no_d1": "Previsto na arquitetura atual; precisa de testes de funcionamento.",
+    "preservacao_de_mensagens_originais": "Regra obrigatória; precisa ser verificada na implementação.",
+    "recuperacao_de_turnos_antigos": "Precisa de testes de consulta e recuperação.",
+    "pesquisa_historica_avancada": "Pendente de implementação e testes.",
+    "indices_historicos": "Pendente de implementação e testes.",
+    "verificacao_automatica_de_contradicoes": "Pendente de implementação.",
+    "backups_automaticos": "Pendente de implementação e verificação.",
+    "observacao": "Este arquivo define requisitos e objetivos. Não representa uma confirmação de que todas as funcionalidades já estejam operacionais."
+  },
+
+  "regras_para_o_mestre": [
+    "Nunca apagar mensagens originais.",
+    "Nunca reescrever diálogos antigos.",
+    "Nunca substituir a história completa por um resumo.",
+    "Consultar acontecimentos anteriores quando forem relevantes.",
+    "Não inventar acontecimentos passados para preencher lacunas.",
+    "Não alterar decisões anteriores do jogador.",
+    "Registrar promessas e compromissos assumidos.",
+    "Preservar consequências ainda não resolvidas.",
+    "Manter a ordem cronológica.",
+    "Diferenciar fatos confirmados de rumores e hipóteses.",
+    "Consultar registros originais antes de afirmar detalhes históricos específicos.",
+    "Não tratar informações ausentes como acontecimentos que nunca ocorreram.",
+    "Não considerar uma promessa como cumprida sem confirmação.",
+    "Preservar informações secretas e controlar quem tem conhecimento delas."
+  ]
 }
