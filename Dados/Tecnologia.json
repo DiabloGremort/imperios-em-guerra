@@ -1,0 +1,76 @@
+{
+  "arquivo": "tecnologia.json",
+  "versao": "1.0",
+
+  "periodo_tecnologico": {
+    "inspiracao_geral": "Primeira Guerra Mundial",
+    "medicina": "Inspirada aproximadamente na medicina da Segunda Guerra Mundial, mas ainda imperfeita.",
+    "observacao": "O mundo possui características próprias e não corresponde exatamente à história da Terra."
+  },
+
+  "tecnologias_existentes": [
+    {
+      "nome": "Trens",
+      "descricao": "Transporte ferroviário de passageiros e cargas."
+    },
+    {
+      "nome": "Motores",
+      "descricao": "Motores utilizados em máquinas e veículos."
+    },
+    {
+      "nome": "Dirigíveis",
+      "descricao": "Aeronaves utilizadas para transporte e outras atividades."
+    },
+    {
+      "nome": "Aviação inicial",
+      "descricao": "Tecnologia aeronáutica ainda em desenvolvimento."
+    },
+    {
+      "nome": "Navios a vapor",
+      "descricao": "Embarcações utilizadas no transporte e na navegação."
+    },
+    {
+      "nome": "Indústria pesada",
+      "descricao": "Fábricas, máquinas e produção industrial."
+    },
+    {
+      "nome": "Comunicações",
+      "descricao": "Sistemas de comunicação compatíveis com o desenvolvimento tecnológico do mundo."
+    }
+  ],
+
+  "recursos_importantes": [
+    "Carvão",
+    "Metais",
+    "Cristais de mana",
+    "Combustíveis",
+    "Matérias-primas industriais"
+  ],
+
+  "regras_de_coerencia": [
+    "Tecnologias devem respeitar o desenvolvimento do mundo.",
+    "Invenções avançadas precisam de justificativa e desenvolvimento.",
+    "Uma tecnologia não se torna comum apenas porque foi inventada.",
+    "A produção depende de recursos, conhecimento, mão de obra e infraestrutura.",
+    "A tecnologia pode variar entre regiões e impérios.",
+    "A magia pode influenciar a tecnologia, mas não elimina automaticamente suas limitações."
+  ],
+
+  "impactos_no_mundo": [
+    "Industrialização",
+    "Expansão ferroviária",
+    "Disputas por recursos",
+    "Transformações econômicas",
+    "Mudanças na organização militar",
+    "Desigualdade no acesso à tecnologia"
+  ],
+
+  "informacoes_pendentes": [
+    "Modelos de veículos",
+    "Armas e equipamentos existentes",
+    "Sistemas de comunicação específicos",
+    "Capacidade industrial de cada império",
+    "Infraestrutura de transporte",
+    "Tecnologias exclusivas de cada região"
+  ]
+}
