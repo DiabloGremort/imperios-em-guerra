@@ -26,7 +26,7 @@ const jogo = {
 };
 
 /* =====================================================
-   ARQUIVOS DO UNIVERSO
+   CONFIGURAÇÕES
    ===================================================== */
 
 const arquivosDoMundo = [
@@ -52,6 +52,8 @@ const CHAVE_DIALOGOS = "imperiosos_em_guerra_dialogos";
 
 let arquivosCarregados = [];
 let arquivosComErro = [];
+let enviandoAcao = false;
+let recuperandoHistorico = false;
 
 /* =====================================================
    ELEMENTOS DA PÁGINA
@@ -66,7 +68,7 @@ const botaoCronicas = document.getElementById("btn-cronicas");
 const statusAcao = document.getElementById("status-acao");
 
 /* =====================================================
-   AUTENTICAÇÃO E COMUNICAÇÃO COM O SERVIDOR
+   AUTENTICAÇÃO
    ===================================================== */
 
 function obterTokenAcesso() {
@@ -75,6 +77,10 @@ function obterTokenAcesso() {
         ? window.IMP.obterToken()
         : null;
 }
+
+/* =====================================================
+   COMUNICAÇÃO COM O WORKER
+   ===================================================== */
 
 async function requisicaoAPI(caminho, opcoes = {}) {
     const token = obterTokenAcesso();
@@ -122,27 +128,46 @@ async function requisicaoAPI(caminho, opcoes = {}) {
 
 /* =====================================================
    ARMAZENAMENTO LOCAL
-   O banco D1 continua sendo o registro principal.
+   O D1 é o registro principal da campanha.
    ===================================================== */
 
 function carregarDados(chave) {
     try {
         const dados = localStorage.getItem(chave);
-        return dados ? JSON.parse(dados) : [];
+
+        if (!dados) return [];
+
+        const resultado = JSON.parse(dados);
+
+        return Array.isArray(resultado) ? resultado : [];
+
     } catch (erro) {
-        console.error("Erro ao carregar armazenamento:", erro);
+        console.error(
+            "Erro ao carregar armazenamento:",
+            erro
+        );
+
         return [];
     }
 }
 
 function salvarDados(chave, dados) {
     try {
-        localStorage.setItem(chave, JSON.stringify(dados));
+        localStorage.setItem(
+            chave,
+            JSON.stringify(dados)
+        );
+
+        return true;
+
     } catch (erro) {
         console.error("Erro ao salvar dados:", erro);
+
         mostrarStatus(
             "Não foi possível salvar os dados neste navegador."
         );
+
+        return false;
     }
 }
 
@@ -160,14 +185,18 @@ function mostrarStatus(mensagem) {
 }
 
 /* =====================================================
-   CARREGAMENTO DOS 12 ARQUIVOS DO UNIVERSO
+   CARREGAMENTO DOS ARQUIVOS DO UNIVERSO
    ===================================================== */
 
 async function carregarMundo() {
     arquivosCarregados = [];
     arquivosComErro = [];
 
-    mostrarStatus("Carregando os arquivos do universo...");
+    jogo.dados = {};
+
+    mostrarStatus(
+        "Carregando os arquivos do universo..."
+    );
 
     const resultados = await Promise.allSettled(
         arquivosDoMundo.map(async nomeArquivo => {
@@ -210,13 +239,19 @@ async function carregarMundo() {
             const item = resultado.value;
 
             jogo.dados[item.nome] = item.dados;
+
             arquivosCarregados.push(item.nome);
 
-            console.log("Arquivo carregado:", item.nome);
+            console.log(
+                "Arquivo carregado:",
+                item.nome
+            );
+
         } else {
             arquivosComErro.push({
                 nome: nomeArquivo,
-                erro: resultado.reason.message
+                erro: resultado.reason?.message ||
+                    "Erro desconhecido"
             });
 
             console.error(
@@ -234,8 +269,9 @@ async function carregarMundo() {
 
     if (arquivosCarregados.length === 12) {
         mostrarStatus(
-            "Universo carregado: 12 de 12 arquivos disponíveis."
+            "Universo carregado: 12 de 12 arquivos."
         );
+
     } else {
         mostrarStatus(
             "Universo carregado parcialmente: " +
@@ -247,11 +283,14 @@ async function carregarMundo() {
 }
 
 /* =====================================================
-   CONSULTA DOS DADOS CARREGADOS
+   CONSULTA DOS DADOS DO UNIVERSO
    ===================================================== */
 
 function consultarArquivo(nomeArquivo) {
-    if (!jogo.dados[nomeArquivo]) {
+    if (!Object.prototype.hasOwnProperty.call(
+        jogo.dados,
+        nomeArquivo
+    )) {
         console.warn(
             "Arquivo ainda não carregado:",
             nomeArquivo
@@ -268,7 +307,23 @@ function listarArquivosCarregados() {
 }
 
 /* =====================================================
-   DIÁLOGOS
+   FORMATAÇÃO DE DATAS
+   ===================================================== */
+
+function formatarData(data) {
+    if (!data) return "";
+
+    const dataConvertida = new Date(data);
+
+    if (Number.isNaN(dataConvertida.getTime())) {
+        return "";
+    }
+
+    return dataConvertida.toLocaleString("pt-BR");
+}
+
+/* =====================================================
+   CRIAÇÃO DAS MENSAGENS
    ===================================================== */
 
 function criarMensagem(tipo, autor, texto, data) {
@@ -295,15 +350,9 @@ function criarMensagem(tipo, autor, texto, data) {
     return mensagem;
 }
 
-function formatarData(data) {
-    const dataConvertida = new Date(data);
-
-    if (Number.isNaN(dataConvertida.getTime())) {
-        return "";
-    }
-
-    return dataConvertida.toLocaleString("pt-BR");
-}
+/* =====================================================
+   ATUALIZAÇÃO DOS DIÁLOGOS
+   ===================================================== */
 
 function atualizarDialogos() {
     if (!dialogos) return;
@@ -314,10 +363,12 @@ function atualizarDialogos() {
         const aviso = document.createElement("p");
 
         aviso.className = "mensagem-sistema";
+
         aviso.textContent =
             "O Mestre está aguardando o início da interação.";
 
         dialogos.appendChild(aviso);
+
         return;
     }
 
@@ -336,16 +387,16 @@ function atualizarDialogos() {
 }
 
 /* =====================================================
-   REGISTRO DAS AÇÕES E RESPOSTAS
+   REGISTRO DAS AÇÕES
    ===================================================== */
 
 function registrarMensagemJogador(texto, turno) {
     const data = new Date().toISOString();
 
     const registro = {
-        texto: texto,
-        data: data,
-        turno: turno
+        texto,
+        data,
+        turno
     };
 
     acoes.push(registro);
@@ -353,9 +404,9 @@ function registrarMensagemJogador(texto, turno) {
     mensagens.push({
         tipo: "jogador",
         autor: "Diablo Gremort",
-        texto: texto,
-        data: data,
-        turno: turno
+        texto,
+        data,
+        turno
     });
 
     salvarDados(CHAVE_ACOES, acoes);
@@ -363,57 +414,74 @@ function registrarMensagemJogador(texto, turno) {
 }
 
 function registrarRespostaMestre(texto, turno) {
-    if (!texto || typeof texto !== "string") {
+    if (
+        typeof texto !== "string" ||
+        !texto.trim()
+    ) {
         return;
     }
 
     mensagens.push({
         tipo: "sistema",
         autor: "Mestre",
-        texto: texto,
+        texto,
         data: new Date().toISOString(),
-        turno: turno
+        turno
     });
 
     salvarDados(CHAVE_DIALOGOS, mensagens);
 }
 
 /* =====================================================
-   ENVIAR AÇÃO DO JOGADOR
+   ENVIO DA AÇÃO DO JOGADOR
    ===================================================== */
 
 async function enviarAcao() {
-    if (!campoAcao) return;
+    if (!campoAcao || enviandoAcao) return;
 
     const texto = campoAcao.value.trim();
 
     if (!texto) {
-        mostrarStatus("Escreva uma ação antes de enviar.");
+        mostrarStatus(
+            "Escreva uma ação antes de enviar."
+        );
+
         campoAcao.focus();
+
         return;
     }
 
     if (!obterTokenAcesso()) {
-        mostrarStatus("Entre novamente para enviar sua ação.");
+        mostrarStatus(
+            "Entre novamente para enviar sua ação."
+        );
+
         return;
     }
+
+    enviandoAcao = true;
 
     if (botaoEnviar) {
         botaoEnviar.disabled = true;
     }
 
-    mostrarStatus("O Mestre está analisando sua ação...");
+    mostrarStatus(
+        "O Mestre está analisando sua ação..."
+    );
 
     try {
-        const resultado = await requisicaoAPI("/api/turn", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                player_text: texto
-            })
-        });
+        const resultado = await requisicaoAPI(
+            "/api/turn",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    player_text: texto
+                })
+            }
+        );
 
         registrarMensagemJogador(
             texto,
@@ -436,6 +504,7 @@ async function enviarAcao() {
                 "Turno " + resultado.turn_number +
                 " registrado. O Mestre respondeu."
             );
+
         } else {
             mostrarStatus(
                 "Ação registrada no turno " +
@@ -445,15 +514,20 @@ async function enviarAcao() {
         }
 
     } catch (erro) {
-        console.error("Erro ao enviar ação:", erro);
+        console.error(
+            "Erro ao enviar ação:",
+            erro
+        );
 
         /*
-         * O Worker pode salvar a ação no banco e depois
-         * falhar ao gerar a resposta da IA.
-         * Nesse caso, NÃO devemos enviar a mesma ação novamente.
+         * O Worker pode ter salvo a ação no D1
+         * e falhado posteriormente ao gerar a resposta.
          */
 
-        if (erro.data && erro.data.saved === true) {
+        if (
+            erro.data &&
+            erro.data.saved === true
+        ) {
             registrarMensagemJogador(
                 texto,
                 erro.data.turn_number
@@ -471,14 +545,23 @@ async function enviarAcao() {
             );
 
         } else {
+            /*
+             * Em uma falha de conexão, não sabemos
+             * se o servidor recebeu a ação.
+             * Mantemos o texto no campo para evitar perda.
+             */
+
             mostrarStatus(
-                "Não foi possível enviar sua ação: " +
-                erro.message +
-                " Sua ação continua no campo."
+                "Não foi possível confirmar o envio. " +
+                "Sua ação continua no campo. " +
+                "Confira o histórico antes de tentar novamente. " +
+                erro.message
             );
         }
 
     } finally {
+        enviandoAcao = false;
+
         if (botaoEnviar) {
             botaoEnviar.disabled = false;
         }
@@ -492,8 +575,14 @@ async function enviarAcao() {
 async function carregarHistoricoServidor() {
     if (!obterTokenAcesso()) return;
 
+    if (recuperandoHistorico) return;
+
+    recuperandoHistorico = true;
+
     try {
-        mostrarStatus("Recuperando o histórico permanente...");
+        mostrarStatus(
+            "Recuperando o histórico permanente..."
+        );
 
         const lista = await requisicaoAPI(
             "/api/turns?limit=1"
@@ -505,17 +594,24 @@ async function carregarHistoricoServidor() {
                 : 0;
 
         if (!ultimoTurno) {
+            /*
+             * Se o banco ainda estiver vazio,
+             * preservamos os registros locais antigos.
+             */
+
+            atualizarDialogos();
+
             mostrarStatus(
-                "Banco conectado. Nenhum turno registrado ainda."
+                "Banco conectado. Nenhum turno registrado no servidor."
             );
+
             return;
         }
 
         const mensagensServidor = [];
 
         /*
-         * Recupera o histórico em blocos.
-         * O conteúdo original vem do banco D1.
+         * Recupera os turnos em blocos.
          */
 
         for (
@@ -545,34 +641,37 @@ async function carregarHistoricoServidor() {
 
                     texto: item.original_text,
                     data: item.created_at,
-                    turno: item.turn_number
+                    turno: Number(item.turn_number),
+                    sequencia: Number(item.sequence_number)
                 });
             });
         }
 
         /*
-         * Evita duplicar mensagens que já estão
-         * armazenadas no navegador.
+         * A ordem principal é turno e sequência.
+         * Isso preserva a ordem original das falas.
          */
 
-        const registrosLocaisAntigos = mensagens.filter(local => {
-            if (!local.turno) return true;
+        mensagensServidor.sort((a, b) => {
+            if (a.turno !== b.turno) {
+                return a.turno - b.turno;
+            }
 
-            return !mensagensServidor.some(remoto =>
-                remoto.turno === local.turno &&
-                remoto.tipo === local.tipo &&
-                remoto.texto === local.texto
-            );
+            return a.sequencia - b.sequencia;
         });
 
-        mensagens = mensagensServidor.concat(
-            registrosLocaisAntigos
-        );
+        /*
+         * O histórico do servidor substitui os registros
+         * locais quando já existem turnos no D1.
+         */
 
-        mensagens.sort((a, b) =>
-            new Date(a.data).getTime() -
-            new Date(b.data).getTime()
-        );
+        mensagens = mensagensServidor.map(item => ({
+            tipo: item.tipo,
+            autor: item.autor,
+            texto: item.texto,
+            data: item.data,
+            turno: item.turno
+        }));
 
         acoes = mensagens
             .filter(item => item.tipo === "jogador")
@@ -588,7 +687,7 @@ async function carregarHistoricoServidor() {
         atualizarDialogos();
 
         mostrarStatus(
-            "Histórico recuperado do banco: " +
+            "Histórico recuperado: " +
             mensagensServidor.length +
             " mensagens em " +
             ultimoTurno +
@@ -605,6 +704,9 @@ async function carregarHistoricoServidor() {
             "Não foi possível recuperar o histórico: " +
             erro.message
         );
+
+    } finally {
+        recuperandoHistorico = false;
     }
 }
 
@@ -618,6 +720,7 @@ function abrirFicha() {
     const modal = criarModal("FICHA COMPLETA");
 
     const conteudo = document.createElement("div");
+
     conteudo.className = "conteudo-ficha";
 
     const dados = [
@@ -636,6 +739,7 @@ function abrirFicha() {
 
     dados.forEach(([titulo, valor]) => {
         const linha = document.createElement("div");
+
         linha.className = "linha-ficha";
 
         const nome = document.createElement("strong");
@@ -660,7 +764,9 @@ function abrirFicha() {
 function abrirHistorico() {
     fecharModal();
 
-    const modal = criarModal("REGISTRO DAS CRÔNICAS");
+    const modal = criarModal(
+        "REGISTRO DAS CRÔNICAS"
+    );
 
     if (acoes.length === 0) {
         const aviso = document.createElement("p");
@@ -669,21 +775,27 @@ function abrirHistorico() {
             "Nenhuma ação foi registrada até agora.";
 
         modal.corpo.appendChild(aviso);
+
         return;
     }
 
     acoes.slice().reverse().forEach((acao, indice) => {
         const bloco = document.createElement("div");
+
         bloco.className = "registro-historico";
 
         const titulo = document.createElement("strong");
-        titulo.textContent =
-            "Registro " + (acoes.length - indice);
+
+        titulo.textContent = acao.turno
+            ? "Turno " + acao.turno
+            : "Registro " + (acoes.length - indice);
 
         const data = document.createElement("small");
+
         data.textContent = formatarData(acao.data);
 
         const texto = document.createElement("p");
+
         texto.textContent = acao.texto;
 
         bloco.appendChild(titulo);
@@ -702,6 +814,7 @@ function criarModal(titulo) {
     fecharModal();
 
     const fundo = document.createElement("div");
+
     fundo.id = "modal-jogo";
 
     fundo.style.position = "fixed";
@@ -741,7 +854,11 @@ function criarModal(titulo) {
     const botaoFechar = document.createElement("button");
 
     botaoFechar.textContent = "FECHAR";
-    botaoFechar.addEventListener("click", fecharModal);
+
+    botaoFechar.addEventListener(
+        "click",
+        fecharModal
+    );
 
     const corpo = document.createElement("div");
 
@@ -762,13 +879,15 @@ function criarModal(titulo) {
     document.body.appendChild(fundo);
 
     return {
-        fundo: fundo,
-        corpo: corpo
+        fundo,
+        corpo
     };
 }
 
 function fecharModal() {
-    const modal = document.getElementById("modal-jogo");
+    const modal = document.getElementById(
+        "modal-jogo"
+    );
 
     if (modal) {
         modal.remove();
@@ -776,7 +895,7 @@ function fecharModal() {
 }
 
 /* =====================================================
-   ESTILIZAÇÃO
+   ESTILIZAÇÃO EXTRA
    ===================================================== */
 
 const estiloExtra = document.createElement("style");
@@ -851,20 +970,33 @@ document.head.appendChild(estiloExtra);
    ===================================================== */
 
 if (botaoEnviar) {
-    botaoEnviar.addEventListener("click", enviarAcao);
+    botaoEnviar.addEventListener(
+        "click",
+        enviarAcao
+    );
 }
 
 if (botaoPersonagem) {
-    botaoPersonagem.addEventListener("click", abrirFicha);
+    botaoPersonagem.addEventListener(
+        "click",
+        abrirFicha
+    );
 }
 
 if (botaoCronicas) {
-    botaoCronicas.addEventListener("click", abrirHistorico);
+    botaoCronicas.addEventListener(
+        "click",
+        abrirHistorico
+    );
 }
 
 if (campoAcao) {
     campoAcao.addEventListener("keydown", evento => {
-        if (evento.key === "Enter" && evento.ctrlKey) {
+        if (
+            evento.key === "Enter" &&
+            evento.ctrlKey
+        ) {
+            evento.preventDefault();
             enviarAcao();
         }
     });
@@ -878,10 +1010,21 @@ atualizarDialogos();
 
 carregarMundo();
 
-window.addEventListener("imperios-login-sucesso", () => {
-    carregarHistoricoServidor();
-});
+window.addEventListener(
+    "imperios-login-sucesso",
+    () => {
+        carregarHistoricoServidor();
+    }
+);
 
-console.log("Imperiosos em Guerra: interface inicializada.");
-console.log("Banco permanente: conectado ao Worker.");
-console.log("Mestre com IA: integração preparada.");
+console.log(
+    "Imperiosos em Guerra: interface inicializada."
+);
+
+console.log(
+    "Histórico permanente: integração com D1 preparada."
+);
+
+console.log(
+    "Mestre com IA: integração com Workers AI preparada."
+);
