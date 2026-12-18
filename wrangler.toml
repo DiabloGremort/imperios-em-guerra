@@ -1,0 +1,9 @@
+name = "imperiosos-em-guerra"
+main = "servidor/worker.js"
+compatibility_date = "2026-12-18"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "imperiosos-memoria"
+database_id = "PREENCHER_DEPOIS"
+migrations_dir = "banco"
