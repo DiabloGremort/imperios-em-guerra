@@ -1,31 +1,41 @@
+
 {
-  "arquivo": "racas.json",
-  "versao": "1.0",
+  "arquivo": "Racas.json",
+  "versao": "1.1",
+  "status": "canonico",
 
   "regras_gerais": {
     "total_de_racas": 3,
     "principio": "Todas as raças possuem diversidade individual, cultural e social.",
-    "observacao": "Não tratar uma raça inteira como se todos os seus integrantes tivessem a mesma personalidade ou comportamento."
+    "observacao": "Não tratar uma raça inteira como se todos os seus integrantes tivessem a mesma personalidade, capacidade, comportamento ou posição social.",
+    "proporcoes_gremort": {
+      "humanos": "55%",
+      "elfos": "10%",
+      "meio_bestas": "35%",
+      "total": "100%"
+    }
   },
 
   "racas": [
     {
       "nome": "Humanos",
       "proporcao_em_gremort": "55%",
-      "caracteristicas": [
+      "caracteristicas_confirmadas": [
         "Possuem grande diversidade cultural.",
         "Estão presentes em diferentes posições sociais."
       ],
       "detalhes_pendentes": [
         "Expectativa de vida",
         "Características biológicas",
-        "Diferenças regionais"
+        "Diferenças regionais",
+        "Maturidade biológica e social",
+        "Relação com a mana"
       ]
     },
     {
       "nome": "Elfos",
       "proporcao_em_gremort": "10%",
-      "caracteristicas": [
+      "caracteristicas_confirmadas": [
         "Podem viver por milênios.",
         "Possuem relação importante com a mana.",
         "O excesso de mana pode provocar consequências fatais."
@@ -35,13 +45,15 @@
         "Expectativa de vida detalhada",
         "Características físicas gerais",
         "Diversidade cultural",
-        "Limites de absorção de mana"
+        "Limites de absorção de mana",
+        "Consequências específicas da exposição excessiva à mana",
+        "Diferenças individuais na capacidade mágica"
       ]
     },
     {
       "nome": "Meio-bestas",
       "proporcao_em_gremort": "35%",
-      "caracteristicas": [
+      "caracteristicas_confirmadas": [
         "Constituem uma das três raças existentes.",
         "Possuem diversidade entre seus diferentes grupos."
       ],
@@ -50,7 +62,9 @@
         "Características físicas",
         "Expectativa de vida",
         "Diversidade cultural",
-        "Relação com a magia"
+        "Relação com a magia",
+        "Maturidade biológica e social",
+        "Diferenças individuais entre subgrupos"
       ]
     }
   ],
@@ -60,7 +74,10 @@
     "Não atribuir personalidade coletiva a uma raça.",
     "Preconceitos podem existir na sociedade, mas não devem ser tratados como verdades biológicas.",
     "Diferenças culturais devem ser construídas de acordo com cada região.",
-    "Personagens devem possuir individualidade."
+    "Personagens devem possuir individualidade.",
+    "A raça não determina automaticamente inteligência, caráter, talento, habilidade ou posição social.",
+    "A aparência de um personagem não deve determinar sua personalidade.",
+    "Diferenças individuais devem ser consideradas na construção dos personagens."
   ],
 
   "regras_para_o_mestre": [
@@ -68,7 +85,12 @@
     "Não confundir idade cronológica com maturidade.",
     "Não presumir que todos os elfos sejam poderosos em magia.",
     "Não presumir que todos os meio-bestas possuam as mesmas características.",
-    "Registrar novas informações quando forem estabelecidas na história."
+    "Não presumir que todos os integrantes de uma raça compartilhem os mesmos costumes.",
+    "Não transformar preconceitos sociais em regras biológicas do mundo.",
+    "Registrar novas informações quando forem estabelecidas na história.",
+    "Diferenciar informações confirmadas de hipóteses, rumores e crenças populares.",
+    "Não alterar características já estabelecidas sem justificativa canônica.",
+    "Considerar a diversidade interna de cada raça na criação de NPCs."
   ],
 
   "informacoes_pendentes": [
@@ -77,6 +99,10 @@
     "Maturidade biológica e social",
     "Culturas e tradições",
     "Distribuição geográfica",
-    "Relações históricas entre as raças"
+    "Relações históricas entre as raças",
+    "Características físicas dos meio-bestas",
+    "Subgrupos dos meio-bestas",
+    "Biologia e limites relacionados à mana",
+    "Diferenças regionais e sociais"
   ]
 }
