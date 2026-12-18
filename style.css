@@ -1,149 +1,173 @@
-/* =================================
+/* =====================================
    IMPERIOSOS EM GUERRA
    INTERFACE PRINCIPAL
-================================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+===================================== */
 
 :root {
-    --fundo: #0b0d12;
-    --painel: #151922;
-    --painel-claro: #1d2430;
-    --dourado: #c5a45e;
-    --dourado-claro: #e0c47f;
-    --texto: #dedbd2;
-    --texto-fraco: #9298a5;
-    --borda: #51452e;
+    --fundo: #101114;
+    --painel: #1b1c20;
+    --painel-claro: #25262b;
+    --dourado: #c49a45;
+    --dourado-claro: #e2bd70;
+    --texto: #e8e3d8;
+    --texto-fraco: #aaa49a;
+    --borda: #494039;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    background:
-        radial-gradient(circle at top, #252a35 0%, #0b0d12 65%);
+    background: var(--fundo);
     color: var(--texto);
-    font-family: Georgia, serif;
+    font-family: Georgia, "Times New Roman", serif;
     min-height: 100vh;
 }
 
 /* CABEÇALHO */
 
 .cabecalho {
-    background: linear-gradient(135deg, #242018, #11151d);
+    min-height: 105px;
+    background: #171719;
     border-bottom: 2px solid var(--dourado);
-    padding: 25px 35px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 20px;
-    flex-wrap: wrap;
+    padding: 18px 30px;
 }
 
 .titulo h1 {
     color: var(--dourado-claro);
-    font-size: 30px;
-    letter-spacing: 4px;
+    font-size: 27px;
+    letter-spacing: 3px;
 }
 
 .titulo p {
     color: var(--texto-fraco);
-    margin-top: 8px;
+    margin-top: 7px;
+    font-size: 14px;
 }
 
 .informacoes {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
+    gap: 25px;
     color: var(--dourado);
-    text-align: right;
     font-size: 13px;
-    letter-spacing: 1px;
+    font-weight: bold;
 }
 
-/* ORGANIZAÇÃO PRINCIPAL */
+/* INTERFACE */
 
 .interface {
     display: grid;
-    grid-template-columns: 260px minmax(300px, 1fr) 260px;
-    gap: 20px;
-    max-width: 1500px;
-    margin: 30px auto;
-    padding: 0 20px;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px;
+    max-width: 1800px;
+    margin: auto;
     align-items: start;
 }
 
 /* PAINÉIS */
 
 .painel {
-    background: linear-gradient(145deg, var(--painel-claro), var(--painel));
+    background: var(--painel);
     border: 1px solid var(--borda);
-    padding: 22px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    border-radius: 5px;
+    padding: 20px;
+    min-width: 0;
 }
 
-.painel > h2 {
+.painel h2 {
     color: var(--dourado);
     font-size: 17px;
     letter-spacing: 2px;
-    padding-bottom: 14px;
     border-bottom: 1px solid var(--borda);
-    margin-bottom: 20px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
 }
 
 /* PERSONAGEM */
 
+.personagem {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
 .retrato {
     text-align: center;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--borda);
+    padding: 15px 10px;
+    background: var(--painel-claro);
+    border: 1px solid var(--borda);
 }
 
 .silhueta {
-    width: 100px;
-    height: 100px;
-    margin: 0 auto 15px;
+    width: 90px;
+    height: 90px;
     border: 2px solid var(--dourado);
     border-radius: 50%;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
     color: var(--dourado-claro);
-    font-size: 48px;
-    background: #252017;
+    font-size: 42px;
+    background: #171719;
 }
 
 .retrato h3 {
     color: var(--dourado-claro);
-    font-size: 19px;
+    margin-bottom: 5px;
 }
 
 .retrato p {
     color: var(--texto-fraco);
-    margin-top: 7px;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .atributos {
-    padding: 18px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .atributos p {
     font-size: 13px;
-    line-height: 1.7;
-    border-bottom: 1px solid #303744;
-    padding: 7px 0;
+    line-height: 1.5;
 }
 
 .atributos strong {
-    color: var(--dourado);
+    color: var(--dourado-claro);
+}
+
+/* INVENTÁRIO */
+
+.inventario {
+    background: var(--painel-claro);
+    border: 1px solid var(--borda);
+    padding: 15px;
+    min-height: 190px;
+}
+
+.inventario h2 {
+    margin-bottom: 15px;
+}
+
+.inventario-conteudo {
+    color: var(--texto-fraco);
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 /* NARRATIVA */
 
 .narrativa {
-    min-height: 650px;
+    min-height: 750px;
     display: flex;
     flex-direction: column;
 }
@@ -152,44 +176,49 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 17px;
+    gap: 15px;
     border-bottom: 1px solid var(--borda);
-    margin-bottom: 25px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
 }
 
 .titulo-narrativa h2 {
-    color: var(--dourado);
-    letter-spacing: 2px;
-    font-size: 19px;
+    border: none;
+    padding: 0;
+    margin: 0;
 }
 
 .titulo-narrativa span {
-    color: var(--texto-fraco);
+    color: var(--dourado-claro);
     font-size: 12px;
+    letter-spacing: 2px;
 }
 
 #conteudo-narrativa {
+    flex: 1;
+    min-height: 350px;
+    padding: 10px 5px 25px;
     line-height: 1.9;
-    font-size: 16px;
 }
 
 #conteudo-narrativa h3 {
     color: var(--dourado-claro);
-    font-size: 23px;
+    font-size: 21px;
     margin-bottom: 20px;
 }
 
 #conteudo-narrativa p {
-    margin-bottom: 17px;
-    color: #c6c7cb;
-    text-align: justify;
+    color: var(--texto);
+    font-size: 15px;
+    margin-bottom: 16px;
+    line-height: 1.9;
 }
 
 .destaque {
-    margin-top: 25px;
-    padding: 20px;
-    background: #252017;
     border-left: 3px solid var(--dourado);
+    background: var(--painel-claro);
+    padding: 18px;
+    margin-top: 20px;
     color: var(--dourado-claro);
     font-style: italic;
 }
@@ -197,15 +226,18 @@ body {
 /* CAMPO DE AÇÃO */
 
 .entrada-jogador {
-    margin-top: auto;
-    padding-top: 30px;
+    border-top: 1px solid var(--borda);
+    padding-top: 20px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .entrada-jogador label {
-    display: block;
     color: var(--dourado);
-    margin-bottom: 12px;
     font-size: 13px;
+    font-weight: bold;
     letter-spacing: 2px;
 }
 
@@ -214,11 +246,12 @@ textarea {
     min-height: 110px;
     resize: vertical;
     padding: 15px;
-    background: #0d1118;
+    background: #111215;
     border: 1px solid var(--borda);
-    color: white;
-    font-family: Georgia, serif;
-    font-size: 15px;
+    border-radius: 4px;
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 14px;
     outline: none;
 }
 
@@ -227,48 +260,53 @@ textarea:focus {
 }
 
 textarea::placeholder {
-    color: #747b87;
-}
-
-/* MUNDO */
-
-.informacao-mundo {
-    padding: 15px 0;
-    border-bottom: 1px solid #303744;
-}
-
-.informacao-mundo h3 {
-    color: var(--dourado-claro);
-    margin-bottom: 12px;
-    font-size: 16px;
-}
-
-.informacao-mundo p {
-    color: var(--texto-fraco);
-    font-size: 13px;
-    line-height: 1.8;
+    color: #77736d;
 }
 
 /* BOTÕES */
 
 button {
-    width: 100%;
-    margin-top: 12px;
-    padding: 13px;
-    background: linear-gradient(135deg, #3b3020, #211d17);
-    border: 1px solid var(--dourado);
+    background: #30271b;
     color: var(--dourado-claro);
-    font-family: Georgia, serif;
-    font-size: 13px;
-    letter-spacing: 1px;
+    border: 1px solid var(--dourado);
+    padding: 12px 16px;
     cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    letter-spacing: 1px;
     transition: 0.2s;
 }
 
 button:hover {
-    background: #5a4728;
-    color: white;
-    border-color: var(--dourado-claro);
+    background: var(--dourado);
+    color: #171719;
+}
+
+#btn-enviar {
+    align-self: flex-end;
+    min-width: 160px;
+}
+
+#btn-cronicas {
+    min-width: 110px;
+}
+
+/* REGISTROS */
+
+.registro-acao {
+    background: var(--painel-claro);
+    border-left: 3px solid var(--dourado);
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.registro-acao h3 {
+    color: var(--dourado-claro);
+    margin-bottom: 10px;
+}
+
+.registro-acao small {
+    color: var(--texto-fraco);
 }
 
 /* RODAPÉ */
@@ -276,54 +314,48 @@ button:hover {
 footer {
     text-align: center;
     padding: 25px;
-    margin-top: 35px;
     border-top: 1px solid var(--borda);
     color: var(--texto-fraco);
     font-size: 12px;
-    line-height: 2;
+    line-height: 1.8;
+    margin-top: 15px;
 }
 
-footer p:first-child {
-    color: var(--dourado);
-    letter-spacing: 3px;
-}
+/* TELAS MENORES */
 
-/* RESPONSIVIDADE */
-
-@media (max-width: 1050px) {
+@media (max-width: 850px) {
     .interface {
-        grid-template-columns: 220px minmax(280px, 1fr);
-    }
-
-    .mundo {
-        grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 700px) {
-    .interface {
-        grid-template-columns: 1fr;
-        padding: 0 12px;
-    }
-
-    .mundo {
-        grid-column: auto;
+        grid-template-columns: 230px minmax(0, 1fr);
+        padding: 12px;
+        gap: 12px;
     }
 
     .cabecalho {
-        text-align: center;
-        justify-content: center;
-    }
-
-    .informacoes {
-        text-align: center;
+        flex-wrap: wrap;
+        padding: 15px;
     }
 
     .titulo h1 {
-        font-size: 23px;
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 600px) {
+    .interface {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .informacoes {
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
     .narrativa {
-        min-height: 500px;
+        min-height: 600px;
     }
 }
