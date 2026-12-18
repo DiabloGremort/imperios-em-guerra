@@ -1,9 +1,7 @@
 /* =====================================================
    IMPERIOSOS EM GUERRA
-   Interface, dados do mundo e memória local
+   Interface, carregamento do Codex e memória local
    ===================================================== */
-
-/* DADOS PRINCIPAIS DO JOGO */
 
 const jogo = {
     personagem: {
@@ -26,10 +24,18 @@ const jogo = {
         capitulo: "O retorno do filho esquecido"
     },
 
-    dados: {}
+    dados: {},
+    arquivosCarregados: []
 };
 
-/* ARQUIVOS DO MUNDO */
+const CHAVE_ACOES = "imperiosos_em_guerra_acoes";
+const CHAVE_DIALOGOS = "imperiosos_em_guerra_dialogos";
+
+/*
+   Todos os arquivos de dados do universo.
+   O PDF original continua sendo a fonte principal
+   do conteúdo utilizado para organizar esses arquivos.
+*/
 
 const arquivosDoMundo = [
     "mundo",
@@ -42,35 +48,9 @@ const arquivosDoMundo = [
     "militar",
     "racas",
     "continentes",
-    "regras_mestre"
+    "regras_mestre",
+    "memoria_campanha"
 ];
-
-/* MEMÓRIA LOCAL */
-
-const CHAVE_ACOES = "imperiosos_em_guerra_acoes";
-const CHAVE_DIALOGOS = "imperiosos_em_guerra_dialogos";
-
-function carregarDados(chave) {
-    try {
-        const dados = localStorage.getItem(chave);
-        return dados ? JSON.parse(dados) : [];
-    } catch (erro) {
-        console.error("Erro ao carregar dados:", erro);
-        return [];
-    }
-}
-
-function salvarDados(chave, dados) {
-    try {
-        localStorage.setItem(chave, JSON.stringify(dados));
-    } catch (erro) {
-        console.error("Erro ao salvar dados:", erro);
-        mostrarStatus("Não foi possível salvar os dados neste navegador.");
-    }
-}
-
-let acoes = carregarDados(CHAVE_ACOES);
-let mensagens = carregarDados(CHAVE_DIALOGOS);
 
 /* ELEMENTOS DA PÁGINA */
 
@@ -82,21 +62,59 @@ const botaoPersonagem = document.getElementById("btn-personagem");
 const botaoCronicas = document.getElementById("btn-cronicas");
 const statusAcao = document.getElementById("status-acao");
 
-/* CARREGAMENTO DOS ARQUIVOS JSON */
+/* MEMÓRIA LOCAL */
+
+let acoes = carregarDados(CHAVE_ACOES);
+let mensagens = carregarDados(CHAVE_DIALOGOS);
+
+/* FUNÇÕES DE ARMAZENAMENTO */
+
+function carregarDados(chave) {
+    try {
+        const dados = localStorage.getItem(chave);
+        const resultado = dados ? JSON.parse(dados) : [];
+
+        return Array.isArray(resultado) ? resultado : [];
+    } catch (erro) {
+        console.error("Erro ao carregar dados:", erro);
+        return [];
+    }
+}
+
+function salvarDados(chave, dados) {
+    try {
+        localStorage.setItem(chave, JSON.stringify(dados));
+    } catch (erro) {
+        console.error("Erro ao salvar dados:", erro);
+        mostrarStatus(
+            "Não foi possível salvar os dados neste navegador."
+        );
+    }
+}
+
+/* STATUS */
+
+function mostrarStatus(mensagem) {
+    if (statusAcao) {
+        statusAcao.textContent = mensagem;
+    }
+}
+
+/* CARREGAMENTO DOS ARQUIVOS DO UNIVERSO */
 
 async function carregarMundo() {
-    mostrarStatus("Carregando os arquivos do mundo...");
+    mostrarStatus("Carregando os arquivos do universo...");
 
     const resultados = await Promise.allSettled(
-        arquivosDoMundo.map(async (nome) => {
+        arquivosDoMundo.map(async nome => {
             const resposta = await fetch(
-                `./dados/${nome}.json`,
+                "./dados/" + nome + ".json",
                 { cache: "no-cache" }
             );
 
             if (!resposta.ok) {
                 throw new Error(
-                    `Não foi possível carregar ${nome}.json`
+                    "Não foi possível carregar " + nome + ".json"
                 );
             }
 
@@ -108,7 +126,7 @@ async function carregarMundo() {
                 Array.isArray(dados)
             ) {
                 throw new Error(
-                    `O arquivo ${nome}.json possui formato inválido.`
+                    "O arquivo " + nome + ".json não contém um objeto válido."
                 );
             }
 
@@ -119,33 +137,40 @@ async function carregarMundo() {
         })
     );
 
-    let carregados = 0;
+    const carregados = [];
     const erros = [];
 
-    resultados.forEach((resultado, indice) => {
-        const nome = arquivosDoMundo[indice];
-
+    resultados.forEach(resultado => {
         if (resultado.status === "fulfilled") {
-            jogo.dados[nome] = resultado.value.dados;
-            carregados++;
+            const item = resultado.value;
+
+            jogo.dados[item.nome] = item.dados;
+            carregados.push(item.nome);
         } else {
-            erros.push(nome + ".json");
-            console.error(
-                "Erro no arquivo " + nome + ".json:",
-                resultado.reason
-            );
+            erros.push(resultado.reason.message);
         }
     });
 
-    console.log("Arquivos do mundo carregados:", jogo.dados);
+    jogo.arquivosCarregados = carregados;
 
-    if (erros.length === 0) {
+    console.log(
+        "Arquivos do universo carregados:",
+        carregados
+    );
+
+    if (erros.length > 0) {
+        console.error("Erros no carregamento:", erros);
+
         mostrarStatus(
-            `Mundo carregado! ${carregados} arquivos disponíveis.`
+            carregados.length + " de " +
+            arquivosDoMundo.length +
+            " arquivos carregados. Verifique os arquivos ausentes."
         );
     } else {
         mostrarStatus(
-            `${carregados} arquivos carregados. Verifique: ${erros.join(", ")}`
+            "Universo carregado: " +
+            carregados.length +
+            " arquivos disponíveis. Mestre com IA ainda não conectado."
         );
     }
 
@@ -153,26 +178,6 @@ async function carregarMundo() {
         carregados: carregados,
         erros: erros
     };
-}
-
-/* STATUS */
-
-function mostrarStatus(mensagem) {
-    if (statusAcao) {
-        statusAcao.textContent = mensagem;
-    }
-}
-
-/* DATA E HORÁRIO */
-
-function formatarData(data) {
-    const dataConvertida = new Date(data);
-
-    if (Number.isNaN(dataConvertida.getTime())) {
-        return "";
-    }
-
-    return dataConvertida.toLocaleString("pt-BR");
 }
 
 /* DIÁLOGOS */
@@ -201,6 +206,16 @@ function criarMensagem(tipo, autor, texto, data) {
     return mensagem;
 }
 
+function formatarData(data) {
+    const dataConvertida = new Date(data);
+
+    if (Number.isNaN(dataConvertida.getTime())) {
+        return "";
+    }
+
+    return dataConvertida.toLocaleString("pt-BR");
+}
+
 function atualizarDialogos() {
     if (!dialogos) return;
 
@@ -208,6 +223,7 @@ function atualizarDialogos() {
 
     if (mensagens.length === 0) {
         const aviso = document.createElement("p");
+
         aviso.className = "mensagem-sistema";
         aviso.textContent =
             "O Mestre está aguardando o início da interação.";
@@ -230,7 +246,7 @@ function atualizarDialogos() {
     dialogos.scrollTop = dialogos.scrollHeight;
 }
 
-/* ENVIAR AÇÃO DO JOGADOR */
+/* ENVIAR AÇÃO */
 
 function enviarAcao() {
     if (!campoAcao) return;
@@ -244,6 +260,7 @@ function enviarAcao() {
     }
 
     const registro = {
+        numero: acoes.length + 1,
         texto: texto,
         data: new Date().toISOString()
     };
@@ -261,11 +278,11 @@ function enviarAcao() {
     salvarDados(CHAVE_DIALOGOS, mensagens);
 
     atualizarDialogos();
-
     campoAcao.value = "";
 
     mostrarStatus(
-        "Ação registrada. O Mestre com IA ainda não está conectado."
+        "Ação registrada neste navegador. " +
+        "O Mestre com IA ainda não está conectado."
     );
 }
 
@@ -276,26 +293,22 @@ function abrirFicha() {
 
     const modal = criarModal("FICHA COMPLETA");
 
-    const personagemSalvo =
-        jogo.dados.personagens?.personagens?.diablo;
-
-    const personagem = personagemSalvo || {};
-
-    const dados = [
-        ["Nome", personagem.nome || jogo.personagem.nome],
-        ["Idade", personagem.idade ?? jogo.personagem.idade],
-        ["Raça", personagem.raca || jogo.personagem.raca],
-        ["Império", jogo.personagem.imperio],
-        ["Posição", jogo.personagem.posicao],
-        ["Nível mágico", personagem.nivel_magico ?? jogo.personagem.nivelMagico],
-        ["Cabelo", personagem.aparencia?.cabelo || jogo.personagem.cabelo],
-        ["Olhos", personagem.aparencia?.olhos || jogo.personagem.olhos],
-        ["Situação", jogo.personagem.situacao],
-        ["Talento", personagem.talento || jogo.personagem.talento]
-    ];
-
     const conteudo = document.createElement("div");
     conteudo.className = "conteudo-ficha";
+
+    const dados = [
+        ["Nome", jogo.personagem.nome],
+        ["Idade", jogo.personagem.idade],
+        ["Raça", jogo.personagem.raca],
+        ["Império", jogo.personagem.imperio],
+        ["Posição", jogo.personagem.posicao],
+        ["Nível mágico conhecido", jogo.personagem.nivelMagico],
+        ["Cabelo", jogo.personagem.cabelo],
+        ["Olhos", jogo.personagem.olhos],
+        ["Situação", jogo.personagem.situacao],
+        ["Talento excepcional", jogo.personagem.talento],
+        ["Segredo", jogo.personagem.segredo]
+    ];
 
     dados.forEach(([titulo, valor]) => {
         const linha = document.createElement("div");
@@ -305,7 +318,7 @@ function abrirFicha() {
         nome.textContent = titulo;
 
         const informacao = document.createElement("span");
-        informacao.textContent = String(valor);
+        informacao.textContent = valor;
 
         linha.appendChild(nome);
         linha.appendChild(informacao);
@@ -316,7 +329,7 @@ function abrirFicha() {
     modal.corpo.appendChild(conteudo);
 }
 
-/* HISTÓRICO */
+/* HISTÓRICO LOCAL */
 
 function abrirHistorico() {
     fecharModal();
@@ -325,7 +338,9 @@ function abrirHistorico() {
 
     if (acoes.length === 0) {
         const aviso = document.createElement("p");
-        aviso.textContent = "Nenhuma ação foi registrada até agora.";
+        aviso.textContent =
+            "Nenhuma ação foi registrada até agora.";
+
         modal.corpo.appendChild(aviso);
         return;
     }
@@ -335,7 +350,8 @@ function abrirHistorico() {
         bloco.className = "registro-historico";
 
         const titulo = document.createElement("strong");
-        titulo.textContent = "Registro " + (acoes.length - indice);
+        titulo.textContent =
+            "Registro " + (acoes.length - indice);
 
         const data = document.createElement("small");
         data.textContent = formatarData(acao.data);
@@ -401,6 +417,7 @@ function criarModal(titulo) {
 
     janela.appendChild(cabecalho);
     janela.appendChild(corpo);
+
     fundo.appendChild(janela);
 
     fundo.addEventListener("click", evento => {
@@ -502,7 +519,7 @@ if (botaoCronicas) {
     botaoCronicas.addEventListener("click", abrirHistorico);
 }
 
-/* ATALHO CTRL + ENTER */
+/* ATALHO: CTRL + ENTER PARA ENVIAR */
 
 if (campoAcao) {
     campoAcao.addEventListener("keydown", evento => {
@@ -519,5 +536,6 @@ atualizarDialogos();
 carregarMundo();
 
 console.log("Imperiosos em Guerra: interface inicializada.");
-console.log("Carregamento dos arquivos JSON iniciado.");
+console.log("Carregamento do Codex iniciado.");
 console.log("Mestre com IA: ainda não conectado.");
+console.log("Armazenamento atual: navegador local.");
