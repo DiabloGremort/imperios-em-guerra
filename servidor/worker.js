@@ -298,21 +298,36 @@ async function generateMasterText(env, cid, turnNumber, playerText) {
     getRecentHistory(env.DB, cid, turnNumber)
   ]);
 
-  const result = await env.AI.run(AI_MODEL, {
-    messages: [
-      {
-        role: "system",
-        content: buildSystemPrompt(worldData, history)
-      },
-      {
-        role: "user",
-        content: "Ação ou fala atual do jogador, no turno " +
-          turnNumber + ":\n" + playerText
-      }
-    ],
-    max_completion_tokens: MAX_OUTPUT_TOKENS,
-    temperature: 0.8
-  });
+  let result;
+
+  try {
+    result = await env.AI.run(AI_MODEL, {
+      messages: [
+        {
+          role: "system",
+          content: buildSystemPrompt(worldData, history)
+        },
+        {
+          role: "user",
+          content: "Ação ou fala atual do jogador, no turno " +
+            turnNumber + ":\n" + playerText
+        }
+      ],
+      max_completion_tokens: MAX_OUTPUT_TOKENS,
+      temperature: 0.8
+    });
+  } catch (error) {
+    console.error("ERRO ORIGINAL DO WORKERS AI:", {
+      name: error?.name || "Error",
+      message: error?.message || String(error),
+      stack: error?.stack || null
+    });
+
+    throw new Error(
+      "Falha no Workers AI: " +
+      (error?.message || String(error))
+    );
+  }
 
   let text = result?.response;
 
@@ -325,12 +340,12 @@ async function generateMasterText(env, cid, turnNumber, playerText) {
   }
 
   if (typeof text !== "string" || !text.trim()) {
+    console.error("RESPOSTA INVÁLIDA DO WORKERS AI:", result);
     throw new Error("A IA não retornou um texto válido.");
   }
 
   return text.trim();
 }
-
 async function insertMasterText(db, turnId, text) {
   const last = await db.prepare(`
     SELECT COALESCE(MAX(sequence_number), 0) + 1 AS number
