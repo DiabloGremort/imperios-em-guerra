@@ -1,9 +1,7 @@
-
 {
   "arquivo": "Militar.json",
-  "versao": "1.1",
+  "versao": "1.2",
   "status": "canonico",
-
   "estrutura_militar": {
     "organizacao": [
       "Comando imperial",
@@ -14,12 +12,24 @@
     ],
     "observacao": "A estrutura detalhada de cada império ainda precisa ser documentada. Esta organização representa uma estrutura geral de referência, não uma confirmação de que todos os impérios possuem exatamente a mesma organização."
   },
-
   "contexto_gremort": {
     "participacao_militar_da_populacao": "30%",
-    "observacao": "O Codex apresenta essa proporção para a população de Gremort. Não significa que todos estejam simultaneamente em combate. A composição exata desse grupo ainda não está detalhada."
+    "observacao": "O Codex apresenta essa proporção para a população de Gremort. Não significa que todos estejam simultaneamente em combate. A composição exata desse grupo ainda não está detalhada.",
+    "distribuicao_social": {
+      "militares_percentual": 30,
+      "civis_percentual": 69,
+      "alta_sociedade_percentual": 1,
+      "observacao": "Os militares também exercem funções produtivas civis, como construção, hospitais e colheitas; a proporção não significa que todos estejam em combate."
+    },
+    "estrutura_de_guerra": [
+      "Trincheiras",
+      "Artilharia pesada",
+      "Tanques rudimentares",
+      "Aviação inicial",
+      "Dirigíveis e zepelins",
+      "Encouraçados navais"
+    ]
   },
-
   "conflito_conhecido": {
     "nome": "Conflito contra a Aliança Dinamarquesa",
     "situacao": "Conflito mencionado no histórico de Diablo",
@@ -35,9 +45,13 @@
       "Resultado",
       "Tratados",
       "Consequências territoriais e políticas"
-    ]
+    ],
+    "alianca_dinamarquesa": {
+      "composicao": "2 impérios (Ostra e Áustria), 47 países e 74 ducados",
+      "objetivo": "Aliança defensiva contra a ameaça do Império Gremort, disputando o controle de dois arquipélagos estratégicos: um marítimo e um flutuante.",
+      "observacao": "Não inferir resultados, datas ou tratados não definidos no Codex."
+    }
   },
-
   "historico_diablo": {
     "nome": "Diablo Gremort",
     "tempo_de_servico": "Quatro anos",
@@ -49,7 +63,6 @@
     "comando_de_tropas": "Não confirmado",
     "observacao": "O nível 4 é um dado do histórico de Diablo e não deve ser interpretado automaticamente como patente militar. O jogador decide como Diablo utiliza sua experiência militar, respeitando as circunstâncias e capacidades estabelecidas na narrativa."
   },
-
   "fatores_militares": [
     "Quantidade de tropas",
     "Experiência dos comandantes",
@@ -66,7 +79,6 @@
     "Capacidade de reposição de recursos",
     "Coordenação entre unidades"
   ],
-
   "logistica": {
     "elementos": [
       "Alimentos",
@@ -86,7 +98,6 @@
       "Problemas logísticos devem produzir consequências coerentes."
     ]
   },
-
   "principios": [
     "Nenhum exército é invencível.",
     "Vitórias e derrotas possuem consequências.",
@@ -101,7 +112,6 @@
     "Ferimentos, cansaço, doenças e dificuldades de abastecimento podem afetar o desenvolvimento de campanhas.",
     "Informações recebidas por personagens devem ser avaliadas conforme sua origem e confiabilidade."
   ],
-
   "regras_para_o_mestre": [
     "Não garantir vitórias ao protagonista.",
     "Não inventar números oficiais de tropas.",
@@ -117,7 +127,6 @@
     "Considerar que decisões militares podem produzir consequências políticas e econômicas.",
     "Preservar os acontecimentos militares já registrados na memória da campanha."
   ],
-
   "informacoes_pendentes": [
     "Quantidade de soldados por império",
     "Nomes dos comandantes",
@@ -133,5 +142,13 @@
     "Remuneração e benefícios militares",
     "Estrutura de inteligência e comunicação",
     "Hospitais e serviços médicos militares"
-  ]
+  ],
+  "fonte_codex": {
+    "documento": "RPG - Imperiosos em Guerra: O Codex Definitivo do Mestre e Jogador",
+    "secoes": [
+      "Seção 1",
+      "Seção 3",
+      "Seção 8"
+    ]
+  }
 }
