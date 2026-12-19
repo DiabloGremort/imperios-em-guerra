@@ -1,0 +1,688 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RPG - Imperiosos em Guerra: Codex do Mestre e Jogador
+
+
+RPG – Imperiosos em Guerra: O Codex 
+Definitivo do Mestre e Jogador 
+Este documento é a compilação máxima, profunda e detalhada do universo de Imperiosos em 
+Guerra. Ele une a rica lore do documento inicial com o vasto arcabouço técnico, tático e 
+narrativo necessário para simular um RPG de vida real em grande escala. Aqui estão dispostas 
+todas as engrenagens geopolíticas, econômicas, militares, sociais, psicológicas e mecânicas 
+do jogo. 
+ 
+
+SEÇÃO 1: VISÃO GERAL, ATMOSFERA E PILARES 
+DO MUNDO 
+O mundo de Imperiosos em Guerra funde o charme e a fuligem do Steampunk com o 
+misticismo prático dos Cristais de Mana. A guerra não é romantizada: é uma carnificina 
+travada nas trincheiras com rifles de repetição, artilharia e tanques a vapor, enquanto 
+cruzadores de batalha e zepelins dominam os céus. 
+
+Tabela 1.1: Matriz de Aspectos Globais 
+
+Aspecto Definição Extensa e Detalhada 
+
+Tom da Narrativa Realista, cru e adaptado ao cenário 
+(Grimdark moderado). Escolhas trazem 
+consequências permanentes. A moralidade 
+é cinzenta: não existem vilões ou heróis 
+puros, apenas atores políticos buscando 
+sobrevivência ou poder. 
+
+Tecnologia Militar Nível Primeira Guerra Mundial. Guerra de 
+trincheiras, metralhadoras rotativas a vapor, 
+artilharia pesada, rifles de repetição, 
+tanques rudimentares, aviões biplanos, 
+balões de observação e encouraçados 
+navais. 
+
+Medicina Nível Segunda Guerra Mundial. Penicilina, 
+anestesia moderna, transfusões de sangue 
+
+
+
+Aspecto Definição Extensa e Detalhada 
+
+seguras, cirurgias reconstrutivas e controle 
+bacteriano. Nobres possuem acesso a 
+estase mágica de curto prazo. 
+
+Indústria e Magia Balões, aviões, trens transcontinentais, 
+navios a vapor e carros coexistem com 
+Cristais de Mana. Os cristais agem como 
+minério de alta densidade energética, 
+impulsionando indústrias e sustentando ilhas 
+flutuantes. 
+
+Religião e Deuses Apenas crença e folclore. Não existe 
+intervenção divina real ou magia clerical 
+concedida por deuses. A fé é usada 
+puramente como instrumento de controle 
+social e conforto psíquico. 
+
+Economia e Moedas Moeda padrão: Ouro Continental (1 Ouro = 
+~1 Dólar em poder de compra). Cada nação 
+emite sua moeda local com taxa de câmbio 
+flutuante. Salário mínimo civil: 10/dia; Militar 
+básico: 12/dia. 
+
+ 
+
+SEÇÃO 2: A GEOGRAFIA MONUMENTAL E OS 9 
+CONTINENTES 
+O mundo possui dimensões colossalmente realistas para proporcionar grandiosidade ao mapa. 
+A superfície conta com 24.143.500.000 km² de terra e o dobro em oceanos, abrigando uma 
+população global de 17.865.961.806 habitantes. O planeta é composto por 18 Impérios, 274 
+Países e 329 Ducados ou Cidades Independentes, além de 15 arquipélagos marítimos e 7 
+arquipélagos flutuantes sustentados por cristais de mana. 
+
+Tabela 2.1: Escalas das Nações e Arquipélagos 
+
+
+
+Tipo de Entidade Tamanho Mínimo de 
+Referência 
+
+População Mínima Quantidade 
+Existente no Mundo 
+
+Império Brasil (~8.5 milhões 
+de km²) 
+
+100 Milhões 18 Impérios 
+
+País França ou 
+Alemanha 
+(~500-600 mil km²) 
+
+20 Milhões 274 Países 
+
+Ducado / Cidade Estado de São 
+Paulo (~248 mil km²) 
+
+2 Milhões 329 Entidades 
+Independentes 
+
+Ilha Pequena 500 km² Varia por utilidade 7.000 Ilhas (Céu + 
+Mar) 
+
+Ilha Média 1.000 km² Varia por utilidade 5.000 Ilhas (Céu + 
+Mar) 
+
+Ilha Grande 5.000 km² Varia por utilidade 3.000 Ilhas (Céu + 
+Mar) 
+
+Tabela 2.2: Detalhamento Geopolítico dos 9 Continentes 
+
+Continente Tamanho Relativo Impérios Presentes Papel Geopolítico e 
+Recursos 
+
+Eldoria Tamanho América Roma, França, 
+Dinamarca, Itália 
+
+O maior continente 
+do planeta. Palco de 
+tensões 
+diplomáticas e 
+guerras de fronteira 
+constantes entre 4 
+impérios 
+hiper-desenvolvidos. 
+
+Magical Tamanho África Garina, Magica, 
+Camarão 
+
+O continente 
+energeticamente 
+mais rico. Possui os 
+maiores veios 
+
+
+
+Continente Tamanho Relativo Impérios Presentes Papel Geopolítico e 
+Recursos 
+
+profundos de cristais 
+de mana e minas de 
+extração disputadas 
+por corporações. 
+
+Gremoria Tamanho Europa Gremort O único continente 
+do mundo 
+totalmente 
+conquistado por um 
+único império. 
+Centro nevrálgico da 
+campanha. 
+Fortalecido por 
+castelos e ferrovias. 
+
+Dinarque Tamanho Europa Ostra, Áustria Terras frias, 
+ventosas e 
+recortadas por 
+fjords. Sede da 
+Aliança 
+Dinamarquesa. 
+Ostra é a maior 
+potência naval do 
+globo. 
+
+Valdemar Tamanho Europa Brasil, Cily Centro industrial do 
+planeta. Coberto por 
+fumaça de carvão e 
+mana, com a maior 
+densidade de malha 
+ferroviária e fábricas 
+de armas. 
+
+Amazonia Tamanho Europa Al Teria Florestas milenares 
+com árvores de 
+centenas de metros. 
+Território dominado 
+pela alta nobreza 
+élfica tradicionalista. 
+
+
+
+Continente Tamanho Relativo Impérios Presentes Papel Geopolítico e 
+Recursos 
+
+Selva Tamanho Europa Margão Cadeias 
+montanhosas 
+rigorosas e terreno 
+vulcânico. Maior 
+concentração 
+mundial de 
+populações 
+Meio-Bestas. 
+
+Islandia Tamanho Europa Japão, Sakura Cultura antiquíssima 
+e insular. 
+Estruturada em 
+milhares de ilhas 
+marítimas e frotas 
+rápidas de patrulha. 
+
+Narnia Tamanho Europa Valia, Carpa Região de tundra 
+congelada e alta 
+militarização. É o 
+continente 
+geográfico mais 
+próximo de 
+Gremoria por vias 
+marítimas. 
+
+ 
+
+SEÇÃO 3: O IMPÉRIO GREMORT E A ALIANÇA 
+DINAMARQUESA 
+O Império Gremort é a maior potência militar do planeta e o único Estado a conquistar um 
+continente inteiro sozinho. Sua sociedade feudal é rigidamente organizada e mantida sob 
+constante estado de mobilização. 
+
+A Aliança Dinamarquesa 
+
+Para conter a ameaça de destruição, formou-se a Aliança Dinamarquesa. Ela une 2 Impérios 
+(Ostra, potência naval de Dinarque, e Áustria, vizinha marítima direta de Gremoria), 47 Países 
+e 74 Ducados. Liderada por um conselho supremo unificado, a Aliança trava uma guerra 
+
+
+
+defensiva contra Gremort pelo controle de dois arquipélagos estratégicos (um no céu e um no 
+mar). O objetivo é impedir que o exército gremortiano alcance seus continentes. 
+
+Estrutura Social e Distribuição de Riqueza em Gremort 
+
+A população gremortiana é dividida em: 30% Militares, 69% Civis e 1% Alta Sociedade. Os 
+30% militares atuam como braço produtivo: constroem casas, gerenciam hospitais e trabalham 
+nas colheitas. Isso gera um respeito profundo da população civil pela farda imperial. 
+
+Grupo Social Parcela da Riqueza Imperial Origem do Poder 
+
+Família Imperial 25% Monopólio do trono, 
+impostos diretos de 
+províncias e minas de mana 
+reais. 
+
+Os 12 Arquiduques 30% Controle de facções 
+políticas, frotas regionais e 
+grandes guildas fabris. 
+
+Demais Nobres e 
+Mercadores 
+
+45% Propriedades rurais, 
+comércio intercontinental, 
+corporações de transporte a 
+vapor. 
+
+A Pirâmide da Nobreza de Gremort 
+
+Título Nobre Papel Político e Militar Composição Racial 
+Predominante 
+
+Arquiduque Os 12 pilares do Império. 
+Lideram as grandes facções 
+políticas do Conclave dos 
+Doze. 
+
+Altos Elfos / Linhagens 
+Anciãs 
+
+Duque Administradores leais, 
+responsáveis por gerar 
+grandes tributos e 
+abastecimento para a 
+Coroa. 
+
+Elfos e Humanos Nobres 
+
+
+
+Título Nobre Papel Político e Militar Composição Racial 
+Predominante 
+
+Marquês Poderosos comerciantes e 
+financistas. Baixo perfil 
+militar, mas altíssimo 
+domínio de magia 
+acadêmica. 
+
+Elfos e Humanos Ricos 
+
+Visconde Comandantes de linha de 
+frente, estrategistas militares 
+e líderes diretos de 
+batalhões. 
+
+Elfos, Humanos e 
+Meio-Bestas 
+
+Conde Proprietários de terras rurais 
+e defensores diretos das 
+fronteiras da província. A 
+partir daqui, a maioria é de 
+elfos de alto escalão. 
+
+Predominantemente Elfos 
+
+Barão Possoas influentes com 
+capital. Proprietários de 
+indústrias, minas pequenas 
+ou feudos locais. 
+
+Diversificada (inclui 
+Meio-Bestas promovidos) 
+
+A Sucessão e o Conclave dos Doze 
+
+O Imperador de Gremort possui 2.345 anos e sua morte é prevista para os 2.355 anos. Ele 
+possui 3 esposas, 9 concubinas e 17 filhos. Com o fim de seu reinado se aproximando, os 16 
+irmãos de Diablo disputam violentamente a sucessão. Para se tornar o próximo Imperador, são 
+necessários 8 dos 12 votos dos Arquiduques em um único candidato no Conclave dos Doze. 
+Atualmente, 5 Arquiduques já declararam apoio (o irmão mais velho possui 2 votos) e os 
+demais 7 permanecem neutros. 
+Oito das Doze Casas Arquiducais (Para uso do Mestre): 
+
+●​ Casa Vane: Tradicionalista, apoia o 1º Filho. Controlem a cavalaria pesada de elite. 
+●​ Casa Sterling: Senhores do capital financeiro e bancos continentais. Neutros, 
+
+negociando dívidas. 
+●​ Casa Morvan: Mestres da frota de zepelins e cruzadores aéreos. Apoiam o 1º Filho. 
+●​ Casa D'Artois: Patronos das academias de magia e refinarias de mana. Apoiam a 7ª 
+
+Filha. 
+●​ Casa Krieger: Linha-dura militar do exército de terra. Apoiam o 4º Filho (O General). 
+
+
+
+●​ Casa Valerius: Guardiões da rede de espionagem imperial e assassinato discreto. 
+Neutros. 
+
+●​ Casa Blackwood: Senhores das florestas e minas de carvão do sul. Neutros. 
+●​ Casa Solari: Detentores de terras agrícolas do leste. Apoiam o 11º Filho (O Banqueiro). 
+
+ 
+
+SEÇÃO 4: RAÇAS, SISTEMA DE MAGIA E NÍVEIS 
+As raças moldam a biologia, a sociedade e a predisposição ao uso da magia. 
+
+Tabela 4.1: Biologia e Estatísticas Raciais 
+
+Atributo Elfos Humanos Meio-Bestas 
+
+População em 
+Gremort 
+
+10% 55% 35% 
+
+Idade Adulta 10 anos 18 anos 16 anos 
+
+Idade Máxima 
+Biológica 
+
+Até onde a mana 
+permitir (Milênios) 
+
+Até 130 anos Até 200 anos 
+
+Idade de Casar / 
+Noivar 
+
+20 anos / 4 anos 18 anos / 12 anos 16 anos / 0 anos 
+
+Particularidades 
+Raciais 
+
+Considerados a 
+perfeição estética. 
+Desenvolvem 
+músculos 
+rapidamente sem 
+hipertrofia grotesca. 
+O excesso de mana 
+atua como toxina 
+acumulativa que 
+pode matá-los. 
+
+Altamente 
+adaptáveis e 
+populosos. Formam 
+a base da mão de 
+obra industrial e da 
+infantaria militar. 
+
+Suas capacidades 
+dependem da fusão 
+animal (Leopardo = 
+Velocidade; Gorila = 
+Força bruta; Águia = 
+Visão e precisão 
+tática). Dominam 
+cargos de oficiais e 
+generais. 
+
+Sistema de Aprendizado, Níveis e Traços de Genialidade 
+
+Toda habilidade técnica, física ou mágica (Ex: Esgrima, Magia Elemental, Medicina, 
+Engenharia) possui níveis organizados de 1 a 10. O aprendizado por livros possui um limite 
+rígido no Nível 6; acima disso, o avanço exige treino individual ou mentoria de um mestre. O 
+
+
+
+tempo necessário para avançar de nível dobra a cada etapa. 
+●​ Pessoa Normal (Maioria do mundo): Leva cerca de 10 anos de treino contínuo para 
+
+atingir o Nível 1. Quase nunca passa do Nível 1 sem recursos educacionais nobres. 
+Militares treinados chegam ao Nível 3. 
+
+●​ Gênio (500 vivos no mundo): Leva 8 anos para o Nível 1. Vive o dobro da expectativa 
+de sua raça. 
+
+●​ Gênio dos Gênios (50 vivos no mundo): Aprende 4 vezes mais rápido que o Gênio (2 
+anos para Nível 1). Vive 5 vezes mais que o normal. Possui acesso a imensas reservas 
+de mana. (A Noiva de Diablo é uma das 3 pessoas com este traço em Gremort). 
+
+●​ Gênio entre os Gênios (Apenas 1 vivo no mundo - Diablo): Aprende 12 vezes mais 
+rápido que o Gênio dos Gênios (Nível 1 em apenas 2 meses). Atingirá o Nível 10 em 
+cerca de 171 anos. Possui Mana Infinita e pode viver indefinidamente caso domine 
+magias de sustentação corporal. 
+
+ 
+
+SEÇÃO 5: OS PROTAGONISTAS – DIABLO E SUA 
+NOIVA 
+Diablo Gremort 
+
+Com 16 anos, Diablo é um elfo de beleza marcante: cabelos negros como a noite (herdados de 
+sua mãe) e olhos azuis vibrantes como o céu noturno (herdados do Imperador). Filho de uma 
+prostituta assassinada por envenenamento quando ele tinha 12 anos, Diablo nutre uma frieza 
+calculada por trás de uma fachada de subserviência. 
+
+●​ Disfarce Ativo: Finge ser fraco, fútil e tolo, bajulando nobres com uma admiração 
+ingênua. Suas únicas exceções são o Imperador (em conversas a sós) e sua noiva. O 
+disfarce permanece ativo até o jogador decidir removê-lo. 
+
+●​ Nível de Poder Secreto: Começou a treinar aos 12 anos. Atualmente está no Nível 4, 
+prestes a alcançar o Nível 5 em suas habilidades principais (escondendo este progresso 
+de toda a corte). 
+
+●​ Traumas e Hábitos: Extrema desconfiança com comidas e bebidas servidas por 
+terceiros. Dificuldade em aceitar afeto sincero sem desconfiar de uma conspiração 
+política. 
+
+A Noiva de Diablo 
+
+Nascida no mesmo dia que Diablo (17/09) e com a mesma idade (16 anos), ela pertence a uma 
+prestigiada família nobre de Gremort. Ela é uma Gênia das Gênias (o patamar imediatamente 
+abaixo de Diablo) e seu nível equivale a 10 anos de treino rigoroso. Ela conhece o segredo de 
+Diablo, compartilha da mesma aparência e os dois se amam verdadeiramente, mantendo uma 
+
+
+
+espera silenciosa sem encontros presenciais prévios. 
+ 
+
+SEÇÃO 6: PSICOLOGIA, SENTIMENTOS E VIDA REAL 
+O simulador de RPG opera sobre princípios psicológicos e fisiológicos rigorosos: 
+
+●​ Memória Emocional: Discussões e traições corroem relações por semanas; atos sutis 
+de lealdade são lembrados por anos. 
+
+●​ Fisiologia Afetando a Mente: Sono ruim, fome, dores de ferimentos de guerra, ressacas 
+e oscilações hormonais (como TPM) afetam o humor, a paciência e a diplomacia dos 
+NPCs e do protagonista. 
+
+●​ Mal-Entendidos: Personagens não leem mentes. Medo, orgulho e vergonha fazem os 
+NPCs mentirem, criarem boatos ou agirem com indiretas. 
+
+●​ Etapas do Amor: Começa com atração e ciúmes ingênuos; passa pela construção de 
+intimidade nas pequenas coisas e enfrentamento da rotina; pode sofrer desgastes por 
+estresse e exigências políticas; a reconciliação é lenta e exige provas reais. 
+
+ 
+
+SEÇÃO 7: MATRIZES TÁTICAS E COMANDOS 
+PRÉ-PROGRAMADOS DO MESTRE 
+Estas matrizes devem ser consultadas pelo Mestre para definir as reações do mundo às ações 
+do jogador durante a sessão. 
+
+Tabela 7.1: Reação do Mundo ao Disfarce de Diablo 
+
+Interlocutor Atitude Explicita do NPC Ação Oculta nos Bastidores 
+
+Arquiduques Tratam Diablo como um 
+garoto inofensivo e divertido. 
+Sorrisos falsos e 
+condescendência. 
+
+Descartam-no da linha de 
+sucessão real, mas mantêm 
+vigilância sutil contra 
+fraudes. 
+
+Irmãos Herdeiros Desprezo verbal, piadas 
+cruéis sobre sua mãe 
+prostituta e atribuição de 
+tarefas humilhantes. 
+
+Tentam usá-lo como um 
+joguete político insignificante 
+ou bode expiatório em 
+escândalos. 
+
+Generais e Viscondes Frieza e repulsa. Homens 
+de guerra desconfiam e 
+
+Recusam-se a servir sob 
+seu comando a menos que 
+
+
+
+Interlocutor Atitude Explicita do NPC Ação Oculta nos Bastidores 
+
+abominam fraqueza 
+aparente. 
+
+haja uma demonstração 
+inegável de força tática. 
+
+Damas Nobres Aproveitam sua beleza física 
+impecável para flertes e 
+manipulações de salão. 
+
+Buscam usá-lo como peão 
+para provocar ciúmes em 
+pretendentes mais ricos. 
+
+Tabela 7.2: Modificadores Fisiológicos e Climáticos Diários 
+
+Condição Climática / 
+Fisiológica 
+
+Impacto na Narrativa Efeito Prático no Cenário 
+
+Inverno do Norte 
+(Gremoria) 
+
+Temperaturas congelantes, 
+neve acumulada nas pontes. 
+Dores antigas em ferimentos 
+de guerra. 
+
+Soldados e guardas ficam 
+com paciência reduzida. 
+Reuniões de salão são mais 
+curtas e ríspidas. 
+
+Pressão Mágica de 
+Cristais 
+
+Ar saturado de carga de 
+mana vinda de mineradoras 
+próximas. Sensação de 
+mormaço elétrico. 
+
+Magos ficam hiperativos ou 
+com dores de cabeça. 
+Dificulta a ocultação de 
+auras mágicas discretas. 
+
+Insônia / Stress do 
+Protagonista 
+
+Lembranças do assassinato 
+da mãe e do horror das 
+trincheiras assombram o 
+sono de Diablo. 
+
+Mantém o disfarce com 
+maior esforço mental. 
+Requer maior controle para 
+não demonstrar orelhas ou 
+olhares gélidos. 
+
+ 
+
+SEÇÃO 8: ROTEIRO COMPLETO DO PRÓLOGO 
+NARRATIVO 
+O jogo começa formalmente com o retorno de Diablo da linha de frente nas trincheiras contra a 
+Aliança Dinamarquesa. O Mestre deve ler e executar a estrutura abaixo: 
+
+Cena Inicial: A Sala do Trono de Obsidiana 
+
+"O chão de obsidiana polida reflete as luzes pálidas das lâmpadas a vapor que percorrem as 
+
+
+
+paredes da Castelania Capital de Gremort. O ar é pesado, com cheiro de graxa de máquina, 
+incenso e a névoa fria da noite que se aproxima. Diante de você, elevado em uma plataforma 
+de sete degraus de aço, senta-se o Imperador. Com 2.345 anos de idade, seus olhos azuis 
+cortantes – exatamente iguais aos seus – observam cada microexpressão da sua face. Você 
+está com 16 anos, veste seu uniforme militar manchado pela fuligem dos campos de batalha 
+onde cumpriu seus 4 anos obrigatórios de serviço." 
+
+O Diálogo e Reivindicação de Diablo 
+
+Diablo aproxima-se e, em audiência privada com seu pai, reporta que completou seu dever 
+militar e atingiu o Nível 4 (ocultando que já está à beira do Nível 5). Ele cobra formalmente a 
+recompensa prometida: 
+
+1.​ Inclusão Oficial na Linha de Sucessão: Ser formalmente reconhecido como o 12º na 
+linha sucessória ao Trono do Império Gremort. 
+
+2.​ Ajuste de Mesada Imperial: Elevação de seu estipêndio mensal de 5.000 para 20.000 
+ouros continentais por mês, corrigindo o valor que lhe era de direito desde a infância. 
+
+Regras de Execução para o Mestre e Passe da Palavra 
+
+●​ O Mestre narrará a resposta gélida e perspicaz do Imperador, que testará a determinação 
+de Diablo. 
+
+●​ O Imperador concordará com os termos, mas imporá uma condição oculta que forçará 
+Diablo a usar seu disfarce com maestria frente à corte no dia seguinte. 
+
+●​ Comando final para o jogador: "Diablo, o Imperador aguarda a sua postura na Sala do 
+Trono. Como você se posiciona, qual o tom da sua voz e quais são suas primeiras 
+palavras para o homem mais poderoso do mundo?" 
+
+
+	RPG – Imperiosos em Guerra: O Codex Definitivo do Mestre e Jogador 
+	SEÇÃO 1: VISÃO GERAL, ATMOSFERA E PILARES DO MUNDO 
+	Tabela 1.1: Matriz de Aspectos Globais 
+
+	SEÇÃO 2: A GEOGRAFIA MONUMENTAL E OS 9 CONTINENTES 
+	Tabela 2.1: Escalas das Nações e Arquipélagos 
+	Tabela 2.2: Detalhamento Geopolítico dos 9 Continentes 
+
+	SEÇÃO 3: O IMPÉRIO GREMORT E A ALIANÇA DINAMARQUESA 
+	A Aliança Dinamarquesa 
+	Estrutura Social e Distribuição de Riqueza em Gremort 
+	A Pirâmide da Nobreza de Gremort 
+	A Sucessão e o Conclave dos Doze 
+
+	SEÇÃO 4: RAÇAS, SISTEMA DE MAGIA E NÍVEIS 
+	Tabela 4.1: Biologia e Estatísticas Raciais 
+	Sistema de Aprendizado, Níveis e Traços de Genialidade 
+
+	SEÇÃO 5: OS PROTAGONISTAS – DIABLO E SUA NOIVA 
+	Diablo Gremort 
+	A Noiva de Diablo 
+
+	SEÇÃO 6: PSICOLOGIA, SENTIMENTOS E VIDA REAL 
+	SEÇÃO 7: MATRIZES TÁTICAS E COMANDOS PRÉ-PROGRAMADOS DO MESTRE 
+	Tabela 7.1: Reação do Mundo ao Disfarce de Diablo 
+	Tabela 7.2: Modificadores Fisiológicos e Climáticos Diários 
+
+	SEÇÃO 8: ROTEIRO COMPLETO DO PRÓLOGO NARRATIVO 
+	Cena Inicial: A Sala do Trono de Obsidiana 
+	O Diálogo e Reivindicação de Diablo 
+	Regras de Execução para o Mestre e Passe da Palavra 
+
+
