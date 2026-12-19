@@ -49,6 +49,7 @@ const API_URL = "https://imperios-em-guerra.ederaugusto988.workers.dev";
 
 const CHAVE_ACOES = "imperiosos_em_guerra_acoes";
 const CHAVE_DIALOGOS = "imperiosos_em_guerra_dialogos";
+const CHAVE_NARRATIVA = "imperiosos_em_guerra_narrativa";
 
 let arquivosCarregados = [];
 let arquivosComErro = [];
@@ -66,6 +67,10 @@ const botaoEnviar = document.getElementById("btn-enviar");
 const botaoPersonagem = document.getElementById("btn-personagem");
 const botaoCronicas = document.getElementById("btn-cronicas");
 const statusAcao = document.getElementById("status-acao");
+
+const narrativaInicial = narrativa
+    ? narrativa.innerHTML
+    : "";
 
 /* =====================================================
    AUTENTICAÇÃO
@@ -181,6 +186,141 @@ let mensagens = carregarDados(CHAVE_DIALOGOS);
 function mostrarStatus(mensagem) {
     if (statusAcao) {
         statusAcao.textContent = mensagem;
+    }
+}
+
+/* =====================================================
+   NARRATIVA CENTRAL DO MESTRE
+   ===================================================== */
+
+/*
+ * A narrativa do Mestre fica separada dos diálogos.
+ *
+ * Ela aparece no centro da página e não é adicionada
+ * ao painel lateral de mensagens do jogador.
+ *
+ * O conteúdo é inserido usando textContent para evitar
+ * interpretar respostas da IA como código HTML.
+ */
+
+function salvarNarrativaLocal(texto, turno) {
+    try {
+        const registro = {
+            texto,
+            turno: turno ?? null,
+            data: new Date().toISOString()
+        };
+
+        localStorage.setItem(
+            CHAVE_NARRATIVA,
+            JSON.stringify(registro)
+        );
+
+    } catch (erro) {
+        console.error(
+            "Erro ao salvar narrativa local:",
+            erro
+        );
+    }
+}
+
+function carregarNarrativaLocal() {
+    try {
+        const dados = localStorage.getItem(
+            CHAVE_NARRATIVA
+        );
+
+        if (!dados) return null;
+
+        const registro = JSON.parse(dados);
+
+        if (
+            !registro ||
+            typeof registro.texto !== "string"
+        ) {
+            return null;
+        }
+
+        return registro;
+
+    } catch (erro) {
+        console.error(
+            "Erro ao recuperar narrativa local:",
+            erro
+        );
+
+        return null;
+    }
+}
+
+function atualizarNarrativa(texto, turno = null) {
+    if (!narrativa) return;
+
+    narrativa.innerHTML = "";
+
+    if (
+        typeof texto !== "string" ||
+        !texto.trim()
+    ) {
+        narrativa.innerHTML = narrativaInicial;
+        return;
+    }
+
+    const titulo = document.createElement("h3");
+
+    titulo.textContent = turno
+        ? "Resposta do Mestre — Turno " + turno
+        : "Narrativa do Mestre";
+
+    const conteudo = document.createElement("p");
+
+    conteudo.textContent = texto;
+    conteudo.style.whiteSpace = "pre-wrap";
+    conteudo.style.lineHeight = "1.9";
+
+    narrativa.appendChild(titulo);
+    narrativa.appendChild(conteudo);
+
+    narrativa.scrollTop = 0;
+}
+
+function recuperarNarrativaLocal() {
+    const registro = carregarNarrativaLocal();
+
+    if (registro) {
+        atualizarNarrativa(
+            registro.texto,
+            registro.turno
+        );
+
+        return;
+    }
+
+    /*
+     * Compatibilidade com versões anteriores:
+     * procura a última resposta do Mestre que tenha
+     * sido armazenada junto com os diálogos antigos.
+     */
+
+    const ultimaResposta = mensagens
+        .slice()
+        .reverse()
+        .find(item =>
+            item.tipo !== "jogador" &&
+            typeof item.texto === "string" &&
+            item.texto.trim()
+        );
+
+    if (ultimaResposta) {
+        atualizarNarrativa(
+            ultimaResposta.texto,
+            ultimaResposta.turno
+        );
+
+        salvarNarrativaLocal(
+            ultimaResposta.texto,
+            ultimaResposta.turno
+        );
     }
 }
 
@@ -354,29 +494,40 @@ function criarMensagem(tipo, autor, texto, data) {
    ATUALIZAÇÃO DOS DIÁLOGOS
    ===================================================== */
 
+/*
+ * O painel lateral agora mostra exclusivamente
+ * as mensagens enviadas pelo jogador.
+ *
+ * As respostas do Mestre ficam na narrativa central.
+ */
+
 function atualizarDialogos() {
     if (!dialogos) return;
 
     dialogos.innerHTML = "";
 
-    if (mensagens.length === 0) {
+    const mensagensJogador = mensagens.filter(
+        item => item.tipo === "jogador"
+    );
+
+    if (mensagensJogador.length === 0) {
         const aviso = document.createElement("p");
 
         aviso.className = "mensagem-sistema";
 
         aviso.textContent =
-            "O Mestre está aguardando o início da interação.";
+            "Suas ações e falas aparecerão aqui.";
 
         dialogos.appendChild(aviso);
 
         return;
     }
 
-    mensagens.forEach(item => {
+    mensagensJogador.forEach(item => {
         dialogos.appendChild(
             criarMensagem(
-                item.tipo,
-                item.autor,
+                "jogador",
+                item.autor || "Diablo Gremort",
                 item.texto,
                 item.data
             )
@@ -411,6 +562,8 @@ function registrarMensagemJogador(texto, turno) {
 
     salvarDados(CHAVE_ACOES, acoes);
     salvarDados(CHAVE_DIALOGOS, mensagens);
+
+    atualizarDialogos();
 }
 
 function registrarRespostaMestre(texto, turno) {
@@ -421,15 +574,14 @@ function registrarRespostaMestre(texto, turno) {
         return;
     }
 
-    mensagens.push({
-        tipo: "sistema",
-        autor: "Mestre",
-        texto,
-        data: new Date().toISOString(),
-        turno
-    });
+    /*
+     * A resposta do Mestre não é adicionada
+     * à lista de diálogos do jogador.
+     */
 
-    salvarDados(CHAVE_DIALOGOS, mensagens);
+    atualizarNarrativa(texto, turno);
+
+    salvarNarrativaLocal(texto, turno);
 }
 
 /* =====================================================
@@ -495,8 +647,6 @@ async function enviarAcao() {
             );
         }
 
-        atualizarDialogos();
-
         campoAcao.value = "";
 
         if (resultado.master_text) {
@@ -532,8 +682,6 @@ async function enviarAcao() {
                 texto,
                 erro.data.turn_number
             );
-
-            atualizarDialogos();
 
             campoAcao.value = "";
 
@@ -572,26 +720,6 @@ async function enviarAcao() {
    RECUPERAÇÃO DE UM INTERVALO DO HISTÓRICO
    ===================================================== */
 
-/*
- * O Worker limita cada consulta de mensagens a 5.000.
- *
- * Quando uma consulta retorna exatamente 5.000,
- * não sabemos se esse é o total verdadeiro ou se
- * existem mensagens adicionais que foram cortadas.
- *
- * Por segurança:
- *
- * 1. Dividimos o intervalo de turnos pela metade.
- * 2. Consultamos cada metade separadamente.
- * 3. Se restar apenas um turno, usamos /api/turn/{n}.
- *
- * A rota individual recupera todas as mensagens
- * daquele turno sem o limite de 5.000.
- *
- * Assim, não dependemos de uma paginação que o Worker
- * ainda não implementa.
- */
-
 async function buscarMensagensIntervalo(inicio, fim) {
     const dados = await requisicaoAPI(
         "/api/messages?from=" +
@@ -602,19 +730,9 @@ async function buscarMensagensIntervalo(inicio, fim) {
         ? dados.messages
         : [];
 
-    /*
-     * Menos de 5.000 significa que a consulta
-     * não atingiu o limite máximo do Worker.
-     */
-
     if (lista.length < 5000) {
         return lista;
     }
-
-    /*
-     * Se houver mais de um turno no intervalo,
-     * dividimos a consulta em duas partes.
-     */
 
     if (inicio < fim) {
         const meio = Math.floor(
@@ -638,11 +756,6 @@ async function buscarMensagensIntervalo(inicio, fim) {
             ...segundaParte
         ];
     }
-
-    /*
-     * Se apenas um turno atingir 5.000 mensagens,
-     * buscamos esse turno pela rota individual.
-     */
 
     const turnoCompleto = await requisicaoAPI(
         "/api/turn/" + inicio
@@ -688,14 +801,10 @@ async function carregarHistoricoServidor() {
                 ? Number(lista.turns[0].turn_number)
                 : 0;
 
-        if (!Number.isSafeInteger(ultimoTurno) ||
-            ultimoTurno <= 0) {
-
-            /*
-             * Se o banco ainda estiver vazio,
-             * preservamos os registros locais antigos.
-             */
-
+        if (
+            !Number.isSafeInteger(ultimoTurno) ||
+            ultimoTurno <= 0
+        ) {
             atualizarDialogos();
 
             mostrarStatus(
@@ -705,19 +814,7 @@ async function carregarHistoricoServidor() {
             return;
         }
 
-        /*
-         * O histórico é montado temporariamente.
-         * Não alteramos as mensagens locais até
-         * todas as consultas terminarem com sucesso.
-         */
-
         const mensagensServidor = [];
-
-        /*
-         * O Worker aceita intervalos de até 1.000 turnos.
-         * A função buscarMensagensIntervalo divide
-         * automaticamente intervalos muito grandes.
-         */
 
         for (
             let inicio = 1;
@@ -737,11 +834,6 @@ async function carregarHistoricoServidor() {
             mensagensServidor.push(...lote);
         }
 
-        /*
-         * Ordena por turno e sequência.
-         * Isso preserva a ordem original das falas.
-         */
-
         mensagensServidor.sort((a, b) => {
             const turnoA = Number(a.turn_number);
             const turnoB = Number(b.turn_number);
@@ -751,15 +843,10 @@ async function carregarHistoricoServidor() {
             }
 
             return (
-                Number(a.sequence_number) -
-                Number(b.sequence_number)
+                Number(a.sequence_number || 0) -
+                Number(b.sequence_number || 0)
             );
         });
-
-        /*
-         * Converte as mensagens recebidas
-         * para o formato utilizado pela interface.
-         */
 
         const novasMensagens = mensagensServidor.map(item => ({
             tipo: item.speaker === "player"
@@ -784,8 +871,22 @@ async function carregarHistoricoServidor() {
             }));
 
         /*
-         * Só substituímos os dados locais depois
-         * de recuperar todos os intervalos.
+         * Localiza a resposta mais recente do Mestre.
+         * Ela será apresentada na área central.
+         */
+
+        const ultimaRespostaMestre = novasMensagens
+            .slice()
+            .reverse()
+            .find(item =>
+                item.tipo === "sistema" &&
+                typeof item.texto === "string" &&
+                item.texto.trim()
+            );
+
+        /*
+         * Substituímos os dados locais somente depois
+         * que o histórico inteiro foi recuperado.
          */
 
         mensagens = novasMensagens;
@@ -795,6 +896,18 @@ async function carregarHistoricoServidor() {
         salvarDados(CHAVE_DIALOGOS, mensagens);
 
         atualizarDialogos();
+
+        if (ultimaRespostaMestre) {
+            atualizarNarrativa(
+                ultimaRespostaMestre.texto,
+                ultimaRespostaMestre.turno
+            );
+
+            salvarNarrativaLocal(
+                ultimaRespostaMestre.texto,
+                ultimaRespostaMestre.turno
+            );
+        }
 
         mostrarStatus(
             "Histórico recuperado: " +
@@ -809,12 +922,6 @@ async function carregarHistoricoServidor() {
             "Falha ao recuperar histórico do D1:",
             erro
         );
-
-        /*
-         * Como as mensagens locais só são substituídas
-         * após a recuperação completa, uma falha não
-         * apaga o histórico que já estava no navegador.
-         */
 
         atualizarDialogos();
 
@@ -1125,6 +1232,13 @@ if (campoAcao) {
    INICIALIZAÇÃO
    ===================================================== */
 
+/*
+ * Primeiro recuperamos o que já existe no navegador.
+ * Depois, se houver sessão autenticada, buscamos
+ * a versão permanente armazenada no servidor.
+ */
+
+recuperarNarrativaLocal();
 atualizarDialogos();
 
 carregarMundo();
@@ -1136,8 +1250,25 @@ window.addEventListener(
     }
 );
 
+/*
+ * Também verifica se o jogador já está autenticado
+ * quando a página é carregada.
+ */
+
+if (obterTokenAcesso()) {
+    carregarHistoricoServidor();
+}
+
 console.log(
     "Imperiosos em Guerra: interface inicializada."
+);
+
+console.log(
+    "Narrativa do Mestre: área central."
+);
+
+console.log(
+    "Ações do jogador: painel lateral."
 );
 
 console.log(
