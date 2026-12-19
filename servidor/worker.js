@@ -292,7 +292,6 @@ async function campaignId(db) {
 /*
  * Carrega os arquivos JSON do universo.
  *
- * Importante:
  * - Não corta arquivos no meio.
  * - Não entrega JSON parcialmente inválido à IA.
  * - Prioriza regras e dados fundamentais.
@@ -573,65 +572,21 @@ ${historyText}
 }
 
 /*
- * Gera a resposta do Mestre.
+ * Converte erros em informações legíveis para os logs.
  */
-async function generateMasterText(
-  env,
-  cid,
-  turnNumber,
-  playerText
-) {
-  if (
-    !env.AI ||
-    typeof env.AI.run !== "function"
-  ) {
-    throw new Error(
-      "A conexão Workers AI não está configurada no servidor."
-    );
-  }
+function describeError(error) {
+  return {
+    name: error?.name || "Error",
+    message: error?.message || String(error),
+    stack: error?.stack || null
+  };
+}
 
-  const [worldData, history] = await Promise.all([
-    loadWorldData(),
-    getRecentHistory(env.DB, cid, turnNumber)
-  ]);
-
-  let result;
-
-  try {
-    result = await env.AI.run(AI_MODEL, {
-      messages: [
-        {
-          role: "system",
-          content: buildSystemPrompt(worldData, history)
-        },
-        {
-          role: "user",
-          content:
-            "Ação ou fala atual do jogador, no turno " +
-            turnNumber +
-            ":\n" +
-            playerText
-        }
-      ],
-      max_completion_tokens: MAX_OUTPUT_TOKENS,
-      temperature: 0.8
-    });
-  } catch (error) {
-    console.error(
-      "ERRO ORIGINAL DO WORKERS AI:",
-      {
-        name: error?.name || "Error",
-        message: error?.message || String(error),
-        stack: error?.stack || null
-      }
-    );
-
-    throw new Error(
-      "Falha no Workers AI: " +
-      (error?.message || String(error))
-    );
-  }
-
+/*
+ * Extrai o texto da resposta da IA.
+ * Aceita os formatos de resposta usados pelo Workers AI.
+ */
+function extractAIText(result) {
   let text = result?.response;
 
   if (
@@ -651,29 +606,184 @@ async function generateMasterText(
       .join("");
   }
 
+  return typeof text === "string" ? text.trim() : "";
+}
+
+/*
+ * Testa somente a conexão com o modelo.
+ *
+ * Não consulta nem grava dados da campanha.
+ * Não cria turnos nem mensagens no D1.
+ */
+async function testAI(env) {
   if (
-    typeof text !== "string" ||
-    !text.trim()
+    !env.AI ||
+    typeof env.AI.run !== "function"
   ) {
+    return response({
+      success: false,
+      diagnostic: "ai_binding_missing",
+      message: "O binding AI não está disponível no Worker."
+    }, 503);
+  }
+
+  try {
+    const result = await env.AI.run(AI_MODEL, {
+      messages: [
+        {
+          role: "system",
+          content: "Responda somente em português brasileiro."
+        },
+        {
+          role: "user",
+          content: "Escreva exatamente: TESTE DO MESTRE OK"
+        }
+      ],
+      max_completion_tokens: 80,
+      temperature: 0
+    });
+
+    const text = extractAIText(result);
+
+    if (!text) {
+      console.error("DIAGNÓSTICO IA: resposta sem texto", {
+        model: AI_MODEL,
+        result_keys: result && typeof result === "object"
+          ? Object.keys(result)
+          : [],
+        choices_count: result?.choices?.length || 0,
+        response_type: typeof result?.response
+      });
+
+      return response({
+        success: false,
+        diagnostic: "empty_ai_response",
+        message: "A Cloudflare AI respondeu, mas não retornou texto no formato esperado.",
+        model: AI_MODEL,
+        result_keys: result && typeof result === "object"
+          ? Object.keys(result)
+          : [],
+        choices_count: result?.choices?.length || 0,
+        response_type: typeof result?.response
+      }, 502);
+    }
+
+    return response({
+      success: true,
+      diagnostic: "ai_connection_ok",
+      model: AI_MODEL,
+      test_response: text
+    });
+  } catch (error) {
+    const details = describeError(error);
+
+    console.error("DIAGNÓSTICO IA: falha na chamada", {
+      model: AI_MODEL,
+      ...details
+    });
+
+    return response({
+      success: false,
+      diagnostic: "ai_call_failed",
+      model: AI_MODEL,
+      error: details.message,
+      error_name: details.name
+    }, 502);
+  }
+}
+
+/*
+ * Gera a resposta do Mestre.
+ *
+ * Agora o tratamento de erros envolve também o carregamento
+ * dos arquivos do mundo e do histórico, não somente a chamada
+ * ao modelo de inteligência artificial.
+ */
+async function generateMasterText(
+  env,
+  cid,
+  turnNumber,
+  playerText
+) {
+  try {
+    if (
+      !env.AI ||
+      typeof env.AI.run !== "function"
+    ) {
+      throw new Error(
+        "A conexão Workers AI não está configurada no servidor."
+      );
+    }
+
+    const [worldData, history] = await Promise.all([
+      loadWorldData(),
+      getRecentHistory(env.DB, cid, turnNumber)
+    ]);
+
+    const systemPrompt = buildSystemPrompt(worldData, history);
+
+    const result = await env.AI.run(AI_MODEL, {
+      messages: [
+        {
+          role: "system",
+          content: systemPrompt
+        },
+        {
+          role: "user",
+          content:
+            "Ação ou fala atual do jogador, no turno " +
+            turnNumber +
+            ":\n" +
+            playerText
+        }
+      ],
+      max_completion_tokens: MAX_OUTPUT_TOKENS,
+      temperature: 0.8
+    });
+
+    const text = extractAIText(result);
+
+    if (!text) {
+      console.error(
+        "RESPOSTA INVÁLIDA DO WORKERS AI:",
+        {
+          model: AI_MODEL,
+          result_keys: result && typeof result === "object"
+            ? Object.keys(result)
+            : [],
+          choices_count: result?.choices?.length || 0,
+          response_type: typeof result?.response
+        }
+      );
+
+      throw new Error(
+        "A IA não retornou um texto válido. Verifique o formato da resposta nos logs."
+      );
+    }
+
+    if (text.length > MAX_MASTER_TEXT) {
+      throw new Error(
+        "A resposta do Mestre ultrapassou o limite permitido."
+      );
+    }
+
+    return text;
+  } catch (error) {
+    const details = describeError(error);
+
     console.error(
-      "RESPOSTA INVÁLIDA DO WORKERS AI:",
-      result
+      "ERRO DETALHADO NA GERAÇÃO DO MESTRE:",
+      {
+        turn_number: turnNumber,
+        model: AI_MODEL,
+        ...details
+      }
     );
 
     throw new Error(
-      "A IA não retornou um texto válido."
+      "Falha na geração do Mestre: " + details.message
     );
   }
-
-  text = text.trim();
-
-  if (text.length > MAX_MASTER_TEXT) {
-    throw new Error(
-      "A resposta do Mestre ultrapassou o limite permitido."
-    );
-  }
-
-  return text;
 }
 
 /*
@@ -1210,9 +1320,22 @@ export default {
           online: true,
           campaign: CAMPAIGN,
           total_turns: count?.total || 0,
-          ai: env.AI ? "connected" : "not_configured",
+          ai: env.AI && typeof env.AI.run === "function"
+            ? "connected"
+            : "not_configured",
           model: AI_MODEL
         });
+      }
+
+      /*
+       * Teste isolado da IA.
+       * Não cria turno, não salva mensagem e não altera a campanha.
+       */
+      if (
+        path === "/api/ai-test" &&
+        request.method === "POST"
+      ) {
+        return await testAI(env);
       }
 
       /*
