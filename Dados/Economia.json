@@ -1,10 +1,8 @@
-
 {
   "projeto": "Imperiosos em Guerra",
   "arquivo": "Economia.json",
-  "versao": "1.1",
+  "versao": "1.2",
   "status": "canonico",
-
   "moeda": {
     "nome": "Ouro Continental",
     "sigla": "OC",
@@ -16,7 +14,6 @@
       "Diferenças regionais de preços devem ser estabelecidas durante a campanha."
     ]
   },
-
   "distribuicao_de_riqueza": {
     "familia_imperial": {
       "porcentagem": 25
@@ -30,7 +27,6 @@
     "observacao": "Distribuição apresentada pelo Codex. Não representa necessariamente a renda individual de cada habitante.",
     "total_percentual": 100
   },
-
   "principais_setores": [
     "Indústria",
     "Ferrovias",
@@ -39,7 +35,6 @@
     "Comércio",
     "Produção militar"
   ],
-
   "recursos_importantes": [
     "Cristais de mana",
     "Carvão",
@@ -48,7 +43,6 @@
     "Matérias-primas",
     "Combustíveis"
   ],
-
   "principios_economicos": [
     "Recursos possuem disponibilidade limitada.",
     "Guerras podem prejudicar rotas comerciais e produção.",
@@ -61,7 +55,6 @@
     "Crises econômicas podem produzir consequências políticas e sociais.",
     "Não presumir que todos os territórios utilizam os mesmos preços e condições comerciais."
   ],
-
   "personagem": {
     "nome": "Diablo Gremort",
     "estipendio_mensal_pretendido": 20000,
@@ -75,7 +68,6 @@
       "saldo_atual": "Não documentado neste arquivo"
     }
   },
-
   "informacoes_pendentes": [
     "Preços de alimentos",
     "Salários de trabalhadores",
@@ -90,7 +82,6 @@
     "Tributação da nobreza",
     "Diferenças de poder de compra entre regiões"
   ],
-
   "regras_para_o_mestre": [
     "Não inventar preços como se fossem valores oficiais.",
     "Manter coerência entre riqueza, posição social e poder econômico.",
@@ -102,5 +93,18 @@
     "Registrar a origem e o destino de transações importantes.",
     "Considerar o tempo necessário para pagamentos, transferências e negociações.",
     "Não presumir que riqueza significa disponibilidade imediata de dinheiro."
-  ]
+  ],
+  "fonte_codex": {
+    "documento": "RPG - Imperiosos em Guerra: O Codex Definitivo do Mestre e Jogador",
+    "secoes": [
+      "Seção 1",
+      "Seção 3"
+    ]
+  },
+  "salarios_de_referencia": {
+    "salario_minimo_civil_por_dia": 10,
+    "salario_militar_basico_por_dia": 12,
+    "moeda": "Ouro Continental",
+    "observacao": "Valores de referência do Codex; não presumir salários individuais fora dessas categorias."
+  }
 }
