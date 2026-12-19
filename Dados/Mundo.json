@@ -1,7 +1,7 @@
 {
   "projeto": "Imperiosos em Guerra",
   "arquivo": "Mundo.json",
-  "versao": "1.1",
+  "versao": "1.2",
   "status": "canonico",
   "principios": {
     "autoridade": "O códice original da campanha é a autoridade canônica principal.",
@@ -20,7 +20,23 @@
     "ducados_cidades_e_pequenos_estados": 329,
     "superficie_terrestre_km2": 24143500000,
     "proporcao_oceanos_para_terra": 2,
-    "populacao_aproximada": 17865961806
+    "populacao_aproximada": 17865961806,
+    "ilhas": {
+      "pequenas": {
+        "quantidade": 7000,
+        "area_de_referencia_km2": 500
+      },
+      "medias": {
+        "quantidade": 5000,
+        "area_de_referencia_km2": 1000
+      },
+      "grandes": {
+        "quantidade": 3000,
+        "area_de_referencia_km2": 5000
+      },
+      "observacao": "Quantidades e áreas mínimas de referência conforme a tabela geográfica do Codex."
+    },
+    "observacao": "O Codex apresenta 18 impérios, 274 países, 329 ducados/cidades independentes, 15 arquipélagos marítimos, 7 arquipélagos flutuantes e população global de 17.865.961.806 habitantes."
   },
   "continentes": [
     {
@@ -164,5 +180,13 @@
     "Localização dos arquipélagos",
     "Climas e biomas detalhados",
     "Rotas comerciais"
-  ]
+  ],
+  "fonte_codex": {
+    "documento": "RPG - Imperiosos em Guerra: O Codex Definitivo do Mestre e Jogador",
+    "secoes": [
+      "Seção 1",
+      "Seção 2"
+    ],
+    "regra": "Os números e fatos abaixo reproduzem o Codex. Detalhes não especificados permanecem desconhecidos."
+  }
 }
