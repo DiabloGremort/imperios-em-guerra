@@ -1,11 +1,9 @@
-
 {
   "projeto": "Imperiosos em Guerra",
   "arquivo": "Magia.json",
-  "versao": "1.1",
+  "versao": "1.2",
   "status": "canonico",
   "descricao": "Sistema de magia do universo Imperiosos em Guerra.",
-
   "principios": {
     "magia_tem_custo": true,
     "magia_tem_limites": true,
@@ -17,7 +15,6 @@
     "conhecimento_nao_significa_dominio": true,
     "nivel_magico_nao_garante_vitoria": true
   },
-
   "categorias": {
     "elemental": {
       "descricao": "Magias relacionadas aos elementos naturais.",
@@ -32,7 +29,6 @@
       "detalhes": "Efeitos e limitações específicos ainda precisam ser documentados."
     }
   },
-
   "regras_de_uso": {
     "custo": "Toda magia possui algum custo, que deve ser coerente com seu poder e complexidade.",
     "tempo": "A execução pode exigir tempo, concentração ou preparação.",
@@ -44,11 +40,10 @@
     "conhecimento": "Um personagem não pode utilizar automaticamente uma habilidade que não aprendeu ou não domina.",
     "limites": "Nenhuma habilidade deve ser considerada ilimitada sem uma regra canônica que estabeleça isso."
   },
-
   "progressao": {
     "nivel_minimo": 1,
     "nivel_maximo": 10,
-    "regra_de_aprendizado": "O tempo necessário para aprender dobra a cada nível.",
+    "regra_de_aprendizado": "O tempo necessário para avançar de nível dobra a cada etapa. O Codex também define os tempos e categorias de talento registrados em progressao.niveis_de_talento.",
     "livros": {
       "limite_pratico": 6,
       "descricao": "Livros podem ensinar habilidades práticas até o nível 6.",
@@ -67,9 +62,32 @@
       "Exigências específicas de cada nível",
       "Diferenças de talento entre indivíduos",
       "Critérios de domínio completo"
-    ]
+    ],
+    "niveis_de_talento": {
+      "pessoa_normal": {
+        "tempo_aproximado_para_nivel_1_anos": 10,
+        "progressao": "A maioria raramente ultrapassa o nível 1 sem recursos educacionais nobres; militares treinados podem chegar ao nível 3."
+      },
+      "genio": {
+        "tempo_aproximado_para_nivel_1_anos": 8,
+        "expectativa_de_vida": "Aproximadamente o dobro da expectativa normal de sua raça."
+      },
+      "genio_dos_genios": {
+        "tempo_aproximado_para_nivel_1_anos": 2,
+        "expectativa_de_vida": "Aproximadamente cinco vezes a expectativa normal da raça.",
+        "mana": "Reservas imensas.",
+        "distribuicao": "50 indivíduos vivos no mundo; 3 em Gremort, incluindo a noiva de Diablo."
+      },
+      "genio_entre_os_genios": {
+        "tempo_aproximado_para_nivel_1_meses": 2,
+        "velocidade_relativa": "12 vezes mais rápido que um Gênio dos Gênios.",
+        "quantidade": "Apenas um indivíduo vivo no mundo: Diablo Gremort.",
+        "tempo_aproximado_ate_nivel_10_anos": 171,
+        "mana": "Infinita, conforme o Codex.",
+        "longevidade": "Pode viver indefinidamente caso domine magias de sustentação corporal."
+      }
+    }
   },
-
   "cristais_de_mana": {
     "existem": true,
     "importancia": [
@@ -85,15 +103,14 @@
       "armazenamento",
       "riscos"
     ],
-    "regra": "Não estabelecer propriedades, valores ou capacidades específicas dos cristais sem documentação ou descoberta durante a campanha."
+    "regra": "Não estabelecer propriedades, valores ou capacidades específicas dos cristais sem documentação ou descoberta durante a campanha. O excesso de mana também é descrito no Codex como toxina acumulativa para elfos."
   },
-
   "protagonista": {
     "nome": "Diablo Gremort",
     "nivel_conhecido": 4,
     "proximo_nivel": 5,
     "progresso": "Aproximando-se do nível 5",
-    "talento": "Gênio dos Gênios",
+    "talento": "Gênio entre os Gênios",
     "talento_unico": true,
     "segredo": true,
     "pessoas_que_conhecem_o_segredo": [
@@ -101,9 +118,9 @@
       "Imperador Gremort",
       "Elizabeth"
     ],
-    "regra_de_conhecimento": "Nenhum outro personagem deve conhecer o verdadeiro talento ou progresso mágico de Diablo sem descobrir essas informações durante a campanha."
+    "regra_de_conhecimento": "Nenhum outro personagem deve conhecer o verdadeiro talento ou progresso mágico de Diablo sem descobrir essas informações durante a campanha.",
+    "descricao_codex": "Único indivíduo vivo nesse patamar; aprende 12 vezes mais rápido que um Gênio dos Gênios, alcança o nível 1 em cerca de dois meses e possui mana infinita."
   },
-
   "regras_para_o_mestre": [
     "Não permitir que personagens usem magia sem respeitar seus conhecimentos.",
     "Não criar habilidades ilimitadas.",
@@ -117,7 +134,6 @@
     "Não conceder habilidades ao protagonista sem que tenham sido aprendidas ou estabelecidas.",
     "Não modificar retroativamente os níveis mágicos dos personagens sem justificativa canônica."
   ],
-
   "informacoes_pendentes": [
     "Tipos específicos de magia elemental",
     "Subcategorias de magia sobrenatural",
@@ -127,5 +143,16 @@
     "Tempo de aprendizado por nível",
     "Limites individuais de mana",
     "Funcionamento detalhado dos cristais"
-  ]
+  ],
+  "fonte_codex": {
+    "documento": "RPG - Imperiosos em Guerra: O Codex Definitivo do Mestre e Jogador",
+    "secao": "Seção 4 — Sistema de aprendizado, níveis e traços de genialidade"
+  },
+  "noiva": {
+    "nome": "Elizabeth",
+    "idade": 16,
+    "talento": "Gênio dos Gênios",
+    "quantidade_de_pessoas_com_esse_talento_em_gremort": 3,
+    "observacao": "O Codex identifica a noiva de Diablo como uma das três pessoas com esse traço em Gremort; seu nível é descrito como equivalente a dez anos de treino rigoroso."
+  }
 }
