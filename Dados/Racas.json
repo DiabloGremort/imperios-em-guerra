@@ -1,13 +1,11 @@
-
 {
   "arquivo": "Racas.json",
-  "versao": "1.1",
+  "versao": "1.2",
   "status": "canonico",
-
   "regras_gerais": {
     "total_de_racas": 3,
     "principio": "Todas as raças possuem diversidade individual, cultural e social.",
-    "observacao": "Não tratar uma raça inteira como se todos os seus integrantes tivessem a mesma personalidade, capacidade, comportamento ou posição social.",
+    "observacao": "Não tratar uma raça inteira como se todos os seus integrantes tivessem a mesma personalidade, capacidade, comportamento ou posição social. Idades e características biológicas específicas foram transcritas do Codex; não extrapolar além do que está documentado.",
     "proporcoes_gremort": {
       "humanos": "55%",
       "elfos": "10%",
@@ -15,14 +13,15 @@
       "total": "100%"
     }
   },
-
   "racas": [
     {
       "nome": "Humanos",
       "proporcao_em_gremort": "55%",
       "caracteristicas_confirmadas": [
         "Possuem grande diversidade cultural.",
-        "Estão presentes em diferentes posições sociais."
+        "Estão presentes em diferentes posições sociais.",
+        "Altamente adaptáveis e populosos.",
+        "Formam a base da mão de obra industrial e da infantaria militar."
       ],
       "detalhes_pendentes": [
         "Expectativa de vida",
@@ -30,7 +29,17 @@
         "Diferenças regionais",
         "Maturidade biológica e social",
         "Relação com a mana"
-      ]
+      ],
+      "biologia": {
+        "idade_adulta_anos": 18,
+        "idade_maxima_biologica_anos": 130,
+        "idade_de_casamento_anos": 18,
+        "idade_de_noivado_anos": 12,
+        "caracteristicas_confirmadas": [
+          "Altamente adaptáveis e populosos.",
+          "Formam a base da mão de obra industrial e da infantaria militar."
+        ]
+      }
     },
     {
       "nome": "Elfos",
@@ -38,7 +47,10 @@
       "caracteristicas_confirmadas": [
         "Podem viver por milênios.",
         "Possuem relação importante com a mana.",
-        "O excesso de mana pode provocar consequências fatais."
+        "O excesso de mana pode provocar consequências fatais.",
+        "Podem viver por milênios, conforme a mana disponível.",
+        "O excesso de mana atua como toxina acumulativa e pode ser fatal.",
+        "O Codex descreve uma percepção social de beleza élfica e desenvolvimento muscular acelerado; isso é uma característica cultural/ficcional do texto, não uma medida de valor individual."
       ],
       "detalhes_pendentes": [
         "Idade de maturidade",
@@ -48,14 +60,28 @@
         "Limites de absorção de mana",
         "Consequências específicas da exposição excessiva à mana",
         "Diferenças individuais na capacidade mágica"
-      ]
+      ],
+      "biologia": {
+        "idade_adulta_anos": 10,
+        "idade_maxima_biologica": "Indeterminada; pode alcançar milênios conforme a mana disponível.",
+        "idade_de_casamento_anos": 20,
+        "idade_de_noivado_anos": 4,
+        "caracteristicas_confirmadas": [
+          "Podem viver por milênios, conforme a mana disponível.",
+          "O excesso de mana atua como toxina acumulativa e pode ser fatal.",
+          "O Codex descreve uma percepção social de beleza élfica e desenvolvimento muscular acelerado; isso é uma característica cultural/ficcional do texto, não uma medida de valor individual."
+        ]
+      }
     },
     {
       "nome": "Meio-bestas",
       "proporcao_em_gremort": "35%",
       "caracteristicas_confirmadas": [
         "Constituem uma das três raças existentes.",
-        "Possuem diversidade entre seus diferentes grupos."
+        "Possuem diversidade entre seus diferentes grupos.",
+        "Capacidades variam conforme a fusão animal.",
+        "Exemplos do Codex: leopardo associado à velocidade; gorila à força; águia à visão e precisão tática.",
+        "O Codex registra presença de meio-bestas em cargos de oficiais e generais."
       ],
       "detalhes_pendentes": [
         "Subgrupos existentes",
@@ -65,10 +91,20 @@
         "Relação com a magia",
         "Maturidade biológica e social",
         "Diferenças individuais entre subgrupos"
-      ]
+      ],
+      "biologia": {
+        "idade_adulta_anos": 16,
+        "idade_maxima_biologica_anos": 200,
+        "idade_de_casamento_anos": 16,
+        "idade_de_noivado_anos": 0,
+        "caracteristicas_confirmadas": [
+          "Capacidades variam conforme a fusão animal.",
+          "Exemplos do Codex: leopardo associado à velocidade; gorila à força; águia à visão e precisão tática.",
+          "O Codex registra presença de meio-bestas em cargos de oficiais e generais."
+        ]
+      }
     }
   ],
-
   "principios_de_convivencia": [
     "Não presumir que uma raça seja naturalmente superior às outras.",
     "Não atribuir personalidade coletiva a uma raça.",
@@ -79,7 +115,6 @@
     "A aparência de um personagem não deve determinar sua personalidade.",
     "Diferenças individuais devem ser consideradas na construção dos personagens."
   ],
-
   "regras_para_o_mestre": [
     "Não inventar características biológicas como fatos oficiais.",
     "Não confundir idade cronológica com maturidade.",
@@ -92,7 +127,6 @@
     "Não alterar características já estabelecidas sem justificativa canônica.",
     "Considerar a diversidade interna de cada raça na criação de NPCs."
   ],
-
   "informacoes_pendentes": [
     "Características detalhadas de cada raça",
     "Expectativa de vida",
@@ -104,5 +138,10 @@
     "Subgrupos dos meio-bestas",
     "Biologia e limites relacionados à mana",
     "Diferenças regionais e sociais"
-  ]
+  ],
+  "fonte_codex": {
+    "documento": "RPG - Imperiosos em Guerra: O Codex Definitivo do Mestre e Jogador",
+    "secao": "Seção 4 — Raças, sistema de magia e níveis",
+    "observacao": "As características abaixo são dados ficcionais do cenário; não determinam a personalidade ou o valor individual de personagens."
+  }
 }
