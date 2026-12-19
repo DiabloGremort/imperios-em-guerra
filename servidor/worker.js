@@ -1224,6 +1224,80 @@ function validTurnNumber(value) {
     : null;
 }
 
+  async function testCodex(env) {
+    try {
+      const worldData = await loadWorldData();
+      const expectedFiles = [
+        "Codex_original.txt",
+        "Regra_mestre.json",
+        "Personagens.json",
+        "Magia.json"
+      ];
+      const loadedFiles = WORLD_FILES.filter(name =>
+        worldData.includes("### " + name + "\n")
+      );
+      const missingFiles = expectedFiles.filter(name =>
+        !loadedFiles.includes(name)
+      );
+  
+      if (missingFiles.length) {
+        return response({
+          success: false,
+          diagnostic: "world_files_missing",
+          loaded_files: loadedFiles,
+          missing_required_files: missingFiles,
+          world_context_characters: worldData.length
+        }, 503);
+      }
+  
+      const result = await env.AI.run(AI_MODEL, {
+        messages: [
+          {
+            role: "system",
+            content:
+              "Você é um verificador de leitura de arquivos. Use exclusivamente os dados fornecidos. " +
+              "Identifique o talento excepcional de Diablo Gremort e a classificação de talento de Elizabeth. " +
+              "Responda exatamente neste formato: DIABLO: [classificação]; ELIZABETH: [classificação]. " +
+              "Não confunda as duas classificações.\n\n" +
+              "ARQUIVOS DO UNIVERSO:\n" + worldData
+          },
+          {
+            role: "user",
+            content: "Execute a verificação e retorne somente as duas classificações solicitadas."
+          }
+        ],
+        max_completion_tokens: 256,
+        temperature: 0,
+        chat_template_kwargs: {
+          enable_thinking: false
+        }
+      });
+  
+      const text = extractAIText(result);
+      const answerMatches =
+        /DIABLO:\s*Gênio entre os Gênios/i.test(text) &&
+        /ELIZABETH:\s*Gênio dos Gênios/i.test(text);
+  
+      return response({
+        success: Boolean(text) && answerMatches,
+        diagnostic: answerMatches
+          ? "codex_and_world_data_read_ok"
+          : "codex_read_check_inconclusive",
+        model: AI_MODEL,
+        loaded_files: loadedFiles,
+        world_context_characters: worldData.length,
+        test_response: text || null
+      }, answerMatches ? 200 : 502);
+    } catch (error) {
+      console.error("ERRO NO TESTE DO CODEX:", describeError(error));
+      return response({
+        success: false,
+        diagnostic: "codex_test_failed",
+        error: error?.message || String(error)
+      }, 502);
+    }
+  }
+  
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -1330,86 +1404,6 @@ export default {
       ) {
         return await testAI(env);
       }
-
-      /*
-
-/*
- * Diagnóstico do carregamento do Codex e dos dados.
- * Não consulta nem modifica o D1 e não cria turnos.
- */
-async function testCodex(env) {
-  try {
-    const worldData = await loadWorldData();
-    const expectedFiles = [
-      "Codex_original.txt",
-      "Regra_mestre.json",
-      "Personagens.json",
-      "Magia.json"
-    ];
-    const loadedFiles = WORLD_FILES.filter(name =>
-      worldData.includes("### " + name + "\n")
-    );
-    const missingFiles = expectedFiles.filter(name =>
-      !loadedFiles.includes(name)
-    );
-
-    if (missingFiles.length) {
-      return response({
-        success: false,
-        diagnostic: "world_files_missing",
-        loaded_files: loadedFiles,
-        missing_required_files: missingFiles,
-        world_context_characters: worldData.length
-      }, 503);
-    }
-
-    const result = await env.AI.run(AI_MODEL, {
-      messages: [
-        {
-          role: "system",
-          content:
-            "Você é um verificador de leitura de arquivos. Use exclusivamente os dados fornecidos. " +
-            "Identifique o talento excepcional de Diablo Gremort e a classificação de talento de Elizabeth. " +
-            "Responda exatamente neste formato: DIABLO: [classificação]; ELIZABETH: [classificação]. " +
-            "Não confunda as duas classificações.\n\n" +
-            "ARQUIVOS DO UNIVERSO:\n" + worldData
-        },
-        {
-          role: "user",
-          content: "Execute a verificação e retorne somente as duas classificações solicitadas."
-        }
-      ],
-      max_completion_tokens: 256,
-      temperature: 0,
-      chat_template_kwargs: {
-        enable_thinking: false
-      }
-    });
-
-    const text = extractAIText(result);
-    const answerMatches =
-      /DIABLO:\s*Gênio entre os Gênios/i.test(text) &&
-      /ELIZABETH:\s*Gênio dos Gênios/i.test(text);
-
-    return response({
-      success: Boolean(text) && answerMatches,
-      diagnostic: answerMatches
-        ? "codex_and_world_data_read_ok"
-        : "codex_read_check_inconclusive",
-      model: AI_MODEL,
-      loaded_files: loadedFiles,
-      world_context_characters: worldData.length,
-      test_response: text || null
-    }, answerMatches ? 200 : 502);
-  } catch (error) {
-    console.error("ERRO NO TESTE DO CODEX:", describeError(error));
-    return response({
-      success: false,
-      diagnostic: "codex_test_failed",
-      error: error?.message || String(error)
-    }, 502);
-  }
-}
 
       /*
        * Diagnóstico do Codex e dos dados do universo.
