@@ -522,7 +522,9 @@ AUTORIDADE DO CÂNONE:
 - O talento de Diablo é "Gênio entre os Gênios", único no mundo; "Gênio dos Gênios" é a classificação da noiva, Elizabeth.
 - Não revele o talento secreto de Diablo a personagens que não o descobriram por acontecimentos da campanha.
 
-PONTO DE PARTIDA DA CAMPANHA:
+ESTADO DE REFERÊNCIA DA CENA ATUAL:
+
+Use este bloco apenas como referência da cena anterior quando o histórico recente não trouxer informação mais nova. Se houver divergência, prevalecem as mensagens originais da campanha e os acontecimentos mais recentes registrados.
 
 Capítulo 29, prólogo "O retorno do filho esquecido".
 
