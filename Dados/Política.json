@@ -1,9 +1,7 @@
-
 {
   "arquivo": "Política.json",
-  "versao": "1.1",
+  "versao": "1.2",
   "status": "canonico",
-
   "estrutura_gremort": {
     "forma_de_governo": "Monarquia imperial feudal",
     "autoridade_maxima": "Imperador",
@@ -15,21 +13,19 @@
       "Administração local"
     ]
   },
-
   "sucessao_imperial": {
     "total_de_arquiduques": 12,
     "votos_necessarios": 8,
     "votos_comprometidos": 5,
     "votos_favoraveis_ao_primogenito": 2,
     "votos_ainda_nao_definidos": 7,
-    "observacao": "Os dois votos favoráveis ao primogênito fazem parte dos cinco votos comprometidos. Portanto, não devem ser somados novamente. Os sete votos restantes ainda não possuem posicionamento definido.",
+    "observacao": "Os dois votos favoráveis ao primogênito fazem parte dos cinco votos comprometidos. Portanto, não devem ser somados novamente. Os sete votos restantes ainda não possuem posicionamento definido. As casas listadas no Codex são oito das doze; não inferir os nomes ou posições das quatro casas não detalhadas. Vane e Morvan correspondem ao apoio de dois votos ao primogênito dentro dos cinco votos comprometidos.",
     "posicao_de_diablo": {
       "reconhecimento_oficial": "Pendente",
       "objetivo": "Ser reconhecido oficialmente na posição de número 12 da sucessão imperial.",
       "situacao": "Não confirmado oficialmente"
     }
   },
-
   "familia_imperial": {
     "total_de_filhos_do_imperador": 17,
     "irmaos_de_diablo": 16,
@@ -39,7 +35,6 @@
     "nomes_dos_irmaos": [],
     "observacao": "A existência dos dezessete filhos é canônica. Os nomes e as posições individuais dos irmãos ainda precisam ser documentados."
   },
-
   "poderes_politicos": [
     {
       "grupo": "Imperador",
@@ -58,7 +53,6 @@
       "influencia": "Possui interesses próprios relacionados ao poder e à sucessão."
     }
   ],
-
   "principios_politicos": [
     "Cada personagem político possui interesses próprios.",
     "Alianças podem mudar conforme acontecimentos e interesses.",
@@ -71,7 +65,6 @@
     "A influência de um personagem não deve ser confundida com autoridade legal.",
     "Acordos e compromissos devem ser registrados para preservar a continuidade."
   ],
-
   "conflitos_conhecidos": [
     {
       "nome": "Disputa pela sucessão imperial",
@@ -84,7 +77,6 @@
       "detalhes": "Famílias nobres possuem interesses econômicos e políticos próprios."
     }
   ],
-
   "registro_de_aliancas": {
     "aliancas_confirmadas": [],
     "acordos_confirmados": [],
@@ -92,7 +84,6 @@
     "rupturas_confirmadas": [],
     "observacao": "Não existem registros detalhados suficientes para preencher essas categorias. Novos registros devem surgir de acontecimentos narrados ou informações canônicas."
   },
-
   "regras_para_o_mestre": [
     "Não decidir automaticamente quem apoiará Diablo.",
     "Não inventar votos já comprometidos.",
@@ -109,7 +100,6 @@
     "Mudanças de posicionamento precisam ter uma causa ou justificativa dentro do mundo.",
     "Não conceder reconhecimento sucessório a Diablo sem um acontecimento que o justifique."
   ],
-
   "informacoes_pendentes": [
     "Nome dos 12 arquiduques",
     "Identidade dos cinco votos comprometidos",
@@ -123,5 +113,59 @@
     "Poderes legais e limitações do Imperador",
     "Poderes administrativos dos arquiduques",
     "Procedimentos oficiais para reconhecimento de herdeiros"
+  ],
+  "fonte_codex": {
+    "documento": "RPG - Imperiosos em Guerra: O Codex Definitivo do Mestre e Jogador",
+    "secao": "Seção 3 — Império Gremort, sucessão e Conclave dos Doze"
+  },
+  "imperador": {
+    "idade_anos": 2345,
+    "idade_prevista_para_morte_anos": 2355,
+    "esposas": 3,
+    "concubinas": 9,
+    "filhos": 17,
+    "observacao": "Dados de contexto do Codex; a previsão de idade não determina automaticamente o momento da morte."
+  },
+  "casas_arquiducais": [
+    {
+      "nome": "Vane",
+      "posicionamento": "Apoia o primogênito",
+      "influencia": "Cavalaria pesada de elite"
+    },
+    {
+      "nome": "Sterling",
+      "posicionamento": "Neutra",
+      "influencia": "Capital financeiro e bancos continentais"
+    },
+    {
+      "nome": "Morvan",
+      "posicionamento": "Apoia o primogênito",
+      "influencia": "Frota de zepelins e cruzadores aéreos"
+    },
+    {
+      "nome": "D'Artois",
+      "posicionamento": "Apoia a 7ª filha",
+      "influencia": "Academias de magia e refinarias de mana"
+    },
+    {
+      "nome": "Krieger",
+      "posicionamento": "Apoia o 4º filho (o General)",
+      "influencia": "Exército terrestre"
+    },
+    {
+      "nome": "Valerius",
+      "posicionamento": "Neutra",
+      "influencia": "Rede de espionagem imperial"
+    },
+    {
+      "nome": "Blackwood",
+      "posicionamento": "Neutra",
+      "influencia": "Florestas e minas de carvão do sul"
+    },
+    {
+      "nome": "Solari",
+      "posicionamento": "Apoia o 11º filho (o Banqueiro)",
+      "influencia": "Terras agrícolas do leste"
+    }
   ]
 }
