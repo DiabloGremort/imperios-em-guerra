@@ -1,17 +1,14 @@
-
 {
   "projeto": "Imperiosos em Guerra",
   "arquivo": "Tecnologia.json",
-  "versao": "1.1",
+  "versao": "1.2",
   "status": "canonico",
-
   "periodo_tecnologico": {
     "inspiracao_geral": "Primeira Guerra Mundial",
     "medicina": "Inspirada aproximadamente na medicina da Segunda Guerra Mundial, mas ainda imperfeita.",
     "observacao": "O mundo possui características próprias e não corresponde exatamente à história da Terra.",
     "regra": "As referências históricas servem como parâmetros de comparação, não como reprodução exata da história terrestre."
   },
-
   "tecnologias_existentes": [
     {
       "nome": "Trens",
@@ -42,7 +39,6 @@
       "descricao": "Sistemas de comunicação compatíveis com o desenvolvimento tecnológico do mundo."
     }
   ],
-
   "medicina": {
     "referencia_historica": "Segunda Guerra Mundial",
     "situacao": "Desenvolvimento médico imperfeito.",
@@ -60,7 +56,6 @@
       "Diferenças regionais no atendimento"
     ]
   },
-
   "recursos_importantes": [
     "Carvão",
     "Metais",
@@ -68,7 +63,6 @@
     "Combustíveis",
     "Matérias-primas industriais"
   ],
-
   "regras_de_coerencia": [
     "Tecnologias devem respeitar o desenvolvimento do mundo.",
     "Invenções avançadas precisam de justificativa e desenvolvimento.",
@@ -82,7 +76,6 @@
     "Não introduzir tecnologias modernas sem desenvolvimento coerente dentro do universo.",
     "Não presumir que todos os impérios possuem o mesmo nível tecnológico."
   ],
-
   "impactos_no_mundo": [
     "Industrialização",
     "Expansão ferroviária",
@@ -91,7 +84,6 @@
     "Mudanças na organização militar",
     "Desigualdade no acesso à tecnologia"
   ],
-
   "informacoes_pendentes": [
     "Modelos de veículos",
     "Armas e equipamentos existentes",
@@ -101,7 +93,6 @@
     "Tecnologias exclusivas de cada região",
     "Distribuição regional de conhecimentos técnicos"
   ],
-
   "instrucoes_ao_mestre": [
     "Considerar o nível tecnológico de cada região antes de introduzir uma invenção.",
     "Não conceder automaticamente tecnologias avançadas aos personagens.",
@@ -109,5 +100,31 @@
     "Diferenciar protótipos, tecnologias experimentais e tecnologias amplamente utilizadas.",
     "Registrar invenções importantes e suas consequências.",
     "Não confundir inspiração histórica com reprodução exata da história terrestre."
-  ]
+  ],
+  "fonte_codex": {
+    "documento": "RPG - Imperiosos em Guerra: O Codex Definitivo do Mestre e Jogador",
+    "secao": "Seção 1 — Tecnologia, medicina, indústria e magia"
+  },
+  "tecnologias_militares_do_cenario": [
+    "Guerra de trincheiras",
+    "Metralhadoras rotativas a vapor",
+    "Artilharia pesada",
+    "Rifles de repetição",
+    "Tanques rudimentares",
+    "Aviões biplanos",
+    "Balões de observação",
+    "Encouraçados navais"
+  ],
+  "medina_codex": {
+    "referencia": "Nível aproximado da Segunda Guerra Mundial",
+    "recursos_citados": [
+      "Penicilina",
+      "Anestesia moderna",
+      "Transfusões de sangue seguras",
+      "Cirurgias reconstrutivas",
+      "Controle bacteriano"
+    ],
+    "estase_magica": "Nobres podem ter acesso a estase mágica de curto prazo.",
+    "observacao": "A disponibilidade concreta depende de local, recursos e acesso; não presumir que todos tenham acesso."
+  }
 }
