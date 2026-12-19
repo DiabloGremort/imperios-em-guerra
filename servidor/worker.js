@@ -707,34 +707,31 @@ async function generateMasterText(
       loadWorldData(),
       getRecentHistory(env.DB, cid, turnNumber)
     ]);
+const systemPrompt = buildSystemPrompt(worldData, history);
 
-    const systemPrompt = buildSystemPrompt(worldData, history);
+const result = await env.AI.run(AI_MODEL, {
+  messages: [
+    {
+      role: "system",
+      content: systemPrompt
+    },
+    {
+      role: "user",
+      content:
+        "Ação ou fala atual do jogador, no turno " +
+        turnNumber +
+        ":\n" +
+        playerText
+    }
+  ],
+  max_completion_tokens: 4096,
+  temperature: 0.8,
+  chat_template_kwargs: {
+    enable_thinking: false
+  }
+});
 
-    const result = await env.AI.run(AI_MODEL, {
-      messages: [
-        {
-          role: "system",
-          content: systemPrompt
-        },
-        {
-          role: "user",
-          content:
-            "Ação ou fala atual do jogador, no turno " +
-            turnNumber +
-            ":\n" +
-            playerText
-        }
-      ],
-max_completion_tokens: 4096,
-temperature: 0.8,
-chat_template_kwargs: {
-  enable_thinking: false
-}
-}
-    });
-
-    const text = extractAIText(result);
-
+const text = extractAIText(result);
     if (!text) {
       console.error(
         "RESPOSTA INVÁLIDA DO WORKERS AI:",
