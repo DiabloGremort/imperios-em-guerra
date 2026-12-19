@@ -1347,7 +1347,7 @@ async function testCodex(env) {
       "Magia.json"
     ];
     const loadedFiles = WORLD_FILES.filter(name =>
-      worldData.includes("### " + name + "\\n")
+      worldData.includes("### " + name + "\n")
     );
     const missingFiles = expectedFiles.filter(name =>
       !loadedFiles.includes(name)
@@ -1371,8 +1371,8 @@ async function testCodex(env) {
             "Você é um verificador de leitura de arquivos. Use exclusivamente os dados fornecidos. " +
             "Identifique o talento excepcional de Diablo Gremort e a classificação de talento de Elizabeth. " +
             "Responda exatamente neste formato: DIABLO: [classificação]; ELIZABETH: [classificação]. " +
-            "Não confunda as duas classificações.\\n\\n" +
-            "ARQUIVOS DO UNIVERSO:\\n" + worldData
+            "Não confunda as duas classificações.\n\n" +
+            "ARQUIVOS DO UNIVERSO:\n" + worldData
         },
         {
           role: "user",
@@ -1388,8 +1388,8 @@ async function testCodex(env) {
 
     const text = extractAIText(result);
     const answerMatches =
-      /DIABLO:\\s*Gênio entre os Gênios/i.test(text) &&
-      /ELIZABETH:\\s*Gênio dos Gênios/i.test(text);
+      /DIABLO:\s*Gênio entre os Gênios/i.test(text) &&
+      /ELIZABETH:\s*Gênio dos Gênios/i.test(text);
 
     return response({
       success: Boolean(text) && answerMatches,
