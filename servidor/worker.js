@@ -8,7 +8,7 @@ const AI_MODEL = "@cf/zai-org/glm-4.7-flash";
 const MAX_OUTPUT_TOKENS = 900;
 const HISTORY_MESSAGES = 16;
 const MAX_HISTORY_CONTEXT = 60000;
-const MAX_WORLD_CONTEXT = 90000;
+const MAX_WORLD_CONTEXT = 110000;
 
 const MAX_PLAYER_TEXT = 30000;
 const MAX_MASTER_TEXT = 50000;
