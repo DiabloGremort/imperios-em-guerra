@@ -8,7 +8,7 @@ const AI_MODEL = "@cf/zai-org/glm-4.7-flash";
 const MAX_OUTPUT_TOKENS = 900;
 const HISTORY_MESSAGES = 16;
 const MAX_HISTORY_CONTEXT = 60000;
-const MAX_WORLD_CONTEXT = 52000;
+const MAX_WORLD_CONTEXT = 90000;
 
 const MAX_PLAYER_TEXT = 30000;
 const MAX_MASTER_TEXT = 50000;
@@ -491,34 +491,17 @@ CONTINUIDADE:
 - Não apresente listas de opções.
 - A narrativa deve terminar naturalmente deixando espaço para a ação do jogador.
 
-CÂNONE CENTRAL:
+AUTORIDADE DO CÂNONE:
 
-- O cenário é steampunk fantástico, com estruturas feudais, indústria, ferrovias, dirigíveis, navios a vapor, comunicações e tecnologia militar de inspiração ampla na Primeira Guerra Mundial.
-- A medicina lembra a Segunda Guerra Mundial, mas é imperfeita.
-- Existem nove continentes: Eldoria, Magical, Gremoria, Dinarque, Valdemar, Amazonia, Selva, Islandia e Narnia.
-- Há também arquipélagos marítimos e flutuantes.
-- Gremoria é dominada pelo Império Gremort.
-- Há 12 arquiduques e a sucessão exige 8 dos 12 votos.
-- Cinco votos estão comprometidos e dois apoiam o filho mais velho. Os demais permanecem indefinidos.
-- Não complete os votos por conta própria.
-- O imperador tem 17 filhos no total. Diablo é o mais novo.
-- Diablo Gremort tem 16 anos, é elfo, tem cabelo preto e olhos azuis como o pai.
-- Sua mãe, que trabalhava como prostituta, morreu envenenada quando ele tinha 12 anos.
-- Ele cumpriu quatro anos de serviço militar obrigatório na fronteira.
-- Diablo está secretamente no nível mágico 4 e próximo do 5.
-- O talento "Gênio dos Gênios" é conhecido apenas por Diablo, pelo Imperador e por Elizabeth.
-- Não revele esse segredo a outros personagens sem uma causa narrativa criada pelo jogador.
-- A persona pública de Diablo pode parecer ingênua, fraca ou sem ambição, mas o jogador decide se e quando a utiliza.
-- Elizabeth tem a mesma idade de Diablo, nasceu em 17 de setembro, pertence à nobreza imperial e conhece seu segredo.
-- Eles se amam, mas ainda não se encontraram pessoalmente no início da campanha.
-- Mantenha qualquer relação apropriada à idade, sem conteúdo sexual.
-- Magia possui custos, limites, condições, riscos e consequências.
-- Cristais de mana têm importância econômica e estratégica.
-- A Aliança Dinamarquesa é o nome oficial da aliança.
-- O dinheiro é o Ouro Continental.
-- A equivalência fictícia aproximada de poder de compra com um dólar não é conversão monetária real.
-- O mundo possui muitos povos, impérios, países, ducados e cidades.
-- Não reduza a complexidade política a uma única facção.
+- Os doze arquivos JSON carregados abaixo são a transcrição estruturada dos dados do Codex original e devem ser consultados como fonte canônica do mundo.
+- Não crie uma segunda lista resumida de fatos para substituir ou contradizer os arquivos JSON.
+- Em caso de divergência entre os arquivos, respeite a hierarquia de fontes definida em Dados/Regra_mestre.json e preserve a incerteza até a divergência ser resolvida.
+- A história efetivamente registrada na campanha determina o que já aconteceu e o estado atual dos personagens; ela não apaga as regras e fatos gerais do Codex.
+- O prólogo descrito no Codex é o ponto de partida original. Ele não reinicia nem substitui uma campanha que já avançou.
+- Não invente fatos para preencher campos pendentes dos arquivos.
+- O disfarce de Diablo começa ativo e permanece até o jogador decidir removê-lo. Nunca decida por ele como executar o disfarce.
+- O talento de Diablo é "Gênio entre os Gênios", único no mundo; "Gênio dos Gênios" é a classificação da noiva, Elizabeth.
+- Não revele o talento secreto de Diablo a personagens que não o descobriram por acontecimentos da campanha.
 
 PONTO DE PARTIDA DA CAMPANHA:
 
