@@ -615,14 +615,10 @@ function extractAIText(result) {
  * Não cria turnos nem mensagens no D1.
  */
 async function testAI(env) {
-  if (
-    !env.AI ||
-    typeof env.AI.run !== "function"
-  ) {
+  if (!env.AI || typeof env.AI.run !== "function") {
     return response({
       success: false,
-      diagnostic: "ai_binding_missing",
-      message: "O binding AI não está disponível no Worker."
+      diagnostic: "ai_binding_missing"
     }, 503);
   }
 
@@ -638,38 +634,34 @@ async function testAI(env) {
           content: "Escreva exatamente: TESTE DO MESTRE OK"
         }
       ],
-      max_completion_tokens: 80,
-      temperature: 0
+      max_completion_tokens: 256,
+      temperature: 0,
+      chat_template_kwargs: {
+        enable_thinking: false
+      }
     });
 
     const text = extractAIText(result);
+    const choice = result?.choices?.[0] || {};
+    const message = choice.message || {};
 
-    /*
-     * DIAGNÓSTICO DETALHADO:
-     * Se não encontrar texto, mostra a estrutura da resposta
-     * sem expor o conteúdo interno retornado pelo modelo.
-     */
     if (!text) {
-      const choice = result?.choices?.[0] || null;
-      const message = choice?.message || null;
-      const delta = choice?.delta || null;
-
       const diagnostic = {
         model: AI_MODEL,
-        result_keys: Object.keys(result || {}),
-        choices_count: result?.choices?.length || 0,
-        choice_keys: choice ? Object.keys(choice) : [],
-        message_keys: message ? Object.keys(message) : [],
-        delta_keys: delta ? Object.keys(delta) : [],
-        finish_reason: choice?.finish_reason ?? null,
-        content_type: typeof message?.content,
-        text_type: typeof choice?.text
+        finish_reason: choice.finish_reason ?? null,
+        content_type: typeof message.content,
+        content_keys:
+          message.content &&
+          typeof message.content === "object"
+            ? Object.keys(message.content)
+            : [],
+        content_preview: JSON.stringify(message.content ?? null)?.slice(0, 1500),
+        reasoning_type: typeof message.reasoning,
+        reasoning_content_type: typeof message.reasoning_content,
+        usage: result?.usage ?? null
       };
 
-      console.error(
-        "DIAGNÓSTICO DETALHADO DA RESPOSTA:",
-        diagnostic
-      );
+      console.error("DIAGNÓSTICO IA:", diagnostic);
 
       return response({
         success: false,
@@ -684,31 +676,17 @@ async function testAI(env) {
       model: AI_MODEL,
       test_response: text
     });
-  } catch (error) {
-    const details = describeError(error);
 
-    console.error("DIAGNÓSTICO IA: falha na chamada", {
-      model: AI_MODEL,
-      ...details
-    });
+  } catch (error) {
+    console.error("ERRO NO TESTE DA IA:", describeError(error));
 
     return response({
       success: false,
       diagnostic: "ai_call_failed",
-      model: AI_MODEL,
-      error: details.message,
-      error_name: details.name
+      error: error?.message || String(error)
     }, 502);
   }
 }
-
-/*
- * Gera a resposta do Mestre.
- *
- * Agora o tratamento de erros envolve também o carregamento
- * dos arquivos do mundo e do histórico, não somente a chamada
- * ao modelo de inteligência artificial.
- */
 async function generateMasterText(
   env,
   cid,
