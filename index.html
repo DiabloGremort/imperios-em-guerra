@@ -14,7 +14,7 @@
 
 <body>
 
-    <!-- CABEÇALHO -->
+    <!-- CABEÇALHO PRINCIPAL -->
     <header class="cabecalho">
 
         <div class="marca">
@@ -22,7 +22,7 @@
             <p>Um mundo. Milhões de destinos. Suas decisões têm consequências.</p>
         </div>
 
-        <div class="informacoes-imperio" aria-label="Informações do império">
+        <div class="informacoes-imperio">
             <span>IMPÉRIO GREMORT</span>
             <span>ANO 1200</span>
         </div>
@@ -35,19 +35,43 @@
 
     </header>
 
+    <!-- HISTÓRIA GERAL DO MUNDO -->
+    <section class="painel-historia-mundo">
+
+        <div class="titulo-historia-mundo">
+            <span>CRÔNICAS DO CONTINENTE</span>
+            <h2>O MUNDO ALÉM DE DIABLO</h2>
+        </div>
+
+        <div id="historia-mundo" aria-live="polite">
+            <p>
+                Enquanto os acontecimentos se desenrolam no Império Gremort,
+                outros reinos, impérios e personagens continuam suas próprias
+                histórias. Guerras, alianças, disputas políticas e acontecimentos
+                independentes não aguardam as decisões do protagonista.
+            </p>
+        </div>
+
+    </section>
 
     <!-- ESTRUTURA PRINCIPAL -->
     <main class="estrutura-principal">
 
         <!-- COLUNA ESQUERDA: PERSONAGEM -->
-        <aside class="painel personagem" aria-label="Informações do personagem">
+        <aside class="painel personagem"
+            aria-label="Informações do personagem">
 
             <div class="titulo-painel">
                 <h2>PERSONAGEM</h2>
             </div>
 
-            <div class="retrato-personagem" aria-label="Retrato de Diablo Gremort">
-                <div class="letra-retrato" aria-hidden="true">D</div>
+            <div class="retrato-personagem"
+                aria-label="Retrato de Diablo Gremort">
+
+                <div class="letra-retrato" aria-hidden="true">
+                    D
+                </div>
+
             </div>
 
             <div class="identidade-personagem">
@@ -82,7 +106,7 @@
                 </div>
 
                 <div class="linha-dado">
-                    <span>Nível</span>
+                    <span>Nível mágico</span>
                     <strong>4</strong>
                 </div>
 
@@ -164,19 +188,22 @@
                 <h3>INVENTÁRIO</h3>
 
                 <div id="lista-inventario" aria-live="polite">
+
                     <p class="texto-vazio">
                         Nenhum item registrado.
                     </p>
+
                 </div>
 
             </section>
 
         </aside>
 
+        <!-- COLUNA CENTRAL -->
+        <section class="area-principal"
+            aria-label="Narrativa e ações da campanha">
 
-        <!-- COLUNA CENTRAL: NARRATIVA -->
-        <section class="area-principal" aria-label="Narrativa da campanha">
-
+            <!-- NARRATIVA -->
             <section class="painel narrativa">
 
                 <div class="cabecalho-narrativa">
@@ -327,7 +354,7 @@
                         conversa.
                     </p>
 
-                    <p class="fala-personagem">
+                    <p>
                         — Quatro anos — disse finalmente. A voz não precisou ser
                         elevada para preencher a sala. — O serviço que lhe foi
                         imposto está concluído. Recebi os relatórios da fronteira.
@@ -338,7 +365,7 @@
                         O imperador tocou um dos documentos, mas não o abriu.
                     </p>
 
-                    <p class="fala-personagem">
+                    <p>
                         — Você veio cobrar o que lhe prometi. O reconhecimento
                         formal como décimo segundo na linha de sucessão e a
                         correção de sua mesada para vinte mil ouros continentais
@@ -356,7 +383,7 @@
                         O imperador inclinou ligeiramente a cabeça.
                     </p>
 
-                    <p class="fala-personagem">
+                    <p>
                         — Antes de responder, quero saber uma coisa. Você voltou
                         porque cumpriu sua obrigação... ou porque acredita que
                         chegou a hora de deixar de ser tratado como alguém descartável?
@@ -376,14 +403,43 @@
 
             </section>
 
-        </section>
+            <!-- AÇÃO DO JOGADOR -->
+            <section class="painel entrada-jogador">
 
+                <label for="acao-jogador">
+                    O QUE DIABLO FARÁ?
+                </label>
 
-        <!-- COLUNA DIREITA: DIÁLOGOS E AÇÕES -->
-        <aside class="area-direita" aria-label="Diálogos e ações do jogador">
+                <textarea
+                    id="acao-jogador"
+                    name="acao-jogador"
+                    placeholder="Descreva livremente o que Diablo faz, diz ou tenta realizar..."
+                    rows="5"
+                    maxlength="10000"
+                    aria-describedby="orientacao-acao status-acao"
+                ></textarea>
 
-            <!-- DIÁLOGOS -->
-            <section class="painel area-dialogo painel-direita">
+                <div class="rodape-entrada">
+
+                    <span id="orientacao-acao">
+                        Você controla exclusivamente Diablo.
+                    </span>
+
+                    <button id="btn-enviar" type="button">
+                        ENVIAR AÇÃO
+                    </button>
+
+                </div>
+
+                <p id="status-acao"
+                    role="status"
+                    aria-live="polite">
+                </p>
+
+            </section>
+
+            <!-- DIÁLOGOS DO JOGADOR -->
+            <section class="painel area-dialogo">
 
                 <div class="cabecalho-secao">
 
@@ -414,43 +470,9 @@
 
             </section>
 
-
-            <!-- AÇÃO DO JOGADOR -->
-            <section class="painel entrada-jogador painel-direita">
-
-                <label for="acao-jogador">
-                    O QUE DIABLO FARÁ?
-                </label>
-
-                <textarea
-                    id="acao-jogador"
-                    name="acao-jogador"
-                    placeholder="Descreva livremente o que Diablo faz, diz ou tenta realizar..."
-                    rows="5"
-                    maxlength="10000"
-                    aria-describedby="orientacao-acao status-acao"
-                ></textarea>
-
-                <div class="rodape-entrada">
-
-                    <span id="orientacao-acao">
-                        Você controla exclusivamente Diablo.
-                    </span>
-
-                    <button id="btn-enviar" type="button">
-                        ENVIAR AÇÃO
-                    </button>
-
-                </div>
-
-                <p id="status-acao" role="status" aria-live="polite"></p>
-
-            </section>
-
-        </aside>
+        </section>
 
     </main>
-
 
     <!-- RODAPÉ -->
     <footer class="rodape">
@@ -462,7 +484,6 @@
         </span>
 
     </footer>
-
 
     <!-- SCRIPTS -->
     <script src="login.js"></script>
