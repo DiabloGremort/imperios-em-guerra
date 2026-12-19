@@ -108,7 +108,127 @@
       }
     }
   ],
-  "imperios_a_documentar": [],
+  "imperios_a_documentar": [
+    {
+      "registro": "Pendente 01",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 02",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 03",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 04",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 05",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 06",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 07",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 08",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 09",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 10",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 11",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 12",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 13",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 14",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 15",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 16",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    },
+    {
+      "registro": "Pendente 17",
+      "nome": null,
+      "continente": null,
+      "detalhes": null,
+      "status": "Não documentado no Codex disponível"
+    }
+  ],
   "instrucoes_ao_mestre": [
     "A política deve ser tratada como um sistema de interesses.",
     "Nobres e governantes possuem objetivos próprios.",
