@@ -1,11 +1,8 @@
-
 {
   "arquivo": "Continentes.json",
-  "versao": "1.1",
+  "versao": "1.2",
   "status": "canonico",
-
   "total_de_continentes": 9,
-
   "continentes": [
     {
       "nome": "Eldoria",
@@ -21,7 +18,15 @@
         "Capitais",
         "Distribuição territorial das regiões",
         "Relações diplomáticas detalhadas"
-      ]
+      ],
+      "escala_codex": "Tamanho aproximado da América",
+      "imperios_presentes_codex": [
+        "Roma",
+        "França",
+        "Dinamarca",
+        "Itália"
+      ],
+      "papel_geopolitico_codex": "Maior continente do planeta; tensões diplomáticas e guerras de fronteira entre quatro impérios."
     },
     {
       "nome": "Magical",
@@ -36,7 +41,14 @@
         "Fronteiras internas",
         "Capitais",
         "Organização política das regiões"
-      ]
+      ],
+      "escala_codex": "Tamanho aproximado da África",
+      "imperios_presentes_codex": [
+        "Garina",
+        "Magica",
+        "Camarão"
+      ],
+      "papel_geopolitico_codex": "Continente energeticamente mais rico, com grandes veios profundos de cristais de mana."
     },
     {
       "nome": "Gremoria",
@@ -51,7 +63,12 @@
         "Localização das minas de mana",
         "Distribuição das ferrovias",
         "Organização territorial detalhada"
-      ]
+      ],
+      "escala_codex": "Tamanho aproximado da Europa",
+      "imperios_presentes_codex": [
+        "Gremort"
+      ],
+      "papel_geopolitico_codex": "Único continente totalmente conquistado por um único império; centro principal da campanha."
     },
     {
       "nome": "Dinarque",
@@ -65,7 +82,13 @@
         "Capitais",
         "Rotas marítimas",
         "Organização política"
-      ]
+      ],
+      "escala_codex": "Tamanho aproximado da Europa",
+      "imperios_presentes_codex": [
+        "Ostra",
+        "Áustria"
+      ],
+      "papel_geopolitico_codex": "Terras frias e fiordes; Ostra é a maior potência naval do globo."
     },
     {
       "nome": "Valdemar",
@@ -79,7 +102,13 @@
         "Capitais",
         "Centros industriais",
         "Rotas comerciais"
-      ]
+      ],
+      "escala_codex": "Tamanho aproximado da Europa",
+      "imperios_presentes_codex": [
+        "Brasil",
+        "Cily"
+      ],
+      "papel_geopolitico_codex": "Centro industrial do planeta, com fumaça de carvão e mana e grande malha ferroviária."
     },
     {
       "nome": "Amazonia",
@@ -92,7 +121,12 @@
         "Capitais",
         "Distribuição da nobreza élfica",
         "Características ambientais detalhadas"
-      ]
+      ],
+      "escala_codex": "Tamanho aproximado da Europa",
+      "imperios_presentes_codex": [
+        "Al Teria"
+      ],
+      "papel_geopolitico_codex": "Florestas milenares e alta nobreza élfica tradicionalista."
     },
     {
       "nome": "Selva",
@@ -105,7 +139,12 @@
         "Capitais",
         "Distribuição dos grupos de meio-bestas",
         "Atividade vulcânica detalhada"
-      ]
+      ],
+      "escala_codex": "Tamanho aproximado da Europa",
+      "imperios_presentes_codex": [
+        "Margão"
+      ],
+      "papel_geopolitico_codex": "Montanhas e terreno vulcânico; maior concentração mundial de populações meio-bestas."
     },
     {
       "nome": "Islandia",
@@ -119,7 +158,13 @@
         "Capitais",
         "Rotas marítimas",
         "Organização política das ilhas"
-      ]
+      ],
+      "escala_codex": "Tamanho aproximado da Europa",
+      "imperios_presentes_codex": [
+        "Japão",
+        "Sakura"
+      ],
+      "papel_geopolitico_codex": "Cultura insular antiga, milhares de ilhas marítimas e frotas rápidas de patrulha."
     },
     {
       "nome": "Narnia",
@@ -133,10 +178,15 @@
         "Capitais",
         "Relações com Gremoria",
         "Organização militar regional"
-      ]
+      ],
+      "escala_codex": "Tamanho aproximado da Europa",
+      "imperios_presentes_codex": [
+        "Valia",
+        "Carpa"
+      ],
+      "papel_geopolitico_codex": "Tundra congelada, alta militarização e proximidade marítima de Gremoria."
     }
   ],
-
   "arquipelagos": {
     "maritimos": {
       "quantidade": 15,
@@ -152,7 +202,6 @@
       "observacao": "Existem sete arquipélagos flutuantes sustentados por cristais de mana. Não inventar mecanismos adicionais de sustentação."
     }
   },
-
   "regras_geograficas": [
     "Não inventar fronteiras oficiais.",
     "Não alterar fronteiras sem acontecimentos que justifiquem a mudança.",
@@ -167,7 +216,6 @@
     "Descobertas geográficas devem ser registradas sem apagar informações anteriores.",
     "Rotas e distâncias desconhecidas devem permanecer não documentadas até serem estabelecidas."
   ],
-
   "informacoes_pendentes": [
     "Mapa mundial",
     "Nome do planeta",
@@ -182,5 +230,9 @@
     "Geografia dos arquipélagos flutuantes",
     "Principais rios, montanhas e cadeias vulcânicas",
     "Rotas de transporte terrestre, marítimo e aéreo"
-  ]
+  ],
+  "fonte_codex": {
+    "documento": "RPG - Imperiosos em Guerra: O Codex Definitivo do Mestre e Jogador",
+    "secao": "Seção 2 — Geografia monumental e nove continentes"
+  }
 }
