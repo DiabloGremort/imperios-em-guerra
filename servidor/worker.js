@@ -8,6 +8,8 @@ const AI_MODEL = "@cf/zai-org/glm-4.7-flash";
 const MAX_OUTPUT_TOKENS = 900;
 const HISTORY_MESSAGES = 16;
 const MAX_HISTORY_CONTEXT = 60000;
+const HISTORICAL_RESULTS = 8;
+const MAX_HISTORICAL_CONTEXT = 12000;
 const MAX_WORLD_CONTEXT = 110000;
 
 const MAX_PLAYER_TEXT = 30000;
@@ -466,7 +468,88 @@ async function getRecentHistory(db, cid, beforeTurn) {
   return selected;
 }
 
-function buildSystemPrompt(worldData, history) {
+/*
+ * Pesquisa mensagens originais antigas por palavras relevantes da ação/pergunta.
+ * A consulta é somente de leitura: não cria, atualiza ou exclui registros.
+ */
+async function searchHistoricalMessages(db, cid, beforeTurn, query) {
+  const stopwords = new Set([
+    "para", "como", "mais", "menos", "muito", "muita", "muitos",
+    "muitas", "sobre", "isso", "essa", "esse", "aquele", "aquela",
+    "aqui", "ali", "onde", "quando", "porque", "porquê", "qual",
+    "quais", "quem", "que", "uma", "umas", "uns", "dos", "das",
+    "com", "sem", "por", "pra", "pro", "num", "numa", "não",
+    "sim", "foi", "era", "ser", "ter", "tem", "tinha", "estava",
+    "estou", "está", "são", "sou", "ele", "ela", "eles", "elas",
+    "meu", "minha", "seu", "sua", "nosso", "nossa", "dele", "dela",
+    "fazer", "faz", "disse", "dizer", "fale", "falou", "agora",
+    "então", "depois", "antes", "durante", "vez", "coisa", "coisas"
+  ]);
+
+  const terms = [
+    ...new Set(
+      String(query || "")
+        .toLocaleLowerCase("pt-BR")
+        .match(/[\p{L}\p{N}]{4,}/gu) || []
+    )
+  ]
+    .filter(term => !stopwords.has(term))
+    .sort((a, b) => b.length - a.length)
+    .slice(0, 8);
+
+  if (!terms.length) return [];
+
+  const scoreSql = terms
+    .map(() => "CASE WHEN LOWER(messages.original_text) LIKE ? THEN 1 ELSE 0 END")
+    .join(" + ");
+
+  const result = await db.prepare(`
+    SELECT
+      messages.id AS message_id,
+      turns.turn_number,
+      messages.sequence_number,
+      messages.speaker,
+      messages.original_text,
+      (${scoreSql}) AS match_score
+    FROM messages
+    INNER JOIN turns ON turns.id = messages.turn_id
+    WHERE turns.campaign_id = ?
+      AND turns.turn_number < ?
+    GROUP BY
+      messages.id,
+      turns.turn_number,
+      messages.sequence_number,
+      messages.speaker,
+      messages.original_text
+    HAVING match_score > 0
+    ORDER BY
+      match_score DESC,
+      turns.turn_number DESC,
+      messages.sequence_number DESC
+    LIMIT ?
+  `).bind(
+    ...terms.map(term => "%" + term + "%"),
+    cid,
+    beforeTurn,
+    HISTORICAL_RESULTS
+  ).all();
+
+  const selected = [];
+  let totalLength = 0;
+
+  for (const item of result.results || []) {
+    const text = String(item.original_text || "");
+    const cost = text.length + 160;
+    if (totalLength + cost > MAX_HISTORICAL_CONTEXT) continue;
+
+    selected.push({ ...item, original_text: text });
+    totalLength += cost;
+  }
+
+  return selected;
+}
+
+function buildSystemPrompt(worldData, history, historical) {
   const historyText = history.length
     ? history.map(item => (
         `[Turno ${item.turn_number} | ${
@@ -478,6 +561,16 @@ function buildSystemPrompt(worldData, history) {
         }]\n${item.original_text}`
       )).join("\n\n")
     : "Ainda não há falas anteriores registradas.";
+
+  const historicalText = historical.length
+    ? historical.map(item => (
+        `[Fonte original: mensagem ${item.message_id} | Turno ${item.turn_number} | ${
+          item.speaker === "player" ? "JOGADOR" :
+          item.speaker === "master" ? "MESTRE" : "SISTEMA"
+        } | correspondências: ${item.match_score}]
+${item.original_text}`
+      )).join("\n\n")
+    : "Nenhuma mensagem histórica correspondente foi localizada.";
 
   return `
 Você é o Mestre de Jogo de "Imperiosos em Guerra", um RPG narrativo histórico-fantástico.
@@ -568,9 +661,22 @@ Em caso de conflito, o cânone central acima prevalece.
 
 ${worldData || "Os arquivos JSON não puderam ser carregados nesta chamada."}
 
-HISTÓRICO RECENTE ORIGINAL:
+HISTÓRICO RECENTE ORIGINAL (até 16 mensagens):
 
 ${historyText}
+
+RESULTADOS DA BUSCA HISTÓRICA (mensagens originais, somente leitura):
+
+${historicalText}
+
+REGRAS PARA USAR A BUSCA HISTÓRICA:
+- Os resultados são mensagens originais antigas encontradas por correspondência de palavras.
+- Consulte o texto e o número do turno antes de afirmar qualquer lembrança.
+- Correspondência de palavras não prova, por si só, que dois acontecimentos sejam o mesmo.
+- Se os resultados não responderem à pergunta, diga que não encontrou confirmação suficiente.
+- Nunca invente detalhes ausentes nem trate um resumo como substituto da mensagem original.
+- A busca histórica complementa as 16 mensagens recentes; não altera nem substitui o histórico.
+
 `.trim();
 }
 
@@ -707,11 +813,12 @@ async function generateMasterText(
       );
     }
 
-    const [worldData, history] = await Promise.all([
+    const [worldData, history, historical] = await Promise.all([
       loadWorldData(),
-      getRecentHistory(env.DB, cid, turnNumber)
+      getRecentHistory(env.DB, cid, turnNumber),
+      searchHistoricalMessages(env.DB, cid, turnNumber, playerText)
     ]);
-const systemPrompt = buildSystemPrompt(worldData, history);
+const systemPrompt = buildSystemPrompt(worldData, history, historical);
 
 const result = await env.AI.run(AI_MODEL, {
   messages: [
