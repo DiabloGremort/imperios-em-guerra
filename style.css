@@ -659,3 +659,283 @@ button.secundario,
         font-size: 12px;
     }
 }
+
+
+/* =========================================================
+   AJUSTES DE IDENTIDADE E ESTRUTURA DO HTML ATUAL
+   ========================================================= */
+
+/* Cabeçalho */
+.cabecalho .marca {
+    min-width: 0;
+    flex: 1 1 420px;
+}
+
+.cabecalho .marca h1 {
+    margin-bottom: 5px;
+    line-height: 1.25;
+}
+
+.informacoes-imperio {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.informacoes-imperio span {
+    padding: 6px 10px;
+    color: var(--dourado-claro);
+    background: rgba(196, 154, 69, 0.08);
+    border: 1px solid var(--borda);
+    border-radius: 4px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.acoes-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Painel de crônicas */
+.titulo-historia-mundo span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--texto-fraco);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.titulo-historia-mundo h2 {
+    color: var(--dourado-claro);
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+/* Retrato e identificação do personagem */
+.retrato-personagem {
+    min-height: 155px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at center, rgba(196, 154, 69, 0.18), transparent 62%),
+        linear-gradient(145deg, #302a20, #17181b);
+}
+
+.letra-retrato {
+    width: 86px;
+    height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dourado-claro);
+    border: 2px solid var(--dourado-escuro);
+    border-radius: 50%;
+    background: rgba(16, 17, 20, 0.75);
+    box-shadow: 0 0 25px rgba(196, 154, 69, 0.12);
+    font-size: 48px;
+    line-height: 1;
+}
+
+.identidade-personagem {
+    text-align: center;
+}
+
+.identidade-personagem h2 {
+    color: var(--dourado-claro);
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.identidade-personagem p {
+    margin-top: 3px;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    font-style: italic;
+}
+
+.dados-personagem h3,
+.inventario h3 {
+    margin-bottom: 8px;
+    color: var(--dourado);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.dados-personagem .linha-dado span {
+    color: var(--texto-secundario);
+    text-align: left;
+}
+
+.dados-personagem .linha-dado strong {
+    color: var(--texto);
+    text-align: right;
+}
+
+/* Cabeçalho e estado da narrativa */
+.cabecalho-narrativa > div:first-child {
+    min-width: 0;
+}
+
+.cabecalho-narrativa > div:first-child > p {
+    margin-top: 4px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    font-style: italic;
+}
+
+.estado-campanha {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.estado-campanha span {
+    color: var(--texto-fraco);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.estado-campanha strong {
+    color: var(--verde);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* Entrada: rótulo, orientação e botão */
+.entrada-jogador > label {
+    color: var(--dourado-claro);
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.rodape-entrada {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.rodape-entrada span {
+    color: var(--texto-fraco);
+    font-size: 11px;
+}
+
+/* Área de diálogos */
+.cabecalho-secao h2 {
+    color: var(--dourado-claro);
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.cabecalho-secao span {
+    color: var(--texto-fraco);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.mensagem-jogador strong,
+.mensagem-sistema strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--dourado-claro);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.mensagem-jogador small,
+.mensagem-sistema small {
+    display: block;
+    margin-top: 6px;
+    color: var(--texto-fraco);
+    font-size: 10px;
+}
+
+/* Evita que textos longos quebrem a largura dos painéis */
+.personagem,
+.area-principal,
+.painel,
+#conteudo-narrativa,
+#conteudo-dialogo {
+    min-width: 0;
+}
+
+#conteudo-narrativa {
+    white-space: normal;
+}
+
+#conteudo-narrativa p {
+    white-space: pre-wrap;
+}
+
+/* Ajustes de telas menores */
+@media (max-width: 900px) {
+    .cabecalho {
+        flex-wrap: wrap;
+    }
+
+    .informacoes-imperio {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 700px) {
+    .cabecalho {
+        align-items: stretch;
+    }
+
+    .cabecalho .marca {
+        flex-basis: 100%;
+    }
+
+    .informacoes-imperio {
+        justify-content: flex-start;
+    }
+
+    .acoes-cabecalho {
+        width: 100%;
+    }
+
+    .acoes-cabecalho button {
+        width: 100%;
+    }
+
+    .estado-campanha {
+        align-items: flex-start;
+    }
+
+    .rodape-entrada {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .rodape-entrada button {
+        width: 100%;
+    }
+
+    .personagem {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 420px) {
+    .informacoes-imperio span {
+        font-size: 9px;
+    }
+
+    .titulo-historia-mundo h2 {
+        font-size: 15px;
+    }
+
+    .cabecalho-narrativa h2 {
+        font-size: 17px;
+    }
+}
