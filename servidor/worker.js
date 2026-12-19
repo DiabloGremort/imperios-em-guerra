@@ -725,8 +725,12 @@ async function generateMasterText(
             playerText
         }
       ],
-      max_completion_tokens: MAX_OUTPUT_TOKENS,
-      temperature: 0.8
+max_completion_tokens: 4096,
+temperature: 0.8,
+chat_template_kwargs: {
+  enable_thinking: false
+}
+}
     });
 
     const text = extractAIText(result);
