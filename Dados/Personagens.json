@@ -90,6 +90,12 @@
           "Elizabeth"
         ],
         "regra": "O disfarce permanece ativo até o jogador decidir removê-lo. O Mestre não pode removê-lo por conta própria nem decidir como Diablo o executa."
+      },
+      "traumas_e_habitos": {
+        "desconfianca": "Desconfia intensamente de comidas e bebidas servidas por terceiros.",
+        "relacao_com_afeto": "Pode ter dificuldade em aceitar afeto sincero sem suspeitar de uma conspiração política.",
+        "origem_do_trauma": "A morte de sua mãe por envenenamento quando ele tinha 12 anos.",
+        "regra_de_narracao": "Esses elementos são contexto do personagem; o Mestre não pode decidir pensamentos, sentimentos ou reações de Diablo. O jogador determina como ele reage."
       }
     },
     {
