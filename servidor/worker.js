@@ -15,6 +15,7 @@ const MAX_MASTER_TEXT = 50000;
 
 const WORLD_FILES = [
   "Regra_mestre.json",
+  "Codex_original.txt",
   "Mundo.json",
   "Impérios.json",
   "Personagens.json",
@@ -325,11 +326,29 @@ async function loadWorldData() {
               };
             }
 
-            const parsed = await res.json();
+            const rawContent = await res.text();
+            let content = rawContent;
+
+            if (name.endsWith(".json")) {
+              try {
+                content = JSON.stringify(JSON.parse(rawContent));
+              } catch (error) {
+                console.error(
+                  "JSON inválido no arquivo do universo:",
+                  name,
+                  error?.message || error
+                );
+
+                return {
+                  name,
+                  content: null
+                };
+              }
+            }
 
             return {
               name,
-              content: JSON.stringify(parsed)
+              content
             };
           } catch (error) {
             console.error(
