@@ -1,4 +1,3 @@
-
 /* =====================================================
    IMPERIOSOS EM GUERRA
    Interface, universo, histórico e Mestre com IA
