@@ -1,4 +1,3 @@
-
 const ORIGIN = "https://diablogremort.github.io";
 const SITE_BASE = "https://diablogremort.github.io/imperios-em-guerra";
 const CAMPAIGN = "Imperiosos em Guerra";
@@ -645,26 +644,37 @@ async function testAI(env) {
 
     const text = extractAIText(result);
 
+    /*
+     * DIAGNÓSTICO DETALHADO:
+     * Se não encontrar texto, mostra a estrutura da resposta
+     * sem expor o conteúdo interno retornado pelo modelo.
+     */
     if (!text) {
-      console.error("DIAGNÓSTICO IA: resposta sem texto", {
+      const choice = result?.choices?.[0] || null;
+      const message = choice?.message || null;
+      const delta = choice?.delta || null;
+
+      const diagnostic = {
         model: AI_MODEL,
-        result_keys: result && typeof result === "object"
-          ? Object.keys(result)
-          : [],
+        result_keys: Object.keys(result || {}),
         choices_count: result?.choices?.length || 0,
-        response_type: typeof result?.response
-      });
+        choice_keys: choice ? Object.keys(choice) : [],
+        message_keys: message ? Object.keys(message) : [],
+        delta_keys: delta ? Object.keys(delta) : [],
+        finish_reason: choice?.finish_reason ?? null,
+        content_type: typeof message?.content,
+        text_type: typeof choice?.text
+      };
+
+      console.error(
+        "DIAGNÓSTICO DETALHADO DA RESPOSTA:",
+        diagnostic
+      );
 
       return response({
         success: false,
-        diagnostic: "empty_ai_response",
-        message: "A Cloudflare AI respondeu, mas não retornou texto no formato esperado.",
-        model: AI_MODEL,
-        result_keys: result && typeof result === "object"
-          ? Object.keys(result)
-          : [],
-        choices_count: result?.choices?.length || 0,
-        response_type: typeof result?.response
+        diagnostic: "unknown_response_format",
+        ...diagnostic
       }, 502);
     }
 
