@@ -4,14 +4,12 @@
   "versao": "1.2",
   "status": "canonico",
   "descricao": "Registro político, econômico e administrativo dos impérios do mundo.",
-
   "controle_documentacao": {
     "total_de_imperios_no_mundo": 18,
     "imperios_documentados": 1,
     "imperios_a_documentar": 17,
     "observacao": "A ausência de documentação não significa que um império não exista. Seus nomes, características e informações permanecem desconhecidos até serem estabelecidos."
   },
-
   "regras_gerais": [
     "Existem 18 impérios no mundo.",
     "Não inventar nomes ou características oficiais dos impérios ainda não documentados.",
@@ -21,13 +19,11 @@
     "Informações desconhecidas não devem ser tratadas como fatos.",
     "Novos dados políticos devem ser registrados quando forem estabelecidos durante a campanha."
   ],
-
   "imperios": [
     {
       "nome": "Império Gremort",
       "continente": "Gremoria",
       "situacao": "Continente conquistado e governado pelo império.",
-
       "governo": {
         "tipo": "Monarquia imperial com estrutura feudal",
         "autoridade_maxima": "Imperador",
@@ -39,13 +35,11 @@
           "Administração local"
         ]
       },
-
       "familia_imperial": {
         "total_filhos_do_imperador": 17,
         "total_irmaos_de_diablo": 16,
         "protagonista": "Diablo Gremort"
       },
-
       "sucessao": {
         "total_arquiduques": 12,
         "votos_necessarios": 8,
@@ -54,7 +48,6 @@
         "votos_indefinidos": 7,
         "observacao": "Os dois votos favoráveis ao primogênito fazem parte dos cinco votos já comprometidos. Os outros sete ainda não possuem compromisso definido."
       },
-
       "economia": {
         "moeda": "Ouro Continental",
         "referencia_poder_aquisitivo": "Aproximadamente equivalente ao poder de compra de um dólar no modelo fictício.",
@@ -72,19 +65,16 @@
           "demais_nobres_e_mercadores_percentual": 45
         }
       },
-
       "populacao": {
         "proporcao_militar_percentual": 30,
         "proporcao_civil_percentual": 69,
         "alta_sociedade_percentual": 1
       },
-
       "composicao_racial": {
         "humanos_percentual": 55,
         "elfos_percentual": 10,
         "meio_bestas_percentual": 35
       },
-
       "tecnologia": [
         "Ferrovias",
         "Motores",
@@ -94,14 +84,12 @@
         "Indústria pesada",
         "Comunicações"
       ],
-
       "recursos_estrategicos": [
         "Cristais de mana",
         "Infraestrutura ferroviária",
         "Produção industrial",
         "Recursos agrícolas"
       ],
-
       "politica": {
         "conflitos": [
           "Disputa pela sucessão imperial",
@@ -110,7 +98,6 @@
         ],
         "observacao": "Alianças e rivalidades individuais devem ser registradas quando estabelecidas."
       },
-
       "militar": {
         "situacao": "Potência militar imperial",
         "servico_de_diablo": {
@@ -121,9 +108,7 @@
       }
     }
   ],
-
   "imperios_a_documentar": [],
-
   "instrucoes_ao_mestre": [
     "A política deve ser tratada como um sistema de interesses.",
     "Nobres e governantes possuem objetivos próprios.",
@@ -133,5 +118,21 @@
     "Toda mudança política importante deve ser registrada na memória da campanha.",
     "Não preencher os dados dos impérios desconhecidos por suposição.",
     "Distinguir informações oficiais, rumores, hipóteses e informações conhecidas pelos personagens."
-  ]
+  ],
+  "fonte_codex": {
+    "documento": "RPG - Imperiosos em Guerra: O Codex Definitivo do Mestre e Jogador",
+    "secao": "Seção 3 — O Império Gremort e a Aliança Dinamarquesa"
+  },
+  "alianca_dinamarquesa": {
+    "membros_imperiais": [
+      "Ostra",
+      "Áustria"
+    ],
+    "quantidade_de_paises": 47,
+    "quantidade_de_ducados": 74,
+    "objetivo": "Aliança defensiva para conter a ameaça do Império Gremort e impedir que seu exército alcance os continentes aliados.",
+    "disputa_estrategica": "Controle de dois arquipélagos estratégicos: um marítimo e um flutuante.",
+    "lideranca": "Conselho supremo unificado",
+    "observacao": "O Codex não especifica aqui nomes dos países e ducados integrantes nem o resultado do conflito."
+  }
 }
