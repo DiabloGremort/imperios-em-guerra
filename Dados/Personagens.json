@@ -1,11 +1,9 @@
-
 {
   "projeto": "Imperiosos em Guerra",
   "arquivo": "Personagens.json",
-  "versao": "1.1",
+  "versao": "1.2",
   "status": "canonico",
   "descricao": "Cadastro dos personagens importantes do universo Imperiosos em Guerra.",
-
   "regras": [
     "O jogador controla exclusivamente Diablo Gremort.",
     "O Mestre controla todos os demais personagens.",
@@ -19,7 +17,6 @@
     "Personagens podem mudar de opinião e comportamento conforme suas experiências.",
     "As informações desconhecidas devem permanecer identificadas como desconhecidas."
   ],
-
   "personagens": [
     {
       "id": "diablo_gremort",
@@ -29,44 +26,39 @@
       "idade": 16,
       "raca": "Elfo",
       "genero": "Masculino",
-
       "familia": {
         "pai": "Imperador Gremort",
         "mae": "Nome não definido",
         "irmaos": 16
       },
-
       "aparencia": {
         "cabelo": "Preto",
         "olhos": "Azuis, semelhantes aos do pai"
       },
-
       "posicao_politica": {
         "sucessao": "12ª posição na linha de sucessão, prometida pelo Imperador",
         "reconhecimento": "Pendente de formalização",
         "observacao": "O reconhecimento prometido ainda não deve ser tratado como uma concessão formal concluída."
       },
-
       "historico": {
         "servico_militar_anos": 4,
         "situacao_militar": "Serviço concluído",
         "conflito": "Aliança Dinamarquesa",
         "treinamento": "Iniciado aos 12 anos"
       },
-
       "magia": {
         "nivel_conhecido": 4,
         "progresso": "Aproximando-se do nível 5",
-        "talento_excepcional": "Gênio dos Gênios",
+        "talento_excepcional": "Gênio entre os Gênios",
         "segredo": true,
         "pessoas_que_conhecem": [
           "Diablo Gremort",
           "Imperador Gremort",
           "Elizabeth"
         ],
-        "regra_de_conhecimento": "Nenhum outro personagem deve conhecer o verdadeiro talento ou progresso mágico de Diablo sem descobrir essas informações durante a campanha."
+        "regra_de_conhecimento": "Nenhum outro personagem deve conhecer o verdadeiro talento ou progresso mágico de Diablo sem descobrir essas informações durante a campanha.",
+        "descricao_codex": "Único indivíduo vivo nesse patamar, com mana infinita conforme as regras do Codex."
       },
-
       "historico_familiar": {
         "mae": {
           "ocupacao": "Trabalhava como prostituta",
@@ -75,26 +67,31 @@
           "responsavel_pela_morte": "Não definido neste cadastro"
         }
       },
-
       "objetivos_conhecidos": [
         "Buscar reconhecimento dentro da família imperial",
         "Receber o estipêndio prometido",
         "Buscar paz",
         "Buscar vingança pela morte da mãe"
       ],
-
       "personalidade": {
         "observacao": "O jogador define a personalidade efetivamente demonstrada por Diablo durante a campanha.",
         "controle": "Exclusivo do jogador"
       },
-
       "segredos": [
         "Seu talento excepcional é desconhecido pela maior parte do mundo.",
         "Sua imagem pública pode ser diferente de suas capacidades reais.",
         "O verdadeiro alcance de seu talento mágico não deve ser revelado automaticamente."
-      ]
+      ],
+      "disfarce": {
+        "status_inicial": "Ativo",
+        "descricao": "Diablo finge ser fraco, fútil e tolo, bajulando nobres com admiração ingênua.",
+        "excecoes": [
+          "Imperador Gremort em conversas a sós",
+          "Elizabeth"
+        ],
+        "regra": "O disfarce permanece ativo até o jogador decidir removê-lo. O Mestre não pode removê-lo por conta própria nem decidir como Diablo o executa."
+      }
     },
-
     {
       "id": "elizabeth",
       "nome": "Elizabeth",
@@ -102,21 +99,17 @@
       "controle": "Mestre",
       "idade": 16,
       "nascimento": "17 de setembro",
-
       "familia": "Família nobre imperial",
-
       "relacao_com_diablo": {
         "sentimento": "Ambos se amam",
         "situacao_inicial": "Ainda não se encontraram pessoalmente",
         "conhece_o_segredo_de_diablo": true,
         "compromisso": "Noiva de Diablo"
       },
-
       "caracteristicas": {
         "talento": "Extraordinariamente talentosa",
         "personalidade": "Não definida completamente"
       },
-
       "regras": [
         "Elizabeth possui vontade própria.",
         "Não deve agir apenas em função de Diablo.",
@@ -125,7 +118,6 @@
         "Elizabeth conhece o segredo mágico de Diablo.",
         "Elizabeth não deve compartilhar esse segredo sem uma razão estabelecida na campanha."
       ],
-
       "pendencias": [
         "Nome completo",
         "Aparência detalhada",
@@ -134,39 +126,38 @@
         "Medos",
         "Valores",
         "Relações familiares detalhadas"
-      ]
+      ],
+      "talento": {
+        "classificacao": "Gênio dos Gênios",
+        "observacao": "Uma das três pessoas com esse traço em Gremort; o Codex descreve seu nível como equivalente a dez anos de treino rigoroso."
+      },
+      "nivel_de_treino_equivalente": "10 anos de treino rigoroso"
     },
-
     {
       "id": "imperador_gremort",
       "nome": "Imperador Gremort",
       "tipo": "Personagem político",
       "controle": "Mestre",
       "idade": null,
-
       "familia": {
         "filhos": 17,
         "filho_mais_novo": "Diablo Gremort"
       },
-
       "relacao_com_diablo": {
         "tipo": "Pai e filho",
         "conhecimento_do_talento": true,
         "conhecimento_do_nivel_magico": 4
       },
-
       "caracteristicas": {
         "personalidade": "Não completamente definida",
         "objetivos": [],
         "medos": [],
         "valores": []
       },
-
       "historico": {
         "conhece_o_servico_militar_de_diablo": true,
         "conhece_a_conclusao_do_servico": true
       },
-
       "pendencias": [
         "Nome pessoal",
         "Idade",
@@ -177,7 +168,6 @@
       ]
     }
   ],
-
   "personagens_pendentes": [
     "Os outros 16 filhos do Imperador",
     "Os 12 arquiduques",
@@ -187,7 +177,6 @@
     "Personagens da Aliança Dinamarquesa",
     "Servidores do palácio"
   ],
-
   "sistema_de_relacionamentos": {
     "principios": [
       "Confiança não é automática.",
@@ -200,7 +189,6 @@
       "Personagens podem desenvolver opiniões independentes sobre Diablo.",
       "Relações não devem mudar artificialmente apenas para favorecer o protagonista."
     ],
-
     "dados_a_registrar": [
       "Histórico de conversas",
       "Promessas",
@@ -216,7 +204,6 @@
       "Acontecimentos importantes"
     ]
   },
-
   "sistema_de_memoria_dos_personagens": {
     "principio": "Cada personagem deve lembrar apenas daquilo que presenciou, ouviu ou descobriu de maneira plausível.",
     "informacoes_a_registrar": [
@@ -231,5 +218,9 @@
       "Objetivos atuais",
       "Acontecimentos ocorridos fora da presença de Diablo"
     ]
+  },
+  "fonte_codex": {
+    "documento": "RPG - Imperiosos em Guerra: O Codex Definitivo do Mestre e Jogador",
+    "secao": "Seção 5 — Os protagonistas; Seção 7 — Matrizes táticas"
   }
 }
